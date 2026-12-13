@@ -1,21 +1,34 @@
 ---
+import { copyFor, localeOf } from '../../lib/i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import { projects } from '../../lib/content';
 import { breadcrumbs } from '../../lib/seo';
-const all = await projects();
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const all = await projects(locale);
 ---
 
 <BaseLayout
-  title="公开项目"
-  description="手工精选的公开 GitHub 项目，以及项目背后的技术文章。"
-  schemas={[breadcrumbs([{ name: '项目', path: '/projects/' }])]}
+  title={t('公开项目', 'Public projects')}
+  description={t(
+    '手工精选的公开 GitHub 项目，以及项目背后的技术文章。',
+    'A curated list of public GitHub projects and the engineering notes behind them.',
+  )}
+  schemas={[
+    breadcrumbs([{ name: t('项目', 'Projects'), path: '/projects/' }], locale),
+  ]}
 >
   <header class="page-heading">
     <div class="eyebrow">IDEAS, IN PRACTICE</div>
-    <h1>想法的另一种形状。</h1>
-    <p>在文章之外，用代码继续探索。这里只展示手工精选的公开项目。</p>
+    <h1>{t('想法的另一种形状。', 'Ideas take another shape.')}</h1>
+    <p>
+      {t(
+        '在文章之外，用代码继续探索。这里只展示手工精选的公开项目。',
+        'Beyond the writing, I explore through code. These are the public projects I’ve chosen to share.',
+      )}
+    </p>
   </header>
   {all.length ? (
     <div class="project-grid">
@@ -25,8 +38,11 @@ const all = await projects();
     </div>
   ) : (
     <EmptyState
-      title="精选项目待整理"
-      description="尚未确认公开展示的项目，暂不列出仓库或任何推测数据。"
+      title={t('精选项目待整理', 'Projects are being curated')}
+      description={t(
+        '尚未确认公开展示的项目，暂不列出仓库或任何推测数据。',
+        'No repositories have been selected for this list yet.',
+      )}
     />
   )}
 </BaseLayout>

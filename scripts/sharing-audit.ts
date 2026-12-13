@@ -214,7 +214,7 @@ export async function auditSharing(
       error('og:image:height must be 630.');
 
     // Derive the expected namespace from output paths, independently of card generation.
-    const contentRoute = /^\/(blog|projects)\/([^/]+)\/$/.exec(page);
+    const contentRoute = /^\/(?:en\/)?(blog|projects)\/([^/]+)\/$/.exec(page);
     let expectedImage = false;
     try {
       const url = new URL(image);
@@ -249,7 +249,7 @@ export async function auditSharing(
         approval: 'not_configured',
         review: 'not_required',
       };
-      if (contentRoute) {
+      if (contentRoute && !page.startsWith('/en/')) {
         const approved = await readApprovedShareArt(
           {
             kind: contentRoute[1] as 'blog' | 'projects',

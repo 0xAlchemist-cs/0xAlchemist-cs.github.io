@@ -20,7 +20,15 @@ export const getStaticPaths: GetStaticPaths = async () => {
       ...allProjects.map(({ data }) => projectCard(data)),
     ].map((card) => resolveSocialCard(card)),
   );
-  return cards.map((card) => ({
+  const translated = [
+    ...(await posts('en')).map(({ data }) => postCard(data, 'en')),
+    ...(await projects('en')).map(({ data }) => projectCard(data, 'en')),
+  ];
+  return [
+    ...new Map(
+      [...cards, ...translated].map((card) => [card.image.src, card]),
+    ).values(),
+  ].map((card) => ({
     params: {
       image: card.image.src.replace(/^\/og\//, '').replace(/\.png$/, ''),
     },

@@ -1,4 +1,5 @@
 ---
+import { copyFor, localeOf, localizedPath, topicLabel } from '../lib/i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmptyState from './EmptyState.astro';
 import { posts, topicGroups } from '../lib/content';
@@ -6,51 +7,85 @@ import { breadcrumbs } from '../lib/seo';
 interface Props {
   type: 'tags' | 'category';
 }
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
 const { type } = Astro.props;
 const category = type === 'category';
-const label = category ? '主题分类' : '标签索引';
+const label = category
+  ? t('主题分类', 'Categories')
+  : t('标签索引', 'Tag index');
 const root = category ? '/categories/' : '/tags/';
-const groups = topicGroups(await posts(), type);
+const groups = topicGroups(await posts(locale), type);
 ---
 
 <BaseLayout
   title={label}
   description={
     category
-      ? '沿着不同主题，发现博客中的技术实践与生活记录。'
-      : '通过标签查找相关技术文章与随笔。'
+      ? t(
+          '沿着不同主题，发现博客中的技术实践与生活记录。',
+          'Browse engineering notes and personal reflections by topic.',
+        )
+      : t(
+          '通过标签查找相关技术文章与随笔。',
+          'Find related articles and essays through their tags.',
+        )
   }
-  schemas={[breadcrumbs([{ name: label, path: root }])]}
+  schemas={[breadcrumbs([{ name: label, path: root }], locale)]}
 >
   <header class="page-heading">
     <div class="eyebrow">
       {category ? 'FOLLOW YOUR CURIOSITY' : 'SMALL CONNECTIONS'}
     </div>
-    <h1>{category ? '从一个主题开始。' : '在想法之间，找到关联。'}</h1>
+    <h1>
+      {category
+        ? t('从一个主题开始。', 'Start with a topic.')
+        : t('在想法之间，找到关联。', 'Find the links between ideas.')}
+    </h1>
     <p>
       {category
-        ? '不限定领域，只留下值得记录的事情。'
-        : '每个标签，都是通往另一篇文章的线索。'}
+        ? t(
+            '不限定领域，只留下值得记录的事情。',
+            'No fixed field, just things worth writing down.',
+          )
+        : t(
+            '每个标签，都是通往另一篇文章的线索。',
+            'Every tag is a trail to another post.',
+          )}
     </p>
-    <nav class="page-tools" aria-label="主题浏览方式">
-      <a href={category ? '/tags/' : '/categories/'}>
-        {category ? '查看所有标签' : '查看主题分类'} →
+    <nav
+      class="page-tools"
+      aria-label={t('主题浏览方式', 'Ways to browse topics')}
+    >
+      <a href={href(category ? '/tags/' : '/categories/')}>
+        {category
+          ? t('查看所有标签', 'Browse all tags')
+          : t('查看主题分类', 'Browse categories')}{' '}
+        →
       </a>
     </nav>
   </header>
   {groups.length ? (
     <div class="topic-grid">
       {groups.map((group) => (
-        <a class="topic-card" href={`${root}${group.slug}/`}>
-          {category ? group.name : `# ${group.name}`}
-          <span>{group.items.length} 篇 ↗</span>
+        <a class="topic-card" href={href(`${root}${group.slug}/`)}>
+          {category
+            ? topicLabel(group.name, locale)
+            : `# ${topicLabel(group.name, locale)}`}
+          <span>
+            {t(`${group.items.length} 篇`, `${group.items.length} posts`)} ↗
+          </span>
         </a>
       ))}
     </div>
   ) : (
     <EmptyState
-      title="主题尚未展开"
-      description="发布文章后，分类和标签会自动出现在这里。"
+      title={t('主题尚未展开', 'No topics yet')}
+      description={t(
+        '发布文章后，分类和标签会自动出现在这里。',
+        'Categories and tags will appear when posts are published.',
+      )}
     />
   )}
 </BaseLayout>

@@ -1,0 +1,12 @@
+---
+import Page from '../../projects/[slug].astro';
+import { projects } from '../../../lib/content';
+export async function getStaticPaths() {
+  return (await projects('en')).map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }));
+}
+---
+
+<Page {...Astro.props} />

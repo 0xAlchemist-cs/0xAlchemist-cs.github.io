@@ -1,0 +1,19 @@
+---
+import Page from '../../blog/[...page].astro';
+import { posts } from '../../../lib/content';
+import { site } from '../../../config/site';
+export async function getStaticPaths() {
+  const all = await posts('en');
+  const pages = Math.max(1, Math.ceil(all.length / site.pageSize));
+  return Array.from({ length: pages }, (_, index) => ({
+    params: { page: index ? `page/${index + 1}` : undefined },
+    props: {
+      entries: all.slice(index * site.pageSize, (index + 1) * site.pageSize),
+      current: index + 1,
+      pages,
+    },
+  }));
+}
+---
+
+<Page {...Astro.props} />

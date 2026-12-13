@@ -83,7 +83,14 @@ export function startBackground(canvas: HTMLCanvasElement) {
     const button = document.querySelector<HTMLButtonElement>('#motion-toggle');
     if (button) {
       button.setAttribute('aria-pressed', String(!stopped));
-      button.textContent = stopped ? '背景动态：关' : '背景动态：开';
+      button.textContent =
+        document.documentElement.lang === 'en'
+          ? stopped
+            ? 'Background motion: off'
+            : 'Background motion: on'
+          : stopped
+            ? '背景动态：关'
+            : '背景动态：开';
     }
   }
   function initializeAfterFirstPaint() {

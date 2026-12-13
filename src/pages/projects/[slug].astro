@@ -1,4 +1,5 @@
 ---
+import { copyFor, localeOf } from '../../lib/i18n';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
@@ -23,10 +24,15 @@ export async function getStaticPaths() {
 interface Props {
   project: Project;
 }
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
 const { project } = Astro.props;
-const card = await resolveSocialCard(projectCard(project.data));
+const card =
+  locale === 'en'
+    ? projectCard(project.data, locale)
+    : await resolveSocialCard(projectCard(project.data));
 const { Content } = await render(project);
-const articles = linkedPosts(project, await posts());
+const articles = linkedPosts(project, await posts(locale));
 const parsed = cacheSchema.safeParse(rawCache);
 const entry = parsed.success
   ? parsed.data.repos[project.data.repoFullName?.toLowerCase() ?? '']
@@ -38,25 +44,31 @@ const entry = parsed.success
   description={project.data.summary}
   socialImage={card.image}
   schemas={[
-    breadcrumbs([
-      { name: '项目', path: '/projects/' },
-      {
-        name: project.data.displayName,
-        path: `/projects/${project.data.slug}/`,
-      },
-    ]),
+    breadcrumbs(
+      [
+        { name: t('项目', 'Projects'), path: '/projects/' },
+        {
+          name: project.data.displayName,
+          path: `/projects/${project.data.slug}/`,
+        },
+      ],
+      locale,
+    ),
   ]}
 >
   <Breadcrumb
     items={[
-      { label: '项目', href: '/projects/' },
+      { label: t('项目', 'Projects'), href: '/projects/' },
       { label: project.data.displayName },
     ]}
   />
   <article class="paper listing" data-pagefind-body>
     {project.data.example && (
       <div class="notice" data-pagefind-ignore>
-        这是用于本地验收的项目配置示例，没有绑定真实仓库，也不代表作者已完成的项目。
+        {t(
+          '这是用于本地验收的项目配置示例，没有绑定真实仓库，也不代表作者已完成的项目。',
+          'This local layout example isn’t linked to a repository or a real project.',
+        )}
       </div>
     )}
     <header class="page-heading">
@@ -72,28 +84,41 @@ const entry = parsed.success
     {entry ? (
       <div class="project-facts">
         <span>★ {entry.data.stargazers_count}</span>
-        <span>仓库更新：{dateLabel(new Date(entry.data.updated_at))}</span>
-        <span>数据获取：{dateLabel(new Date(entry.fetchedAt))}</span>
+        <span>
+          {t('仓库更新：', 'Repository updated: ')}
+          {dateLabel(new Date(entry.data.updated_at), locale)}
+        </span>
+        <span>
+          {t('数据获取：', 'Metadata fetched: ')}
+          {dateLabel(new Date(entry.fetchedAt), locale)}
+        </span>
       </div>
     ) : (
       !project.data.example && (
-        <p class="side-note">尚无已验证的公开元数据；项目介绍来自手工配置。</p>
+        <p class="side-note">
+          {t(
+            '尚无已验证的公开元数据；项目介绍来自手工配置。',
+            'No verified repository metadata is available yet; the project description is maintained by hand.',
+          )}
+        </p>
       )
     )}
     <div class="project-links">
       {project.data.repoFullName && (
         <a href={`https://github.com/${project.data.repoFullName}`}>
-          GitHub 仓库 ↗
+          {t('GitHub 仓库 ↗', 'GitHub repository ↗')}
         </a>
       )}
-      {project.data.demoUrl && <a href={project.data.demoUrl}>访问演示 ↗</a>}
+      {project.data.demoUrl && (
+        <a href={project.data.demoUrl}>{t('访问演示 ↗', 'Open the demo ↗')}</a>
+      )}
     </div>
     <div class="prose">
       <Content />
     </div>
     {articles.length > 0 && (
       <section class="related-section" data-pagefind-ignore>
-        <h2>项目背后的文章</h2>
+        <h2>{t('项目背后的文章', 'Writing behind the project')}</h2>
         {articles.map((post) => (
           <ArticleCard post={post} />
         ))}

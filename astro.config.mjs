@@ -25,7 +25,9 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (url) =>
-        !url.endsWith('/search/') && !new URL(url).pathname.startsWith('/og/'),
+        !url.endsWith('/search/') &&
+        !url.endsWith('/404/') &&
+        !new URL(url).pathname.startsWith('/og/'),
     }),
   ],
   markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },

@@ -3,7 +3,8 @@ import { resolve, relative, join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'node-html-parser';
 import { site } from '../src/config/site';
-import { loadContent } from './content-files';
+import { loadContent, loadTranslations } from './content-files';
+import { localeOf, localizedPath } from '../src/lib/i18n';
 import { writeReport, type AuditReport } from './report';
 import { auditSharing, writeSharingReport } from './sharing-audit';
 
@@ -32,6 +33,8 @@ export async function auditGeneratedSite(
   const htmlFiles = files.filter((file) => file.endsWith('.html'));
   const pages = new Map<string, ReturnType<typeof parse>>();
   const content = await loadContent();
+  const translated = await loadTranslations(content);
+  errors.push(...translated.errors);
   const hidden = [...content.posts, ...content.projects].filter(
     (entry) => entry.data.draft || entry.data.example,
   );
@@ -40,6 +43,13 @@ export async function auditGeneratedSite(
       .filter((post) => !post.data.draft && !post.data.example)
       .map((post) => [`/blog/${post.data.slug}/`, post.data]),
   );
+  for (const { data } of translated.posts.filter(
+    ({ data }) => !data.draft && !data.example,
+  ))
+    articleData.set(`/en/blog/${data.slug}/`, {
+      ...data,
+      canonical: undefined,
+    });
   const routeOf = (file: string) => {
     const path = '/' + relative(root, file).split(sep).join('/');
     return path.endsWith('/index.html') ? path.slice(0, -10) : path;
@@ -62,6 +72,10 @@ export async function auditGeneratedSite(
   }
   for (const [file, document] of pages) {
     const path = routeOf(file);
+    const locale = localeOf(path);
+    const auxiliary = ['/search/', '/404.html'].includes(
+      localizedPath(path, 'zh-CN'),
+    );
     const label = relative(root, file);
     const title = document.querySelector('title')?.text.trim();
     const description = document
@@ -75,18 +89,39 @@ export async function auditGeneratedSite(
     if (description) descriptions.add(description);
     if (document.querySelectorAll('h1').length !== 1)
       errors.push(`${label}: 页面应有且只有一个 H1。`);
-    if (document.querySelector('html')?.getAttribute('lang') !== 'zh-CN')
-      errors.push(`${label}: 缺少中文语言属性。`);
+    if (document.querySelector('html')?.getAttribute('lang') !== locale)
+      errors.push(`${label}: 语言属性与路由不一致。`);
     const noindex = document
       .querySelector('meta[name="robots"]')
       ?.getAttribute('content')
       ?.includes('noindex');
-    if (noindex && !['/search/', '/404.html'].includes(path))
-      errors.push(`${label}: 正式页面意外 noindex。`);
-    if (!noindex && ['/search/', '/404.html'].includes(path))
+    if (noindex && !auxiliary) errors.push(`${label}: 正式页面意外 noindex。`);
+    if (!noindex && auxiliary)
       errors.push(`${label}: 辅助页面应设置 noindex。`);
     if (canonicals.length !== 1) errors.push(`${label}: canonical 数量错误。`);
     const canonical = canonicals[0]?.getAttribute('href') ?? '';
+    const counterparts = document.querySelectorAll(
+      'link[rel="alternate"][hreflang]',
+    );
+    const otherLocale = locale === 'en' ? 'zh-CN' : 'en';
+    const counterpartPath = localizedPath(path, otherLocale);
+    const counterpart = await localFile(counterpartPath);
+    if (!auxiliary && counterpart?.endsWith('.html')) {
+      const expected = new Map([
+        [locale, canonical],
+        [otherLocale, new URL(counterpartPath, site.url).href],
+      ]);
+      if (
+        counterparts.length !== 2 ||
+        counterparts.some(
+          (link) =>
+            expected.get(link.getAttribute('hreflang') as typeof locale) !==
+            link.getAttribute('href'),
+        )
+      )
+        errors.push(`${label}: hreflang 未正确配对。`);
+    } else if (counterparts.length)
+      errors.push(`${label}: 无对应语种，不应输出 hreflang。`);
     try {
       const url = new URL(canonical);
       if (canonicalSeen.has(url.href))
@@ -132,6 +167,7 @@ export async function auditGeneratedSite(
             !expected ||
             schema.headline !== expected.title ||
             schema.description !== expected.description ||
+            schema.inLanguage !== locale ||
             !Number.isFinite(Date.parse(schema.datePublished))
           )
             errors.push(`${label}: 文章 JSON-LD 与内容不一致。`);
@@ -225,6 +261,28 @@ export async function auditGeneratedSite(
     if (!(await localFile(`/blog/${post.data.slug}/`)))
       errors.push(`正式文章未生成：${post.data.slug}`);
   }
+  // HTML parsers treat <link> as void, unlike its text-bearing RSS element.
+  const englishRss = parse(
+    (await readFile(join(root, 'en/rss.xml'), 'utf8')).replace(
+      /<(\/?)(link)>/g,
+      '<$1feed-link>',
+    ),
+  );
+  const publishedEn = translated.posts.filter(
+    ({ data }) => !data.draft && !data.example,
+  );
+  const englishLinks = new Set(
+    englishRss.querySelectorAll('item feed-link').map((link) => link.text),
+  );
+  if (
+    englishRss.querySelector('channel > language')?.text !== 'en' ||
+    englishRss.querySelectorAll('item').length !== publishedEn.length ||
+    englishLinks.size !== publishedEn.length ||
+    publishedEn.some(
+      ({ data }) => !englishLinks.has(`${site.url}/en/blog/${data.slug}/`),
+    )
+  )
+    errors.push('英文 RSS 与公开译文不一致。');
   const envSecrets = Object.entries(process.env)
     .filter(
       ([key, value]) =>
