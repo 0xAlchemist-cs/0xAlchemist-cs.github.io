@@ -1,37 +1,61 @@
 ---
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 import { breadcrumbs } from '../lib/seo';
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
 ---
 
 <BaseLayout
-  title="关于这里"
-  description="关于 0xAlchemist 的博客：技术实践、知识沉淀与生活随笔的个人空间。"
-  schemas={[breadcrumbs([{ name: '关于', path: '/about/' }])]}
+  title={t('关于这里', 'About')}
+  description={t(
+    '关于 0xAlchemist 的博客：技术实践、知识沉淀与生活随笔的个人空间。',
+    'About 0xAlchemist’s blog, a personal space for engineering notes, learning, and reflections.',
+  )}
+  schemas={[
+    breadcrumbs([{ name: t('关于', 'About'), path: '/about/' }], locale),
+  ]}
 >
   <header class="page-heading">
     <div class="eyebrow">A NOTE FROM THE AUTHOR</div>
-    <h1>你好，我是 0xAlchemist。</h1>
-    <p>很高兴，在这里遇见你。</p>
+    <h1>{t('你好，我是 0xAlchemist。', 'Hi, I’m 0xAlchemist.')}</h1>
+    <p>{t('很高兴，在这里遇见你。', 'Nice to meet you.')}</p>
   </header>
   <article id="author" class="paper prose listing">
-    <h2>为什么写在这里</h2>
+    <h2>{t('为什么写在这里', 'Why I write')}</h2>
     <p>
-      给做过的尝试留下一份记录，给暂时没想明白的问题留一个位置。这是一个以技术为主、也容纳生活与思考的个人博客。
+      {t(
+        '给做过的尝试留下一份记录，给暂时没想明白的问题留一个位置。这是一个以技术为主、也容纳生活与思考的个人博客。',
+        'I write to keep a record of what I’ve tried and make room for questions I haven’t answered. This blog is mostly about technology, with some space for life and reflection.',
+      )}
     </p>
     <p>
-      内容可以五花八门：一次实践、一个工具、一段代码，或某天突然冒出的想法。希望记录本身，能够成为继续探索的起点。
+      {t(
+        '内容可以五花八门：一次实践、一个工具、一段代码，或某天突然冒出的想法。希望记录本身，能够成为继续探索的起点。',
+        'That could be an experiment, a tool, a piece of code, or an idea that appeared out of nowhere. I hope writing it down gives me a place to pick it up again.',
+      )}
     </p>
-    <h2>找到我</h2>
+    <h2>{t('找到我', 'Find me')}</h2>
     <p>
-      我的 GitHub 账号是 <a href={site.github}>0xAlchemist-cs ↗</a>
-      。博客中的项目会在确认公开展示后逐一整理。
+      {t('我的 GitHub 账号是 ', 'Find me on GitHub as ')}
+      <a href={site.github}>0xAlchemist-cs ↗</a>
+      {t(
+        '。博客中的项目会在确认公开展示后逐一整理。',
+        '. I add projects here when they are ready to share publicly.',
+      )}
     </p>
-    <h2>关于本站</h2>
+    <h2>{t('关于本站', 'About this site')}</h2>
     <p>
-      文章以 Markdown 维护，网站由 Astro 静态生成。你可以通过{' '}
-      <a href="/rss.xml">RSS</a> 订阅更新，也可以在 <a href="/archive/">归档</a>{' '}
-      中按时间浏览。
+      {t(
+        '文章以 Markdown 维护，网站由 Astro 静态生成。你可以通过 ',
+        'Posts are written in Markdown and built with Astro. Subscribe by ',
+      )}
+      <a href={href('/rss.xml')}>RSS</a>
+      {t(' 订阅更新，也可以在 ', ' or browse by date in the ')}
+      <a href={href('/archive/')}>{t('归档', 'archive')}</a>
+      {t(' 中按时间浏览。', '.')}
     </p>
   </article>
 </BaseLayout>

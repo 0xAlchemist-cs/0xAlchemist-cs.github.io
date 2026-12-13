@@ -1,21 +1,38 @@
 ---
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { posts, dateLabel, yearLabel } from '../lib/content';
 import { breadcrumbs } from '../lib/seo';
-const all = await posts();
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
+const all = await posts(locale);
 const years = [...new Set(all.map((post) => yearLabel(post.data.publishedAt)))];
 ---
 
 <BaseLayout
-  title="时间归档"
-  description="按年份浏览 0xAlchemist 的全部公开文章。"
-  schemas={[breadcrumbs([{ name: '时间归档', path: '/archive/' }])]}
+  title={t('时间归档', 'Archive')}
+  description={t(
+    '按年份浏览 0xAlchemist 的全部公开文章。',
+    'Browse all publicly published posts by year.',
+  )}
+  schemas={[
+    breadcrumbs(
+      [{ name: t('时间归档', 'Archive'), path: '/archive/' }],
+      locale,
+    ),
+  ]}
 >
   <header class="page-heading">
     <div class="eyebrow">A TRAIL OF THOUGHTS</div>
-    <h1>时间留下的脚注。</h1>
-    <p>共 {all.length} 篇公开记录。一点一点，汇成自己的知识地图。</p>
+    <h1>{t('时间留下的脚注。', 'Footnotes left by time.')}</h1>
+    <p>
+      {t(
+        `共 ${all.length} 篇公开记录。一点一点，汇成自己的知识地图。`,
+        `${all.length} published posts, grouped by year.`,
+      )}
+    </p>
   </header>
   <div class="listing">
     {years.length ? (
@@ -27,18 +44,25 @@ const years = [...new Set(all.map((post) => yearLabel(post.data.publishedAt)))];
             .map((post) => (
               <article class="archive-row">
                 <time datetime={post.data.publishedAt.toISOString()}>
-                  {dateLabel(post.data.publishedAt).slice(5)}
+                  {locale === 'en'
+                    ? dateLabel(post.data.publishedAt, locale)
+                    : dateLabel(post.data.publishedAt).slice(5)}
                 </time>
-                <a href={`/blog/${post.data.slug}/`}>{post.data.title}</a>
-                {post.data.example && <span class="example-label">示例</span>}
+                <a href={href(`/blog/${post.data.slug}/`)}>{post.data.title}</a>
+                {post.data.example && (
+                  <span class="example-label">{t('示例', 'Example')}</span>
+                )}
               </article>
             ))}
         </section>
       ))
     ) : (
       <EmptyState
-        title="时间线尚待书写"
-        description="公开文章会按年份自动归档在这里。"
+        title={t('时间线尚待书写', 'The archive is still empty')}
+        description={t(
+          '公开文章会按年份自动归档在这里。',
+          'Published posts are grouped here by year.',
+        )}
       />
     )}
   </div>

@@ -1,5 +1,6 @@
 import { absolute, site, type SearchVerification } from '../config/site';
 import type { SocialImage } from './social-card';
+import { localizedPath, type Locale } from './i18n';
 
 export function searchVerificationTags(config: SearchVerification) {
   return [
@@ -8,17 +9,21 @@ export function searchVerificationTags(config: SearchVerification) {
   ].filter((tag) => tag.content !== '');
 }
 
-export function breadcrumbs(items: { name: string; path: string }[]) {
+export function breadcrumbs(
+  items: { name: string; path: string }[],
+  locale: Locale = 'zh-CN',
+) {
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: '首页', path: '/' }, ...items].map(
-      (item, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: item.name,
-        item: absolute(item.path),
-      }),
-    ),
+    itemListElement: [
+      { name: locale === 'en' ? 'Home' : '首页', path: '/' },
+      ...items,
+    ].map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absolute(localizedPath(item.path, locale)),
+    })),
   };
 }
 export function articleSchema(
@@ -32,6 +37,7 @@ export function articleSchema(
     canonical?: string;
   },
   image: SocialImage,
+  locale: Locale = 'zh-CN',
 ) {
   return {
     '@type': 'BlogPosting',
@@ -45,8 +51,9 @@ export function articleSchema(
       '@id': absolute('/about/#author'),
       url: absolute('/about/'),
     },
-    mainEntityOfPage: data.canonical ?? absolute(`/blog/${data.slug}/`),
+    mainEntityOfPage:
+      data.canonical ?? absolute(localizedPath(`/blog/${data.slug}/`, locale)),
     image: absolute(image.src),
-    inLanguage: site.language,
+    inLanguage: locale,
   };
 }

@@ -1,4 +1,5 @@
 ---
+import { copyFor, localeOf, localizedPath, topicLabel } from '../../lib/i18n';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
@@ -24,10 +25,16 @@ export async function getStaticPaths() {
 interface Props {
   post: Post;
 }
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
 const { post } = Astro.props;
-const card = await resolveSocialCard(postCard(post.data));
+const card =
+  locale === 'en'
+    ? postCard(post.data, locale)
+    : await resolveSocialCard(postCard(post.data));
 const { Content, headings } = await render(post);
-const all = await posts();
+const all = await posts(locale);
 const index = all.findIndex((entry) => entry.id === post.id);
 const newer = all[index - 1];
 const older = all[index + 1];
@@ -39,7 +46,7 @@ const related = all
         entry.data.tags.some((tag) => post.data.tags.includes(tag))),
   )
   .slice(0, 3);
-const repos = linkedProjects(post, await projects());
+const repos = linkedProjects(post, await projects(locale));
 const otherRepos = post.data.relatedRepos.filter(
   (name) =>
     !repos.some(
@@ -58,41 +65,61 @@ const toc = headings.filter(
   canonical={post.data.canonical}
   socialImage={card.image}
   schemas={[
-    articleSchema(post.data, card.image),
-    breadcrumbs([
-      { name: '文章', path: '/blog/' },
-      { name: post.data.title, path: `/blog/${post.data.slug}/` },
-    ]),
+    articleSchema(post.data, card.image, locale),
+    breadcrumbs(
+      [
+        { name: t('文章', 'Posts'), path: '/blog/' },
+        { name: post.data.title, path: `/blog/${post.data.slug}/` },
+      ],
+      locale,
+    ),
   ]}
   wide
 >
   <Breadcrumb
-    items={[{ label: '文章', href: '/blog/' }, { label: post.data.title }]}
+    items={[
+      { label: t('文章', 'Posts'), href: '/blog/' },
+      { label: post.data.title },
+    ]}
   />
   <div class="article-layout">
     <article class="article-paper" data-pagefind-body>
       {(post.data.example || post.data.draft) && (
         <div class="notice" data-pagefind-ignore>
           {post.data.example
-            ? '这是一篇布局与功能示例，不代表作者真实经历。正式构建会排除本篇。'
-            : '草稿预览：本篇不会进入正式构建。'}
+            ? t(
+                '这是一篇布局与功能示例，不代表作者真实经历。正式构建会排除本篇。',
+                'This layout example is not a real account and is excluded from production.',
+              )
+            : t(
+                '草稿预览：本篇不会进入正式构建。',
+                'Draft preview: this post is excluded from production.',
+              )}
         </div>
       )}
       <header class="article-heading">
         <div class="article-meta">
           <time datetime={post.data.publishedAt.toISOString()}>
-            {dateLabel(post.data.publishedAt)}
+            {dateLabel(post.data.publishedAt, locale)}
           </time>
           <span>·</span>
-          <a href={`/categories/${topicSlug(post.data.category)}/`}>
-            {post.data.category}
+          <a href={href(`/categories/${topicSlug(post.data.category)}/`)}>
+            {topicLabel(post.data.category, locale)}
           </a>
           <span>·</span>
-          <span>{readingMinutes(post.body)} 分钟阅读</span>
+          <span>
+            {t(
+              `${readingMinutes(post.body)} 分钟阅读`,
+              `${readingMinutes(post.body)} min read`,
+            )}
+          </span>
           {post.data.updatedAt && (
             <Fragment>
               <span>·</span>
-              <span>更新于 {dateLabel(post.data.updatedAt)}</span>
+              <span>
+                {t('更新于', 'Updated')}{' '}
+                {dateLabel(post.data.updatedAt, locale)}
+              </span>
             </Fragment>
           )}
         </div>
@@ -102,8 +129,8 @@ const toc = headings.filter(
         </p>
         <div class="tag-list">
           {post.data.tags.map((tag) => (
-            <a class="text-tag" href={`/tags/${topicSlug(tag)}/`}>
-              # {tag}
+            <a class="text-tag" href={href(`/tags/${topicSlug(tag)}/`)}>
+              # {topicLabel(tag, locale)}
             </a>
           ))}
         </div>
@@ -121,7 +148,7 @@ const toc = headings.filter(
       </div>
       {post.data.references.length > 0 && (
         <section class="article-references">
-          <h2>参考资料</h2>
+          <h2>{t('参考资料', 'References')}</h2>
           <ul>
             {post.data.references.map((reference) => (
               <li>
@@ -134,7 +161,7 @@ const toc = headings.filter(
       <div data-pagefind-ignore>
         {otherRepos.length > 0 && (
           <section class="article-references">
-            <h2>相关公开仓库</h2>
+            <h2>{t('相关公开仓库', 'Related public repositories')}</h2>
             <ul>
               {otherRepos.map((name) => (
                 <li>
@@ -146,25 +173,28 @@ const toc = headings.filter(
         )}
         {repos.length > 0 && (
           <section class="related-section">
-            <h2>文章里的项目</h2>
+            <h2>{t('文章里的项目', 'Projects mentioned')}</h2>
             {repos.map((project) => (
               <ProjectCard project={project} />
             ))}
           </section>
         )}
         {(older || newer) && (
-          <nav class="post-navigation" aria-label="相邻文章">
+          <nav
+            class="post-navigation"
+            aria-label={t('相邻文章', 'Adjacent posts')}
+          >
             {older ? (
-              <a href={`/blog/${older.data.slug}/`}>
-                <span>← 更早的一篇</span>
+              <a href={href(`/blog/${older.data.slug}/`)}>
+                <span>{t('← 更早的一篇', '← Older post')}</span>
                 {older.data.title}
               </a>
             ) : (
               <span />
             )}
             {newer && (
-              <a href={`/blog/${newer.data.slug}/`}>
-                <span>更新的一篇 →</span>
+              <a href={href(`/blog/${newer.data.slug}/`)}>
+                <span>{t('更新的一篇 →', 'Newer post →')}</span>
                 {newer.data.title}
               </a>
             )}
@@ -172,7 +202,7 @@ const toc = headings.filter(
         )}
         {related.length > 0 && (
           <section class="related-section">
-            <h2>或许也想读</h2>
+            <h2>{t('或许也想读', 'You might also like')}</h2>
             {related.map((entry) => (
               <ArticleCard post={entry} />
             ))}
@@ -181,9 +211,9 @@ const toc = headings.filter(
       </div>
     </article>
     {toc.length > 0 && (
-      <aside class="toc" aria-label="文章目录">
+      <aside class="toc" aria-label={t('文章目录', 'Table of contents')}>
         <details id="article-toc" open>
-          <summary>本篇目录</summary>
+          <summary>{t('本篇目录', 'On this page')}</summary>
           <ol>
             {toc.map((heading) => (
               <li class={`depth-${heading.depth}`}>
@@ -197,23 +227,28 @@ const toc = headings.filter(
   </div>
 </BaseLayout>
 <script>
+  import { copyFor } from '../../lib/i18n';
+  const say = copyFor(document.documentElement.lang === 'en' ? 'en' : 'zh-CN');
   const toc = document.querySelector<HTMLDetailsElement>('#article-toc');
   if (toc && matchMedia('(max-width: 800px)').matches) toc.open = false;
   document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-code';
-    button.textContent = '复制代码';
-    button.setAttribute('aria-label', '复制这段代码');
+    button.textContent = say('复制代码', 'Copy code');
+    button.setAttribute('aria-label', say('复制这段代码', 'Copy this code'));
     button.setAttribute('aria-live', 'polite');
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(
           pre.querySelector('code')?.textContent ?? '',
         );
-        button.textContent = '已复制';
+        button.textContent = say('已复制', 'Copied');
       } catch {
-        button.textContent = '请手动选择复制';
+        button.textContent = say(
+          '请手动选择复制',
+          'Select and copy the code manually',
+        );
       }
       setTimeout(() => {
         button.textContent = '复制代码';

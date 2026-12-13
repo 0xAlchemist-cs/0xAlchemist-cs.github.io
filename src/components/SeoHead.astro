@@ -2,6 +2,7 @@
 import { site, absolute, searchVerification } from '../config/site';
 import { defaultSocialImage, type SocialImage } from '../lib/social-card';
 import { searchVerificationTags } from '../lib/seo';
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
 interface Props {
   title?: string;
   description?: string;
@@ -9,16 +10,28 @@ interface Props {
   noindex?: boolean;
   schemas?: Record<string, unknown>[];
   socialImage?: SocialImage;
+  alternate?: string;
 }
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const siteTitle = t(site.title, '0xAlchemist’s Blog');
 const {
   title,
-  description = site.description,
+  description = t(
+    site.description,
+    'Notes on building things, working through problems, and paying attention to life.',
+  ),
   canonical = absolute(Astro.url.pathname),
   noindex = false,
   schemas = [],
   socialImage = defaultSocialImage,
+  alternate,
 } = Astro.props;
-const fullTitle = title ? `${title} · ${site.title}` : site.title;
+const fullTitle = title ? `${title} · ${siteTitle}` : siteTitle;
+const socialAlt =
+  socialImage === defaultSocialImage
+    ? t(defaultSocialImage.alt, '0xAlchemist’s Blog')
+    : socialImage.alt;
 const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 const verificationTags = searchVerificationTags(searchVerification);
 ---
@@ -33,12 +46,22 @@ const verificationTags = searchVerificationTags(searchVerification);
 ))}
 <meta name="theme-color" content="#f7f8fc" />
 <link rel="canonical" href={canonical} />
+{alternate && !noindex && (
+  <Fragment>
+    <link rel="alternate" hreflang={locale} href={canonical} />
+    <link
+      rel="alternate"
+      hreflang={localeOf(alternate)}
+      href={absolute(alternate)}
+    />
+  </Fragment>
+)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link
   rel="alternate"
   type="application/rss+xml"
-  title={site.title}
-  href={absolute('/rss.xml')}
+  title={siteTitle}
+  href={absolute(localizedPath('/rss.xml', locale))}
 />
 {(noindex || import.meta.env.DEV) && (
   <meta name="robots" content="noindex, follow" />
@@ -52,10 +75,10 @@ const verificationTags = searchVerificationTags(searchVerification);
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:site_name" content={site.title} />
-<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content={siteTitle} />
+<meta property="og:locale" content={t('zh_CN', 'en_US')} />
 <meta property="og:image" content={absolute(socialImage.src)} />
-<meta property="og:image:alt" content={socialImage.alt} />
+<meta property="og:image:alt" content={socialAlt} />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content={String(socialImage.width)} />
 <meta property="og:image:height" content={String(socialImage.height)} />
@@ -63,7 +86,7 @@ const verificationTags = searchVerificationTags(searchVerification);
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={absolute(socialImage.src)} />
-<meta name="twitter:image:alt" content={socialImage.alt} />
+<meta name="twitter:image:alt" content={socialAlt} />
 {schemas.map((schema) => (
   <script
     type="application/ld+json"

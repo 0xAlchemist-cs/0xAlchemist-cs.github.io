@@ -1,17 +1,21 @@
 ---
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
 interface Props {
   items: { label: string; href?: string }[];
 }
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
 const { items } = Astro.props;
 ---
 
-<nav class="breadcrumb" aria-label="面包屑">
-  <a href="/">首页</a>
+<nav class="breadcrumb" aria-label={t('面包屑', 'Breadcrumb')}>
+  <a href={href('/')}>{t('首页', 'Home')}</a>
   {items.map((item) => (
     <Fragment>
       <span aria-hidden="true">/</span>
       {item.href ? (
-        <a href={item.href}>{item.label}</a>
+        <a href={href(item.href)}>{item.label}</a>
       ) : (
         <span aria-current="page">{item.label}</span>
       )}

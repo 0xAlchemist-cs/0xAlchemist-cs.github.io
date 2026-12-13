@@ -3,6 +3,8 @@ import SeoHead from '../components/SeoHead.astro';
 import Header from '../components/Header.astro';
 import ParticleBackground from '../components/ParticleBackground.astro';
 import { site, absolute } from '../config/site';
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
+import { alternatePath } from '../lib/content';
 import type { SocialImage } from '../lib/social-card';
 import '../styles/global.css';
 interface Props {
@@ -15,12 +17,16 @@ interface Props {
   wide?: boolean;
 }
 const { schemas = [], wide = false, ...seo } = Astro.props;
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
+const alternate = await alternatePath(Astro.url.pathname, locale);
 const globalSchemas = [
   {
     '@type': 'WebSite',
-    name: site.title,
-    url: absolute('/'),
-    inLanguage: site.language,
+    name: t(site.title, '0xAlchemist’s Blog'),
+    url: absolute(href('/')),
+    inLanguage: locale,
   },
   {
     '@type': 'Person',
@@ -33,38 +39,50 @@ const globalSchemas = [
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={locale}>
   <head>
-    <SeoHead {...seo} schemas={[...globalSchemas, ...schemas]} />
+    <SeoHead
+      {...seo}
+      alternate={alternate}
+      schemas={[...globalSchemas, ...schemas]}
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">
-      跳到正文
+      {t('跳到正文', 'Skip to content')}
     </a>
     <ParticleBackground />
     <div class="site-shell">
       {import.meta.env.DEV && (
         <div class="preview-notice">
-          本地开发预览 · 包含明确标注的示例与草稿，正式构建会排除这些内容。
+          {t(
+            '本地开发预览 · 包含明确标注的示例与草稿，正式构建会排除这些内容。',
+            'Local preview · Examples and drafts are labeled and excluded from production.',
+          )}
         </div>
       )}
-      <Header />
+      <Header alternate={alternate} />
       <main id="main" class:list={[{ 'wide-content': wide }]} tabindex="-1">
         <slot />
       </main>
       <footer class="site-footer">
         <div>
-          <a class="footer-name" href="/">
+          <a class="footer-name" href={href('/')}>
             0xAlchemist
           </a>
-          <span>记录，让想法慢慢成形。</span>
+          <span>
+            {t(
+              '记录，让想法慢慢成形。',
+              'Writing gives ideas room to take shape.',
+            )}
+          </span>
         </div>
         <div class="footer-links">
-          <a href="/archive/">归档</a>
-          <a href="/rss.xml">RSS ↗</a>
+          <a href={href('/archive/')}>{t('归档', 'Archive')}</a>
+          <a href={href('/rss.xml')}>RSS ↗</a>
           <a href={site.github}>GitHub ↗</a>
           <button id="motion-toggle" type="button" aria-pressed="true">
-            背景动态
+            {t('背景动态', 'Background motion')}
           </button>
         </div>
         <p>

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { site } from '../config/site';
 import { readApprovedShareArt, type ApprovedShareArt } from './share-art';
+import { topicLabel, type Locale } from './i18n';
 
 export interface SocialImage {
   src: string;
@@ -69,6 +70,7 @@ function card(
   title: string,
   label: string,
   tags: string[],
+  locale: Locale,
 ): SocialCard {
   const rendered = {
     kind,
@@ -76,7 +78,7 @@ function card(
     label,
     tags: tags.slice(0, 3),
     author: site.author,
-    siteTitle: site.title,
+    siteTitle: locale === 'en' ? '0xAlchemist’s Blog' : site.title,
     siteHost: new URL(site.url).hostname,
     templateVersion: 'social-card-1',
     fontVersion: 'NotoSansCJKsc-Regular-Sans2.004-2c76254f6fc3',
@@ -97,19 +99,39 @@ function card(
   };
 }
 
-export function postCard(data: {
-  slug: string;
-  title: string;
-  category: string;
-  tags: string[];
-}): SocialCard {
-  return card('blog', data.slug, data.title, data.category, data.tags);
+export function postCard(
+  data: {
+    slug: string;
+    title: string;
+    category: string;
+    tags: string[];
+  },
+  locale: Locale = 'zh-CN',
+): SocialCard {
+  return card(
+    'blog',
+    data.slug,
+    data.title,
+    topicLabel(data.category, locale),
+    data.tags.map((tag) => topicLabel(tag, locale)),
+    locale,
+  );
 }
 
-export function projectCard(data: {
-  slug: string;
-  displayName: string;
-  techStack: string[];
-}): SocialCard {
-  return card('projects', data.slug, data.displayName, '项目', data.techStack);
+export function projectCard(
+  data: {
+    slug: string;
+    displayName: string;
+    techStack: string[];
+  },
+  locale: Locale = 'zh-CN',
+): SocialCard {
+  return card(
+    'projects',
+    data.slug,
+    data.displayName,
+    locale === 'en' ? 'Project' : '项目',
+    data.techStack,
+    locale,
+  );
 }

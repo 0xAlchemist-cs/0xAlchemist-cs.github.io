@@ -1,15 +1,31 @@
 ---
-const path = Astro.url.pathname;
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
+interface Props {
+  alternate?: string;
+}
+const { alternate } = Astro.props;
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
+const path = localizedPath(Astro.url.pathname, 'zh-CN');
 const links = [
-  { href: '/blog/', label: '文章', match: ['/blog/', '/archive/'] },
-  { href: '/categories/', label: '主题', match: ['/categories/', '/tags/'] },
-  { href: '/projects/', label: '项目', match: ['/projects/'] },
-  { href: '/about/', label: '关于', match: ['/about/'] },
+  { href: '/blog/', label: t('文章', 'Posts'), match: ['/blog/', '/archive/'] },
+  {
+    href: '/categories/',
+    label: t('主题', 'Topics'),
+    match: ['/categories/', '/tags/'],
+  },
+  { href: '/projects/', label: t('项目', 'Projects'), match: ['/projects/'] },
+  { href: '/about/', label: t('关于', 'About'), match: ['/about/'] },
 ];
 ---
 
 <header class="site-header">
-  <a class="brand" href="/" aria-label="0xAlchemist 的博客首页">
+  <a
+    class="brand"
+    href={href('/')}
+    aria-label={t('0xAlchemist 的博客首页', '0xAlchemist’s blog home')}
+  >
     <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
       <path
         d="M20 2 37 12v20L20 42 3 32V12Z"
@@ -23,13 +39,16 @@ const links = [
       />
     </svg>
     <span>
-      0xAlchemist<span class="brand-sub">随记 · 实践 · 思考</span>
+      0xAlchemist
+      <span class="brand-sub">
+        {t('随记 · 实践 · 思考', 'Notes · Projects · Ideas')}
+      </span>
     </span>
   </a>
-  <nav aria-label="主导航">
+  <nav aria-label={t('主导航', 'Main navigation')}>
     {links.map((link) => (
       <a
-        href={link.href}
+        href={href(link.href)}
         aria-current={
           link.match.some((prefix) => path.startsWith(prefix))
             ? 'page'
@@ -40,9 +59,9 @@ const links = [
       </a>
     ))}
     <a
-      href="/search/"
+      href={href('/search/')}
       class="search-link"
-      aria-label="搜索文章与项目"
+      aria-label={t('搜索文章与项目', 'Search posts and projects')}
       aria-current={path === '/search/' ? 'page' : undefined}
     >
       <svg
@@ -57,7 +76,18 @@ const links = [
         <circle cx="10.5" cy="10.5" r="6.5" />
         <path d="m16 16 5 5" />
       </svg>
-      <span>搜索</span>
+      <span>{t('搜索', 'Search')}</span>
     </a>
+    {alternate && (
+      <a
+        class="language-switch"
+        href={alternate}
+        lang={localeOf(alternate)}
+        hreflang={localeOf(alternate)}
+        aria-label={t('Read in English', '切换到简体中文')}
+      >
+        {t('EN', '中文')}
+      </a>
+    )}
   </nav>
 </header>

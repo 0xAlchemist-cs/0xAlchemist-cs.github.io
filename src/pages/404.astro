@@ -1,28 +1,41 @@
 ---
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { absolute } from '../config/site';
+const locale = localeOf(Astro.url.pathname);
+const t = copyFor(locale);
+const href = (path: string) => localizedPath(path, locale);
 ---
 
 <BaseLayout
-  title="页面未找到"
-  description="这个地址没有对应的页面，可以返回文章列表继续阅读。"
-  canonical={absolute('/404.html')}
+  title={t('页面未找到', 'Page not found')}
+  description={t(
+    '这个地址没有对应的页面，可以返回文章列表继续阅读。',
+    'This address doesn’t match a page. Return to the blog to keep reading.',
+  )}
+  canonical={absolute(href('/404.html'))}
   noindex
 >
   <section class="hero">
     <div class="eyebrow">404 · A SMALL DETOUR</div>
-    <h1>这条线，暂时没有连上。</h1>
+    <h1>{t('这条线，暂时没有连上。', 'This trail ends here.')}</h1>
     <p>
-      页面可能已经移动，也可能只是输错了地址。
+      {t(
+        '页面可能已经移动，也可能只是输错了地址。',
+        'The page may have moved, or the address may be mistyped.',
+      )}
       <br />
-      不妨回到文章里，找另一条思路。
+      {t(
+        '不妨回到文章里，找另一条思路。',
+        'Head back to the blog and try another trail.',
+      )}
     </p>
     <div class="hero-bottom">
-      <a class="inline-link" href="/">
-        返回首页 →
+      <a class="inline-link" href={href('/')}>
+        {t('返回首页 →', 'Return home →')}
       </a>
-      <a class="inline-link" href="/blog/">
-        浏览文章 →
+      <a class="inline-link" href={href('/blog/')}>
+        {t('浏览文章 →', 'Browse posts →')}
       </a>
     </div>
   </section>

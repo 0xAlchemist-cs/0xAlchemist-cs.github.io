@@ -1,7 +1,10 @@
-import { loadContent } from './content-files';
+import { loadContent, loadTranslations } from './content-files';
 import { writeReport } from './report';
 
-const { posts, projects, errors } = await loadContent();
+const content = await loadContent();
+const translated = await loadTranslations(content);
+const { posts, projects, errors } = content;
+errors.push(...translated.errors);
 const warnings: string[] = [];
 for (const collection of [posts, projects]) {
   const seen = new Set<string>();
@@ -12,7 +15,7 @@ for (const collection of [posts, projects]) {
   }
 }
 const titles = new Set<string>();
-for (const post of posts) {
+for (const post of [...posts, ...translated.posts]) {
   const prefix = post.file;
   if (titles.has(post.data.title)) errors.push(`${prefix}: 文章标题重复。`);
   titles.add(post.data.title);
@@ -54,7 +57,11 @@ for (const project of projects) {
 if (!posts.some((post) => !post.data.draft && !post.data.example))
   warnings.push('尚无真实公开文章；本地构建允许，正式发布门禁会阻止上线。');
 await writeReport('seo-content', {
-  checked: posts.length + projects.length,
+  checked:
+    posts.length +
+    projects.length +
+    translated.posts.length +
+    translated.projects.length,
   errors,
   warnings,
 });

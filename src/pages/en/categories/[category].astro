@@ -1,0 +1,12 @@
+---
+import Page from '../../categories/[category].astro';
+import { posts, topicGroups } from '../../../lib/content';
+export async function getStaticPaths() {
+  return topicGroups(await posts('en'), 'category').map((group) => ({
+    params: { category: decodeURIComponent(group.slug) },
+    props: group,
+  }));
+}
+---
+
+<Page {...Astro.props} />
