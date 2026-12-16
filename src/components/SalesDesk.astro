@@ -1,0 +1,238 @@
+---
+import { copyFor, localeOf } from '../lib/i18n';
+const t = copyFor(localeOf(Astro.url.pathname));
+const leads = [
+  {
+    name: 'Studio North',
+    region: 'AU',
+    role: t('厨房设计', 'Kitchen design'),
+    source: t('项目作品页', 'Project gallery'),
+    quote:
+      '“Our latest kitchen pairs a flush-mounted sink with a slim worktop.”',
+    signal: t(
+      '项目涉及水槽开孔，值得讨论岩板加工。照片不能证明工作室有自己的加工厂。',
+      'The sink cutout gives us a reason to discuss fabrication. The gallery does not establish who cuts the slabs.',
+    ),
+    ask: t('先找负责开孔的人', 'Find out who cuts the slab'),
+    why: t(
+      '如果加工外包，送样给设计师就无法验证崩边风险。先确认加工方，再约一次试切。',
+      'A sample on a designer’s desk tells us little about edge chipping. Identify the fabricator before arranging a test cut.',
+    ),
+    subject: 'Sink cutouts on your kitchen projects',
+    opener:
+      'I noticed the flush-mounted sink in your latest kitchen. We supply sintered stone for slim worktops.',
+    questions: [
+      'Do you cut the openings in-house or work with a local fabricator?',
+      'Would a one-page cutout guide be useful for your fabricator?',
+    ],
+    reply: 'Our partner cuts the slabs. Can you share a guide?',
+    next: t(
+      '发开孔指南，征得许可后联系加工方。等对方确认设备和试切档期，再安排样板。',
+      'Send the guide and ask for an introduction. Confirm tooling and a test slot before shipping.',
+    ),
+  },
+  {
+    name: 'Harbor Surfaces',
+    region: 'US',
+    role: t('材料经销', 'Distribution'),
+    source: t('经销商新品目录', 'New arrivals catalog'),
+    quote:
+      '“Our showroom now carries three new matte finishes. Sample boards available on request.”',
+    signal: t(
+      '展厅新增哑光系列，并接受索样。目录没有透露销量，也不能证明经销商正在寻找新供应商。',
+      'The showroom added matte finishes and offers samples. The listing says nothing about sales volume or supplier demand.',
+    ),
+    ask: t('先问下一次选品时间', 'Find the next buying window'),
+    why: t(
+      '刚上新时，展位可能已经排满。我会先了解选品节奏，让买手决定是否需要色板。',
+      'The new range may already fill the display. Ask the buyer when the range reopens before spending money on sample boards.',
+    ),
+    subject: 'Your next matte surface review',
+    opener:
+      'I saw the three matte finishes you added to the showroom. Our sintered stone range includes two warm neutrals.',
+    questions: [
+      'When do you next review finishes for the showroom?',
+      'May I send a side-by-side finish sheet for your next range review?',
+    ],
+    reply: 'We review in March. Please send the two finishes.',
+    next: t(
+      '发两款花色对比页，确认三月评审日期。评审前两周再问是否需要实物色板。',
+      'Send the comparison and confirm the March review date. Check two weeks before the review whether physical samples would help.',
+    ),
+  },
+  {
+    name: 'Banyan Build',
+    region: 'ID',
+    role: t('工程承包', 'Contracting'),
+    source: t('酒店项目简报', 'Hotel project brief'),
+    quote:
+      '“Phase two covers guest bathrooms. Alternative finishes require architect approval.”',
+    signal: t(
+      '二期涉及客房卫浴，替代材料需建筑师批准。简报没有写送审截止时间或采购数量。',
+      'Bathrooms are in scope and substitutions need approval. The brief gives neither a submission deadline nor an order quantity.',
+    ),
+    ask: t('先核实替代材料还能否送审', 'Check whether substitutions are open'),
+    why: t(
+      '即使有价格优势，错过送审也进不了材料表。先找项目负责人确认窗口和所需文件。',
+      'A lower price won’t reopen a closed specification. Confirm the deadline and required documents with the project lead.',
+    ),
+    subject: 'Phase two bathroom finishes',
+    opener:
+      'Your hotel brief mentions architect approval for alternative finishes. We supply sintered stone for vanity tops.',
+    questions: [
+      'Is the architect still reviewing alternatives for phase two?',
+      'Would a technical sheet help your architect screen our material before sampling?',
+    ],
+    reply: 'The architect is reviewing options until Friday. Send specs.',
+    next: t(
+      '当天发送技术资料，确认建筑师已收到。周五前核对缺项，获准后再谈送样。',
+      'Send specifications today and confirm receipt. Check for missing documents before Friday and wait for approval before sampling.',
+    ),
+  },
+];
+const steps = [
+  t('发现线索', 'Discover'),
+  t('人工判断', 'Qualify'),
+  t('英文开发信', 'Draft'),
+  t('跟进记录', 'Follow-up'),
+];
+---
+
+<div class="desk">
+  <div class="desk-tabs">
+    {steps.map((label, j) => (
+      <button data-step={j} aria-pressed={j === 0}>
+        0{j + 1} <span>{label}</span>
+      </button>
+    ))}
+  </div>
+  <div class="desk-body">
+    <div class="inbox">
+      <div class="cover flow" aria-hidden="true"></div>
+      {leads.map((lead, i) => (
+        <button data-lead={i} aria-pressed={i === 0}>
+          <b>{lead.region}</b>
+          <span>
+            {lead.name}
+            <small>{lead.role}</small>
+          </span>
+        </button>
+      ))}
+    </div>
+    <div class="dispatch">
+      <div class="dateline">
+        <span>
+          {leads.map((l, i) => (
+            <strong data-client={i} hidden={i !== 0}>
+              {l.name}
+            </strong>
+          ))}
+        </span>{' '}
+        <small>
+          {t(
+            '虚构线索 · 预设 AI 草稿 · 不发送',
+            'Fictional leads · preset AI drafts · no sending',
+          )}
+        </small>
+      </div>
+      <div data-panel>
+        {leads.map((l, i) => (
+          <div data-client={i} hidden={i !== 0}>
+            <small>{l.source}</small>
+            <blockquote lang="en">{l.quote}</blockquote>
+            <h3>{t('AI 线索摘要', 'AI signal summary')}</h3>
+            <p>{l.signal}</p>
+          </div>
+        ))}
+      </div>
+      <div data-panel hidden>
+        {leads.map((l, i) => (
+          <div data-client={i} hidden={i !== 0}>
+            <small>{t('我的判断', 'My assessment')}</small>
+            <h3>{l.ask}</h3>
+            <p>{l.why}</p>
+          </div>
+        ))}
+        <div class="choices">
+          {[
+            t('先提问', 'Ask a question'),
+            t('先提供资料', 'Offer a resource'),
+          ].map((label, i) => (
+            <button data-tone={i} aria-pressed={i === 0}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div data-panel hidden>
+        {leads.map((l, i) => (
+          <div data-client={i} hidden={i !== 0} lang="en" class="letter">
+            <h3>Subject: {l.subject}</h3>
+            <p>Hi {l.name} team,</p>
+            <p>{l.opener}</p>
+            {l.questions.map((q, j) => (
+              <p data-question={j} hidden={j !== 0}>
+                {q}
+              </p>
+            ))}
+            <p>
+              Best,
+              <br />
+              0xAlchemist
+            </p>
+          </div>
+        ))}
+      </div>
+      <div data-panel hidden>
+        <small>{t('模拟首次触达后的反馈', 'Simulate a response')}</small>
+        <div class="choices">
+          {[
+            t('有兴趣', 'Interested'),
+            t('未回复', 'No reply'),
+            t('拒绝联系', 'Opt out'),
+          ].map((label, i) => (
+            <button data-reply={i} aria-pressed={i === 0}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          <div data-result="0">
+            {leads.map((l, i) => (
+              <div data-client={i} hidden={i !== 0}>
+                <blockquote lang="en">“{l.reply}”</blockquote>
+                <h3>{t('今天 · 回复并确认', 'Today · Reply and confirm')}</h3>
+                <p>{l.next}</p>
+              </div>
+            ))}
+          </div>
+          <div data-result="1" hidden>
+            <h3>{t('第 5 个工作日 · 提醒一次', 'Day 5 · One follow-up')}</h3>
+            <p>
+              {t(
+                '在原邮件下补充一句与项目有关的问题。若仍无回复，暂停跟进，不把沉默记成意向。',
+                'Follow up in the same thread with one project-specific question. If there’s still no reply, pause outreach. Silence is not buying intent.',
+              )}
+            </p>
+          </div>
+          <div data-result="2" hidden>
+            <h3>{t('立即停止联系', 'Stop outreach now')}</h3>
+            <p>
+              {t(
+                '标记为禁止联系，取消后续触达任务，不再发送资料。',
+                'Mark the contact as opted out, cancel follow-ups and do not send materials.',
+              )}
+            </p>
+          </div>
+        </div>
+      </div>
+      <button id="advance">
+        {[...steps.slice(1), t('重新看线索', 'Back to leads')].map(
+          (label, i) => (
+            <span hidden={i !== 0}>{label} →</span>
+          ),
+        )}
+      </button>
+    </div>
+  </div>
+</div>
