@@ -1,5 +1,3 @@
-import { globe } from '../lib/portfolio-globe';
-
 const swap = (group, panels) => {
   const buttons = [...document.querySelectorAll(group + ' button')],
     items = [...document.querySelectorAll(panels)];
@@ -20,23 +18,3 @@ const update = () => {
 };
 window.addEventListener('hashchange', update);
 update();
-
-const canvas = document.querySelector('#atlas-canvas');
-const motion = document.querySelector('#atlas-motion');
-const dialog = document.querySelector('#atlas-state');
-if (
-  canvas instanceof HTMLCanvasElement &&
-  motion instanceof HTMLButtonElement
-) {
-  globe(canvas, motion, dialog instanceof HTMLDialogElement ? dialog : null, {
-    color: [144, 207, 226],
-    autoplay: false,
-    onReady() {
-      canvas.closest('.atlas')?.classList.add('is-live');
-      motion.hidden = false;
-    },
-  }).catch(() => {
-    motion.hidden = true;
-    canvas.hidden = true;
-  });
-}

@@ -52,39 +52,30 @@ test('an isolated build does not surface hidden articles as reading links', asyn
   );
 });
 
-test('the anonymous atlas has a keyboard-controlled globe and a motion toggle', async ({
+test('the editorial cover has one original globe and two working entry points', async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(authoredSite + '/interview/');
-  await expect(page).toHaveTitle(/经纬/);
+  const plate = page.locator('.exhibit-stage img');
+  await expect(plate).toBeVisible();
+  await plate.evaluate((image: HTMLImageElement) => image.decode());
   await expect(page.locator('footer .wordmark')).toHaveText('MERIDIAN');
-  const globe = page.locator('#atlas-canvas');
-  const motion = page.locator('#atlas-motion');
-  await expect(page.locator('.atlas')).toHaveClass(/is-live/);
-  await expect(globe).toBeVisible();
-  await expect(motion).toBeVisible();
-  const still = await globe.evaluate((el: HTMLCanvasElement) => el.toDataURL());
-  await globe.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect
-    .poll(() => globe.evaluate((el: HTMLCanvasElement) => el.toDataURL()))
-    .not.toBe(still);
-  const before = await motion.getAttribute('aria-label');
-  await motion.click();
-  await expect(motion).not.toHaveAttribute('aria-label', before!);
-  await motion.click();
-  await expect(motion).toHaveAttribute('aria-label', before!);
+  await page.locator('.exhibit-caption a').first().click();
+  await expect(page).toHaveURL(/#work$/);
+  await page.locator('.exhibit-caption a').last().click();
+  await expect(page).toHaveURL(/#reading$/);
+  await expect(page.locator('#reading')).toBeVisible();
 });
 
-test('the showcase remains readable when the globe texture cannot load', async ({
+test('the cover still offers articles when the main artwork cannot load', async ({
   page,
 }) => {
-  await page.route('**/images/portfolio-land.png', (route) => route.abort());
+  await page.route('**/images/meridian-plate.webp', (route) => route.abort());
   await page.goto(authoredSite + '/en/interview/');
-  await expect(page.locator('.atlas')).toBeVisible();
-  await expect(page.locator('#atlas-motion')).toBeHidden();
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'From the field',
+  );
   await expect(page.locator('footer .wordmark')).toHaveText('MERIDIAN');
-  await expect(page.locator('a[href="#reading"]').first()).toBeAttached();
+  await page.locator('.exhibit-caption a').last().click();
+  await expect(page).toHaveURL(/#reading$/);
 });

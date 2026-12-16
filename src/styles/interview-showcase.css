@@ -895,3 +895,332 @@ footer .wrap div {
     width: 100%;
   }
 }
+
+:root {
+  --ink: #252722;
+  --quiet: #5c6258;
+  --line: #d2d5cb;
+  --paper: #f8f7f2;
+  --accent: #315949;
+}
+body {
+  background: var(--paper);
+}
+.paper-header {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+}
+.paper-header .paper-nav {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.paper-brand {
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 19px;
+  line-height: 1;
+  text-decoration: none;
+}
+html[lang='en'] .paper-brand {
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.19em;
+}
+.paper-brand small {
+  margin-left: 12px;
+  font: 700 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--quiet);
+}
+.paper-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3.4vw, 49px);
+}
+.paper-links a {
+  font-size: 13px;
+  font-weight: 650;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.paper-links a:hover {
+  text-decoration: underline;
+}
+.paper-links .lang {
+  padding-left: clamp(14px, 2.4vw, 25px);
+  border-left: 1px solid var(--line);
+  min-height: 19px;
+}
+.editorial {
+  padding-top: clamp(50px, 7.8vh, 89px);
+}
+.editorial-heading {
+  text-align: center;
+}
+.exhibit-kicker {
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  font: 650 0.74rem/1.4 var(--mono);
+  letter-spacing: 0.23em;
+}
+.exhibit-kicker span {
+  width: 20px;
+  height: 1px;
+  background: #8b9d8d;
+}
+.editorial h1 {
+  color: var(--ink);
+  font-size: clamp(3.12rem, 7.2vw, 7.15rem);
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  padding-inline: 0.06em;
+  margin: 15px 0 18px;
+}
+html[lang='en'] .editorial h1 {
+  font: 400 clamp(3.3rem, 7.3vw, 7.2rem)/0.96 var(--serif);
+  letter-spacing: -0.06em;
+}
+.en-break {
+  display: none;
+}
+.exhibit-deck {
+  color: var(--quiet);
+  font-size: clamp(0.94rem, 1.45vw, 1.11rem);
+  line-height: 1.7;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.exhibit {
+  margin: clamp(29px, 4.4vh, 52px) auto 0;
+}
+.exhibit-stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(345px, 51vh, 552px);
+  overflow: hidden;
+  display: grid;
+  place-items: start center;
+  background: radial-gradient(
+    ellipse at 47% 11%,
+    #f0f0e6 0%,
+    #e6e8dc 47%,
+    #d1dacd 100%
+  );
+}
+.exhibit-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background: linear-gradient(
+    101deg,
+    transparent 0%,
+    transparent 49.92%,
+    #9cad9d 50%,
+    transparent 50.08%
+  );
+  pointer-events: none;
+}
+.exhibit-stage img {
+  position: absolute;
+  display: block;
+  width: min(61%, 524px);
+  height: auto;
+  top: clamp(2px, 1.7vh, 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(12px 24px 31px #27342b46);
+}
+.plate-id,
+.plate-index,
+.plate-coord {
+  position: absolute;
+  z-index: 2;
+  color: #4f6455;
+  font: 700 0.68rem/1.55 var(--mono);
+  letter-spacing: 0.135em;
+}
+.plate-id {
+  top: 21px;
+  left: 22px;
+}
+.plate-id small {
+  font: inherit;
+  opacity: 0.7;
+}
+.plate-coord {
+  right: 22px;
+  top: 21px;
+  text-align: right;
+}
+.plate-index {
+  right: 22px;
+  bottom: 17px;
+}
+.exhibit-caption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.exhibit-caption a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 64px;
+  padding-inline: 17px;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.exhibit-caption a + a {
+  border-left: 1px solid var(--line);
+}
+.exhibit-caption a:hover {
+  background: #edf0e7;
+}
+.exhibit-caption span,
+.exhibit-caption b {
+  color: var(--accent);
+  font: 700 0.76rem/1 var(--mono);
+}
+.editorial + .section {
+  border-top: 0;
+}
+.section h2 {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+.board {
+  background: var(--paper);
+}
+.read-section {
+  background: #fffefa;
+}
+.office {
+  background: #eef0e8;
+}
+.sheet {
+  box-shadow: none;
+  border-top-color: #586c59;
+}
+.k {
+  color: var(--accent);
+}
+footer {
+  background: var(--paper);
+  color: var(--quiet);
+  border-top: 1px solid var(--line);
+}
+footer .wordmark {
+  color: var(--ink);
+}
+@media (max-width: 810px) {
+  .exhibit-stage img {
+    width: min(76%, 553px);
+  }
+  .exhibit-stage {
+    height: clamp(325px, 56vw, 460px);
+  }
+}
+@media (max-width: 560px) {
+  .paper-header .paper-nav {
+    min-height: 59px;
+  }
+  .paper-brand {
+    font-size: 16px;
+  }
+  .paper-brand small {
+    font-size: 0.56rem;
+    margin-left: 7px;
+  }
+  .paper-links {
+    gap: 14px;
+  }
+  .editorial {
+    padding-top: 42px;
+  }
+  .editorial h1 {
+    font-size: clamp(2.38rem, 9vw, 3.25rem);
+    margin-top: 11px;
+    margin-bottom: 12px;
+  }
+  html[lang='en'] .editorial h1 {
+    font-size: clamp(2.7rem, 11vw, 3.6rem);
+  }
+  .en-break {
+    display: inline;
+  }
+  .exhibit-stage {
+    height: clamp(250px, 78vw, 354px);
+  }
+  .exhibit-stage img {
+    width: 102%;
+    max-width: 398px;
+    top: 14px;
+  }
+  .plate-id,
+  .plate-coord,
+  .plate-index {
+    font-size: 0.53rem;
+    letter-spacing: 0.06em;
+  }
+  .plate-id {
+    top: 9px;
+    left: 10px;
+  }
+  .plate-coord {
+    top: 9px;
+    right: 10px;
+  }
+  .plate-index {
+    right: 10px;
+    bottom: 8px;
+  }
+  .exhibit-caption a {
+    min-height: 56px;
+    padding-inline: 9px;
+    gap: 6px;
+    font-size: 0.79rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-caption a,
+  .paper-links a {
+    transition: background-color 0.2s ease;
+  }
+}
+@media print {
+  .paper-links,
+  .exhibit-caption {
+    display: none;
+  }
+  .editorial {
+    padding-top: 18px;
+  }
+  .exhibit-stage {
+    height: 270px;
+  }
+  .exhibit-stage img {
+    width: 270px;
+  }
+}
+
+@media (max-width: 560px) {
+  .exhibit-stage .plate-index {
+    display: none;
+  }
+}
