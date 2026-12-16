@@ -1,0 +1,81 @@
+---
+import { interviewTrails } from '../lib/interview-trails';
+import { posts, readingMinutes } from '../lib/content';
+import { copyFor, localizedPath, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = copyFor(locale);
+const bySlug = new Map(
+  (await posts(locale))
+    .filter((post) => !post.data.draft && !post.data.example)
+    .map((post) => [post.data.slug, post]),
+);
+const trails = interviewTrails
+  .map((trail) => ({
+    ...trail,
+    articles: trail.slugs.flatMap((slug) => {
+      const post = bySlug.get(slug);
+      return post ? [post] : [];
+    }),
+  }))
+  .filter((trail) => trail.articles.length);
+---
+
+<section
+  class="section read-section"
+  id="reading"
+  aria-labelledby="reading-title"
+>
+  <div class="wrap">
+    <p class="k">04 / FROM THE BLOG</p>
+    <h2 id="reading-title">
+      {t('从文章里认识我', 'Get to know me through my writing')}
+    </h2>
+    <p class="lead">
+      {t(
+        '出海是我想做的工作，不是我做过的全部。也可以从一篇文章开始，看看我怎么做工具、解问题，以及关心什么。',
+        'International business is the work I want to do, not the whole of what I’ve done. Start with a post to see how I build tools, solve problems, and what I care about.',
+      )}
+    </p>
+    <nav class="reading-jumps" aria-label={t('阅读路线', 'Reading trails')}>
+      {trails.map((trail) => (
+        <a href={'#reading-' + trail.id}>
+          {t(trail.zh, trail.en)} <span aria-hidden="true">↓</span>
+        </a>
+      ))}
+    </nav>
+    <div class="reading-trails">
+      {trails.map((trail) => (
+        <section class="reading-trail" id={'reading-' + trail.id}>
+          <div>
+            <h3>{t(trail.zh, trail.en)}</h3>
+            <p>{t(trail.descZh, trail.descEn)}</p>
+          </div>
+          <ul>
+            {trail.articles.map((post) => (
+              <li>
+                <a
+                  href={localizedPath('/blog/' + post.data.slug + '/', locale)}
+                >
+                  {post.data.title}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+                <small>
+                  {t(
+                    readingMinutes(post.body) + ' 分钟',
+                    readingMinutes(post.body) + ' min',
+                  )}
+                </small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <a class="read-all" href={localizedPath('/blog/', locale)}>
+      {t('浏览全部文章', 'Browse all posts')} →
+    </a>
+  </div>
+</section>

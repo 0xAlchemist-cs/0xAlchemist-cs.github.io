@@ -14,6 +14,7 @@ import {
   type Post,
 } from '../../lib/content';
 import { topicSlug } from '../../lib/schemas';
+import { trailFor } from '../../lib/interview-trails';
 import { articleSchema, breadcrumbs } from '../../lib/seo';
 import { postCard, resolveSocialCard } from '../../lib/social-card';
 export async function getStaticPaths() {
@@ -29,6 +30,8 @@ const locale = localeOf(Astro.url.pathname);
 const t = copyFor(locale);
 const href = (path: string) => localizedPath(path, locale);
 const { post } = Astro.props;
+const interviewTrail =
+  post.data.draft || post.data.example ? undefined : trailFor(post.data.slug);
 const card =
   locale === 'en'
     ? postCard(post.data, locale)
@@ -146,6 +149,23 @@ const toc = headings.filter(
       <div class="prose">
         <Content />
       </div>
+      {interviewTrail && (
+        <aside
+          class="notice"
+          aria-label={t('作品集阅读路线', 'Portfolio reading trail')}
+          data-pagefind-ignore
+        >
+          <strong>{t(interviewTrail.zh, interviewTrail.en)}</strong>
+          <span aria-hidden="true"> · </span>
+          <a href={href('/interview/') + '#reading-' + interviewTrail.id}>
+            {t(
+              '回到陈凯锐的作品集，继续这条阅读路线',
+              'Continue this reading trail in Peter Chen’s portfolio',
+            )}{' '}
+            →
+          </a>
+        </aside>
+      )}
       {post.data.references.length > 0 && (
         <section class="article-references">
           <h2>{t('参考资料', 'References')}</h2>
