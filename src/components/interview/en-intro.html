@@ -1,11 +1,40 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Peter Chen"><b>PC</b> PETER CHEN</a>
+    <a class="mark" href="/en/" aria-label="Meridian · Blog home">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 42 42"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <circle cx="21" cy="21" r="14.5" stroke-width="1.6" />
+        <ellipse
+          cx="21"
+          cy="21"
+          rx="6.1"
+          ry="14.5"
+          transform="rotate(24 21 21)"
+          stroke-width="1.15"
+        />
+        <ellipse
+          cx="21"
+          cy="21"
+          rx="20.5"
+          ry="5.2"
+          transform="rotate(-27 21 21)"
+          stroke-width="1.2"
+        />
+        <circle cx="36" cy="10" r="2.3" fill="#f7bc7b" stroke="none" />
+      </svg>
+      <span>MERIDIAN</span>
+    </a>
     <nav class="nav" aria-label="Page navigation">
-      <a href="#work">Client work</a><a href="#tools">Sales tools</a
-      ><a class="reading-nav" href="#reading">Blog trails</a
-      ><a href="#projects">Projects</a
+      <a href="#work">Fieldwork</a><a href="#tools">Tools</a
+      ><a class="reading-nav" href="#reading">Writing</a
+      ><a href="#projects">Open source</a
       ><a class="lang" href="/interview/" data-page="/interview/" lang="zh-CN"
         >中文</a
       >
@@ -13,97 +42,122 @@
   </div>
 </header>
 <!-- PAGE HERO -->
-<div class="wrap">
-  <div class="hero">
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover-main wrap">
     <div class="intro">
-      <p class="k">INTERVIEW PORTFOLIO</p>
-      <h1>Peter Chen</h1>
-      <p class="secondary" lang="zh-CN">陈凯锐</p>
-      <p class="role">International B2B Sales / GTM / BD</p>
-      <p class="bio">
-        I’ve visited distributors in Indonesia, written outreach to Australian
-        stone buyers, and built a bilingual quote sheet in Python. I study
-        computer science and want to build a career in international sales.
+      <p class="eyebrow">
+        <span aria-hidden="true"></span>INTERNATIONAL SALES · GTM · BD
       </p>
-      <p class="meta">
-        Computer science undergraduate · Class of 2028 · Open to long-term
-        relocation
+      <h1 id="cover-title">Projects &amp;<br /><em>Field Notes</em></h1>
+
+      <p class="bio">
+        I’ve visited distributors in Indonesia and written proposals for
+        Australian stone buyers. I also build tools for quoting, email research
+        and learning.
       </p>
       <div class="actions">
         <a class="cta" href="#work"
-          >See how I approached Australian buyers <b aria-hidden="true">↘</b></a
+          >Explore the work<svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 10h14m-6-6 6 6-6 6" /></svg
+        ></a>
+        <a class="read" href="#reading"
+          >Start with a post<span aria-hidden="true">↓</span></a
         >
       </div>
     </div>
-    <section id="work" class="board" aria-labelledby="work-title">
-      <div class="board-head">
-        <p class="k">01 / AUSTRALIA</p>
-        <span>Illustrative finishes</span>
+    <figure class="atlas">
+      <div class="orb">
+        <canvas
+          id="atlas-canvas"
+          width="650"
+          height="650"
+          aria-label="Interactive globe. Drag or use arrow keys to rotate."
+          tabindex="0"
+          >A dotted globe facing Asia and the Pacific</canvas
+        >
       </div>
-      <div class="finishes" aria-hidden="true">
-        <i></i><i></i><i></i><i></i>
-      </div>
-      <div class="sheet">
-        <h2 id="work-title">One slab.<br />Two different pitches.</h2>
-        <div class="toggle" role="group" aria-label="Choose a buyer type">
-          <button type="button" aria-pressed="true" aria-controls="buyer0">
-            Showroom distributor</button
-          ><button type="button" aria-pressed="false" aria-controls="buyer1">
-            Fabricator
-          </button>
-        </div>
-        <div aria-live="polite">
-          <div class="message" id="buyer0">
-            <div class="letter" lang="en">
-              <p class="subject">Subject: Four finishes for your showroom</p>
-              <blockquote>
-                “Would it help if I sent four colour samples to compare with
-                your current range?”
-              </blockquote>
-            </div>
-            <p class="angle">
-              <b>Compare four finishes｜</b>I checked what the showroom already
-              carried. A four-colour comparison was more useful than a full
-              catalogue.
-            </p>
-          </div>
-          <div class="message" id="buyer1" hidden>
-            <div class="letter" lang="en">
-              <p class="subject">
-                Subject: A sample sized for your cutting line
-              </p>
-              <blockquote>
-                “What sample size would you need for a cutting trial on your
-                equipment?”
-              </blockquote>
-            </div>
-            <p class="angle">
-              <b>Confirm trial dimensions｜</b>I started with the equipment. A
-              sample isn’t useful for a cutting trial if it won’t fit the
-              machine.
-            </p>
-          </div>
-        </div>
-        <p class="sample">
-          Writing sample · Reconstructed from outreach, not original
-          correspondence
-        </p>
-      </div>
-    </section>
+      <figcaption>
+        <span>Drag to rotate</span
+        ><button
+          type="button"
+          id="atlas-motion"
+          aria-label="Rotate automatically"
+          data-play="Play globe rotation"
+          data-pause="Pause globe rotation"
+          hidden
+        ></button>
+      </figcaption>
+      <dialog id="atlas-state" aria-label="Globe view"></dialog>
+    </figure>
   </div>
-  <div class="contribution rule">
-    <p class="k">My contribution</p>
-    <p>
-      I reviewed prospective buyers’ ranges and use cases, grouped showrooms
-      separately from fabricators, and wrote different English pitches. This
-      shows the research and outreach I did, not a confirmed trial or sale.
-    </p>
+</section>
+<section class="section board" id="work" aria-labelledby="work-title">
+  <div class="wrap board-grid">
+    <div class="board-chapter">
+      <p class="k">01 / AUSTRALIA</p>
+      <h2 id="work-title">One slab.<br />Two different pitches.</h2>
+      <p class="lead">
+        I looked at the product ranges of prospective buyers in Australia. For a
+        showroom, I proposed a colour comparison. For a fabricator, I asked
+        about a cutting trial.
+      </p>
+    </div>
+    <div class="sheet">
+      <div class="toggle" role="group" aria-label="Choose a buyer type">
+        <button type="button" aria-pressed="true" aria-controls="buyer0">
+          Showroom distributor</button
+        ><button type="button" aria-pressed="false" aria-controls="buyer1">
+          Fabricator
+        </button>
+      </div>
+      <div aria-live="polite">
+        <div class="message" id="buyer0">
+          <div class="letter" lang="en">
+            <p class="subject">Subject: Four finishes for your showroom</p>
+            <blockquote>
+              “Would it help if I sent four colour samples to compare with your
+              current range?”
+            </blockquote>
+          </div>
+          <p class="angle">
+            <b>Compare four finishes｜</b>I checked what the showroom already
+            carried. A four-colour comparison was more useful than a full
+            catalogue.
+          </p>
+        </div>
+        <div class="message" id="buyer1" hidden>
+          <div class="letter" lang="en">
+            <p class="subject">Subject: A sample sized for your cutting line</p>
+            <blockquote>
+              “What sample size would you need for a cutting trial on your
+              equipment?”
+            </blockquote>
+          </div>
+          <p class="angle">
+            <b>Confirm trial dimensions｜</b>I started with the equipment. A
+            sample isn’t useful for a cutting trial if it won’t fit the machine.
+          </p>
+        </div>
+      </div>
+      <p class="sample">
+        Writing sample · Reconstructed from outreach, not original
+        correspondence
+      </p>
+    </div>
   </div>
-</div>
-<section class="section">
+</section>
+<section class="section market" id="market">
   <div class="wrap">
     <p class="k">02 / INDONESIA</p>
-    <h2>Meet the channel before choosing a route to market.</h2>
+    <h2>Who tries the sample, and who places the order?</h2>
     <p class="lead">
       Visiting distributors in Indonesia shifted my question from “Is there
       demand?” to “Who can trial this, and who can place the order?”
@@ -142,7 +196,7 @@
   <div class="wrap">
     <div class="quote-grid">
       <div>
-        <p class="k">03 / COMMERCIAL OPERATIONS</p>
+        <p class="k">03 / SALES TOOLS</p>
         <h2>The quote was missing ocean freight.</h2>
         <p class="lead">
           When I checked a cost estimate for Australia, I separated

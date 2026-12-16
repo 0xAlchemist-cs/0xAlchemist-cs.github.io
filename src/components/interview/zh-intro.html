@@ -1,11 +1,40 @@
 <a class="skip" href="#main">跳到正文</a>
 <header>
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="陈凯锐"><b>PC</b> PETER CHEN</a>
+    <a class="mark" href="/" aria-label="经纬 · 返回博客首页">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 42 42"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <circle cx="21" cy="21" r="14.5" stroke-width="1.6" />
+        <ellipse
+          cx="21"
+          cy="21"
+          rx="6.1"
+          ry="14.5"
+          transform="rotate(24 21 21)"
+          stroke-width="1.15"
+        />
+        <ellipse
+          cx="21"
+          cy="21"
+          rx="20.5"
+          ry="5.2"
+          transform="rotate(-27 21 21)"
+          stroke-width="1.2"
+        />
+        <circle cx="36" cy="10" r="2.3" fill="#f7bc7b" stroke="none" />
+      </svg>
+      <span>MERIDIAN</span>
+    </a>
     <nav class="nav" aria-label="页面导航">
-      <a href="#work">代表案例</a><a href="#tools">报价与跟进</a
+      <a href="#work">出海现场</a><a href="#tools">商务工具</a
       ><a class="reading-nav" href="#reading">博客文章</a
-      ><a href="#projects">项目</a
+      ><a href="#projects">开源项目</a
       ><a
         class="lang"
         href="/en/interview/"
@@ -17,86 +46,116 @@
   </div>
 </header>
 <!-- PAGE HERO -->
-<div class="wrap">
-  <div class="hero">
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover-main wrap">
     <div class="intro">
-      <p class="k">面试作品集 / SELECTED WORK</p>
-      <h1>陈凯锐</h1>
-      <p class="secondary" lang="en">Peter Chen</p>
-      <p class="role">海外 B2B 销售 / GTM / BD</p>
-      <p class="bio">
-        我在印尼走访过渠道商，为澳洲岩板买家写过英文开发信，也用 Python
-        做过中英报价表。我的专业是计算机，想长期在海外做商务。
+      <p class="eyebrow"><span aria-hidden="true"></span>海外销售 · GTM · BD</p>
+      <h1 id="cover-title">项目与手记</h1>
+      <p class="edition" aria-hidden="true" lang="en">
+        Projects &amp; Field Notes
       </p>
-      <p class="meta">计算机本科 · 2028 届 · 可长期驻外</p>
+      <p class="bio">
+        我在印尼走访渠道，为澳洲岩板买家写英文提案。<br
+          class="wide-break"
+        />也写代码，把报价、邮件和学习里的难题做成工具。
+      </p>
       <div class="actions">
         <a class="cta" href="#work"
-          >看我怎么开发澳洲买家 <b aria-hidden="true">↘</b></a
+          >看出海案例<svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 10h14m-6-6 6 6-6 6" /></svg
+        ></a>
+        <a class="read" href="#reading"
+          >从文章开始<span aria-hidden="true">↓</span></a
         >
       </div>
     </div>
-    <section id="work" class="board" aria-labelledby="work-title">
-      <div class="board-head">
-        <p class="k">01 / AUSTRALIA</p>
-        <span>材质示意</span>
+    <figure class="atlas">
+      <div class="orb">
+        <canvas
+          id="atlas-canvas"
+          width="650"
+          height="650"
+          aria-label="交互地球，拖动或用方向键旋转"
+          tabindex="0"
+          >亚太视角的点阵地球</canvas
+        >
       </div>
-      <div class="finishes" aria-hidden="true">
-        <i></i><i></i><i></i><i></i>
-      </div>
-      <div class="sheet">
-        <h2 id="work-title">同一款岩板，<br />两封不同的信。</h2>
-        <div class="toggle" role="group" aria-label="选择买家类型">
-          <button type="button" aria-pressed="true" aria-controls="buyer0">
-            展厅经销商</button
-          ><button type="button" aria-pressed="false" aria-controls="buyer1">
-            加工厂
-          </button>
-        </div>
-        <div aria-live="polite">
-          <div class="message" id="buyer0">
-            <div class="letter" lang="en">
-              <p class="subject">Subject: Four finishes for your showroom</p>
-              <blockquote>
-                “Would it help if I sent four colour samples to compare with
-                your current range?”
-              </blockquote>
-            </div>
-            <p class="angle">
-              <b>四色比样｜</b
-              >我先看展厅已有的色系。与其直接推全目录，不如拿四色让对方判断有没有空位。
-            </p>
-          </div>
-          <div class="message" id="buyer1" hidden>
-            <div class="letter" lang="en">
-              <p class="subject">
-                Subject: A sample sized for your cutting line
-              </p>
-              <blockquote>
-                “What sample size would you need for a cutting trial on your
-                equipment?”
-              </blockquote>
-            </div>
-            <p class="angle">
-              <b>确认试切尺寸｜</b
-              >我先问切割设备能测多大的样品。样品上不了机器，寄了也很难验证加工效果。
-            </p>
-          </div>
-        </div>
-        <p class="sample">英文工作样本 · 根据开发思路改写，非原始邮件</p>
-      </div>
-    </section>
+      <figcaption>
+        <span>拖动地球</span
+        ><button
+          type="button"
+          id="atlas-motion"
+          aria-label="自动旋转"
+          data-play="自动旋转地球"
+          data-pause="暂停地球旋转"
+          hidden
+        ></button>
+      </figcaption>
+      <dialog id="atlas-state" aria-label="地球视图"></dialog>
+    </figure>
   </div>
-  <div class="contribution rule">
-    <p class="k">我做了什么</p>
-    <p>
-      我查了潜在买家的产品线和业务场景，把展厅经销商和加工厂分开，写了不同的英文提案。这里展示的是做过的买家研究和外联，不把样品试用或成交当作已取得的结果。
-    </p>
+</section>
+<section class="section board" id="work" aria-labelledby="work-title">
+  <div class="wrap board-grid">
+    <div class="board-chapter">
+      <p class="k">01 / AUSTRALIA</p>
+      <h2 id="work-title">同一款岩板，<br />两封不同的信。</h2>
+      <p class="lead">
+        开发澳洲买家时，我先查产品线和使用场景。展厅要看花色能否补充现有系列，加工厂更关心能否上机试切。
+      </p>
+    </div>
+    <div class="sheet">
+      <div class="toggle" role="group" aria-label="选择买家类型">
+        <button type="button" aria-pressed="true" aria-controls="buyer0">
+          展厅经销商</button
+        ><button type="button" aria-pressed="false" aria-controls="buyer1">
+          加工厂
+        </button>
+      </div>
+      <div aria-live="polite">
+        <div class="message" id="buyer0">
+          <div class="letter" lang="en">
+            <p class="subject">Subject: Four finishes for your showroom</p>
+            <blockquote>
+              “Would it help if I sent four colour samples to compare with your
+              current range?”
+            </blockquote>
+          </div>
+          <p class="angle">
+            <b>四色比样｜</b
+            >我先看展厅已有的色系。与其直接推全目录，不如拿四色让对方判断有没有空位。
+          </p>
+        </div>
+        <div class="message" id="buyer1" hidden>
+          <div class="letter" lang="en">
+            <p class="subject">Subject: A sample sized for your cutting line</p>
+            <blockquote>
+              “What sample size would you need for a cutting trial on your
+              equipment?”
+            </blockquote>
+          </div>
+          <p class="angle">
+            <b>确认试切尺寸｜</b
+            >我先问切割设备能测多大的样品。样品上不了机器，寄了也很难验证加工效果。
+          </p>
+        </div>
+      </div>
+      <p class="sample">英文工作样本 · 根据开发思路改写，非原始邮件</p>
+    </div>
   </div>
-</div>
-<section class="section">
+</section>
+<section class="section market" id="market">
   <div class="wrap">
     <p class="k">02 / INDONESIA</p>
-    <h2>先见渠道，再判断怎么进入市场。</h2>
+    <h2>谁来试样，谁来下单？</h2>
     <p class="lead">
       在印尼走访渠道商，让我把问题从“这边有没有需求”转到了“谁会先试，谁有能力采购”。
     </p>
@@ -128,8 +187,8 @@
   <div class="wrap">
     <div class="quote-grid">
       <div>
-        <p class="k">03 / COMMERCIAL OPERATIONS</p>
-        <h2>报价表里，少了一笔海运费。</h2>
+        <p class="k">03 / SALES TOOLS</p>
+        <h2>报价表里漏掉的海运费。</h2>
         <p class="lead">
           我对照澳洲岩板成本表时，把按柜费用和按平方米的单价分开核对，发现小计漏了海运费。我也用
           Python 写过双语报价表，标准款分 FOB / CIF，通体款另列 EXW。
