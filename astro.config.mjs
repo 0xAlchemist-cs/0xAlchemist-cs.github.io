@@ -26,6 +26,7 @@ export default defineConfig({
     sitemap({
       filter: (url) =>
         !url.endsWith('/search/') &&
+        !url.endsWith('/interview/') &&
         !url.endsWith('/404/') &&
         !new URL(url).pathname.startsWith('/og/'),
     }),

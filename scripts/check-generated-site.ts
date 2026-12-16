@@ -73,10 +73,22 @@ export async function auditGeneratedSite(
   for (const [file, document] of pages) {
     const path = routeOf(file);
     const locale = localeOf(path);
-    const auxiliary = ['/search/', '/404.html'].includes(
+    const auxiliary = ['/search/', '/404.html', '/interview/'].includes(
       localizedPath(path, 'zh-CN'),
     );
     const label = relative(root, file);
+    if (localizedPath(path, 'zh-CN') === '/interview/') {
+      const target = localizedPath('/portfolio/', locale);
+      const refresh = document.querySelector('meta[http-equiv="refresh"]');
+      if (
+        refresh?.getAttribute('content') !== '0;url=' + target ||
+        document.querySelector('main a')?.getAttribute('href') !== target ||
+        !(await localFile(target))
+      )
+        errors.push(
+          label + ': The Field Notes redirect is missing or invalid.',
+        );
+    }
     const title = document.querySelector('title')?.text.trim();
     const description = document
       .querySelector('meta[name="description"]')
@@ -232,7 +244,7 @@ export async function auditGeneratedSite(
       sitemapPages.push(target.pathname);
       if (target.origin !== site.url || !(await localFile(target.pathname)))
         errors.push(`Sitemap 指向不存在的页面：${target.pathname}`);
-      if (/\/(search|404)(\/|\.|$)/.test(target.pathname))
+      if (/\/(search|404|interview)(\/|\.|$)/.test(target.pathname))
         errors.push('Sitemap 包含不应索引的辅助页面。');
     }
   }
