@@ -1,40 +1,11 @@
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <div class="wrap">
-    <a class="mark" href="/en/" aria-label="Meridian · Blog home">
-      <svg
-        width="36"
-        height="36"
-        viewBox="0 0 42 42"
-        fill="none"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <circle cx="21" cy="21" r="14.5" stroke-width="1.6" />
-        <ellipse
-          cx="21"
-          cy="21"
-          rx="6.1"
-          ry="14.5"
-          transform="rotate(24 21 21)"
-          stroke-width="1.15"
-        />
-        <ellipse
-          cx="21"
-          cy="21"
-          rx="20.5"
-          ry="5.2"
-          transform="rotate(-27 21 21)"
-          stroke-width="1.2"
-        />
-        <circle cx="36" cy="10" r="2.3" fill="#f7bc7b" stroke="none" />
-      </svg>
-      <span>MERIDIAN</span>
-    </a>
-    <nav class="nav" aria-label="Page navigation">
-      <a href="#work">Fieldwork</a><a href="#tools">Tools</a
-      ><a class="reading-nav" href="#reading">Writing</a
-      ><a href="#projects">Open source</a
+<header class="paper-header">
+  <div class="wrap paper-nav">
+    <a class="paper-brand" href="/en/" aria-label="Meridian, back to the blog"
+      >MERIDIAN</a
+    >
+    <nav class="paper-links" aria-label="Page navigation">
+      <a href="#work">Work</a><a href="#reading">Writing</a
       ><a class="lang" href="/interview/" data-page="/interview/" lang="zh-CN"
         >中文</a
       >
@@ -42,63 +13,43 @@
   </div>
 </header>
 <!-- PAGE HERO -->
-<section class="cover" aria-labelledby="cover-title">
-  <div class="cover-main wrap">
-    <div class="intro">
-      <p class="eyebrow">
-        <span aria-hidden="true"></span>INTERNATIONAL SALES · GTM · BD
-      </p>
-      <h1 id="cover-title">Projects &amp;<br /><em>Field Notes</em></h1>
-
-      <p class="bio">
-        I’ve visited distributors in Indonesia and written proposals for
-        Australian stone buyers. I also build tools for quoting, email research
-        and learning.
-      </p>
-      <div class="actions">
-        <a class="cta" href="#work"
-          >Explore the work<svg
-            viewBox="0 0 20 20"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <path d="M3 10h14m-6-6 6 6-6 6" /></svg
-        ></a>
-        <a class="read" href="#reading"
-          >Start with a post<span aria-hidden="true">↓</span></a
-        >
-      </div>
-    </div>
-    <figure class="atlas">
-      <div class="orb">
-        <canvas
-          id="atlas-canvas"
-          width="650"
-          height="650"
-          aria-label="Interactive globe. Drag or use arrow keys to rotate."
-          tabindex="0"
-          >A dotted globe facing Asia and the Pacific</canvas
-        >
-      </div>
-      <figcaption>
-        <span>Drag to rotate</span
-        ><button
-          type="button"
-          id="atlas-motion"
-          aria-label="Rotate automatically"
-          data-play="Play globe rotation"
-          data-pause="Pause globe rotation"
-          hidden
-        ></button>
-      </figcaption>
-      <dialog id="atlas-state" aria-label="Globe view"></dialog>
-    </figure>
+<section class="editorial" aria-labelledby="cover-title">
+  <div class="wrap editorial-heading">
+    <p class="exhibit-kicker"><span></span> Selected work <span></span></p>
+    <h1 id="cover-title">
+      From the field<br class="en-break" />
+      to the workbench.
+    </h1>
+    <p class="exhibit-deck">
+      Distributor visits in Indonesia, pitches for Australian buyers, and tools
+      built for real problems.
+    </p>
   </div>
+  <figure class="wrap exhibit">
+    <div class="exhibit-stage">
+      <span class="plate-id" aria-hidden="true"
+        >FIG. 01 <small>／</small> ASIA–PACIFIC</span
+      >
+      <img
+        src="/images/meridian-plate.webp"
+        alt="An Asia-Pacific view of Earth, showing East Asia, Southeast Asia and Australia"
+        width="1080"
+        height="1080"
+        fetchpriority="high"
+      />
+      <span class="plate-coord" aria-hidden="true">15° N<br />130° E</span>
+      <span class="plate-index" aria-hidden="true">MERIDIAN PLATE 01</span>
+    </div>
+    <figcaption class="exhibit-caption">
+      <a href="#work"
+        ><span>01</span> Explore the case studies <b aria-hidden="true">↓</b></a
+      ><a href="#reading"
+        ><span>02</span> Start with a post <b aria-hidden="true">↓</b></a
+      >
+    </figcaption>
+  </figure>
 </section>
+
 <section class="section board" id="work" aria-labelledby="work-title">
   <div class="wrap board-grid">
     <div class="board-chapter">

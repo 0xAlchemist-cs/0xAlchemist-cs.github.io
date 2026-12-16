@@ -1,108 +1,54 @@
 <a class="skip" href="#main">跳到正文</a>
-<header>
-  <div class="wrap">
-    <a class="mark" href="/" aria-label="经纬 · 返回博客首页">
-      <svg
-        width="36"
-        height="36"
-        viewBox="0 0 42 42"
-        fill="none"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <circle cx="21" cy="21" r="14.5" stroke-width="1.6" />
-        <ellipse
-          cx="21"
-          cy="21"
-          rx="6.1"
-          ry="14.5"
-          transform="rotate(24 21 21)"
-          stroke-width="1.15"
-        />
-        <ellipse
-          cx="21"
-          cy="21"
-          rx="20.5"
-          ry="5.2"
-          transform="rotate(-27 21 21)"
-          stroke-width="1.2"
-        />
-        <circle cx="36" cy="10" r="2.3" fill="#f7bc7b" stroke="none" />
-      </svg>
-      <span>MERIDIAN</span>
-    </a>
-    <nav class="nav" aria-label="页面导航">
-      <a href="#work">出海现场</a><a href="#tools">商务工具</a
-      ><a class="reading-nav" href="#reading">博客文章</a
-      ><a href="#projects">开源项目</a
+<header class="paper-header">
+  <div class="wrap paper-nav">
+    <a class="paper-brand" href="/" aria-label="经纬，返回博客首页"
+      >经纬<small>MERIDIAN</small></a
+    >
+    <nav class="paper-links" aria-label="页面导航">
+      <a href="#work">案例</a><a href="#reading">文章</a
       ><a
         class="lang"
         href="/en/interview/"
         data-page="/en/interview/"
         lang="en"
-        >English</a
+        >EN</a
       >
     </nav>
   </div>
 </header>
 <!-- PAGE HERO -->
-<section class="cover" aria-labelledby="cover-title">
-  <div class="cover-main wrap">
-    <div class="intro">
-      <p class="eyebrow"><span aria-hidden="true"></span>海外销售 · GTM · BD</p>
-      <h1 id="cover-title">项目与手记</h1>
-      <p class="edition" aria-hidden="true" lang="en">
-        Projects &amp; Field Notes
-      </p>
-      <p class="bio">
-        我在印尼走访渠道，为澳洲岩板买家写英文提案。<br
-          class="wide-break"
-        />也写代码，把报价、邮件和学习里的难题做成工具。
-      </p>
-      <div class="actions">
-        <a class="cta" href="#work"
-          >看出海案例<svg
-            viewBox="0 0 20 20"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <path d="M3 10h14m-6-6 6 6-6 6" /></svg
-        ></a>
-        <a class="read" href="#reading"
-          >从文章开始<span aria-hidden="true">↓</span></a
-        >
-      </div>
-    </div>
-    <figure class="atlas">
-      <div class="orb">
-        <canvas
-          id="atlas-canvas"
-          width="650"
-          height="650"
-          aria-label="交互地球，拖动或用方向键旋转"
-          tabindex="0"
-          >亚太视角的点阵地球</canvas
-        >
-      </div>
-      <figcaption>
-        <span>拖动地球</span
-        ><button
-          type="button"
-          id="atlas-motion"
-          aria-label="自动旋转"
-          data-play="自动旋转地球"
-          data-pause="暂停地球旋转"
-          hidden
-        ></button>
-      </figcaption>
-      <dialog id="atlas-state" aria-label="地球视图"></dialog>
-    </figure>
+<section class="editorial" aria-labelledby="cover-title">
+  <div class="wrap editorial-heading">
+    <p class="exhibit-kicker"><span></span> 项目选集 <span></span></p>
+    <h1 id="cover-title">从现场，到作品。</h1>
+    <p class="exhibit-deck">
+      印尼的渠道走访、澳洲的英文提案，以及为了实际问题做过的工具。
+    </p>
   </div>
+  <figure class="wrap exhibit">
+    <div class="exhibit-stage">
+      <span class="plate-id" aria-hidden="true"
+        >FIG. 01 <small>／</small> ASIA–PACIFIC</span
+      >
+      <img
+        src="/images/meridian-plate.webp"
+        alt="亚太视角的地球，能看见东亚、东南亚和澳洲"
+        width="1080"
+        height="1080"
+        fetchpriority="high"
+      />
+      <span class="plate-coord" aria-hidden="true">15° N<br />130° E</span>
+      <span class="plate-index" aria-hidden="true">经纬图版 01</span>
+    </div>
+    <figcaption class="exhibit-caption">
+      <a href="#work"><span>01</span> 看出海案例 <b aria-hidden="true">↓</b></a
+      ><a href="#reading"
+        ><span>02</span> 从文章读起 <b aria-hidden="true">↓</b></a
+      >
+    </figcaption>
+  </figure>
 </section>
+
 <section class="section board" id="work" aria-labelledby="work-title">
   <div class="wrap board-grid">
     <div class="board-chapter">
