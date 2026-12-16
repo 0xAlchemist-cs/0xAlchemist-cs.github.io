@@ -3,14 +3,99 @@ import MailEvidence from '../components/MailEvidence.astro';
 import SalesDesk from '../components/SalesDesk.astro';
 import SeoHead from '../components/SeoHead.astro';
 import { copyFor, localeOf, localizedPath } from '../lib/i18n';
+import { posts } from '../lib/content';
 import '../styles/portfolio.css';
 const lang = localeOf(Astro.url.pathname),
   t = copyFor(lang),
   url = (path: string) => localizedPath(path, lang);
 const alt = t('/en/portfolio/', '/portfolio/');
+const paths = [
+  {
+    id: 'sales',
+    name: t('海外销售', 'Overseas Sales'),
+    code: 'SALES',
+    title: t(
+      '先找到能验证需求的人。',
+      'Find the person who can validate demand.',
+    ),
+    work: t(
+      '做过澳洲客户分层和英文开发；把经销、加工和设计三类角色拆开，才知道第一封信该问什么。',
+      'I’ve segmented Australian prospects and written English outreach. Separating distributors, fabricators and designers changes the first question I ask.',
+    ),
+    action: t('试选一位买家', 'Choose a buyer'),
+    slide: 1,
+  },
+  {
+    id: 'gtm',
+    name: 'GTM',
+    code: 'MARKET ENTRY',
+    title: t(
+      '先验证哪里，再决定投入多少。',
+      'Pick the market to test before committing resources.',
+    ),
+    work: t(
+      '做过澳洲岩板市场调研，比较过竞品、渠道和准入条件。这里把同类取舍放进一个有预算和期限的送样场景。',
+      'I’ve researched competitors, channels and entry requirements in the Australian slab market. This demo turns those trade-offs into a pilot with a budget and a deadline.',
+    ),
+    action: t('比较送样路线', 'Compare pilot routes'),
+    slide: 0,
+  },
+  {
+    id: 'bd',
+    name: t('商务拓展', 'Business Development'),
+    code: 'BD',
+    title: t(
+      '把一次谈话推进到下一步。',
+      'Turn a conversation into a next step.',
+    ),
+    work: t(
+      '参加过印尼渠道走访。我的做法是先分清谁使用、谁采购、谁批准，再用一封信确认下一步动作。',
+      'After joining channel visits in Indonesia, I approach outreach by separating who uses, buys and approves, then confirming a concrete next step.',
+    ),
+    action: t('演练首封开发信', 'Try the first email'),
+    slide: 2,
+  },
+];
+const publicSlugs = new Set(
+  (await posts(lang)).map((entry) => entry.data.slug),
+);
+const readings = [
+  {
+    slug: 'mail2knowledge-email-evidence',
+    category: t('销售运营 · 可追溯工具', 'Sales ops · Evidence tooling'),
+    title: 'Mail2Knowledge',
+    summary: t(
+      '从发货计划追到交运和签收。答案可以回到原信核对，而不是把承诺当成已经发生的事实。',
+      'Trace a dispatch plan through handoff and receipt. Open the original email instead of treating a promise as an event.',
+    ),
+  },
+  {
+    slug: 'xhs-lifestyle-leadgen-introduction',
+    category: t(
+      '增长实验 · 方法迁移',
+      'Growth experiments · Transferable method',
+    ),
+    title: t(
+      '把内容运营拆成可复盘的流程',
+      'Make content decisions easier to review',
+    ),
+    summary: t(
+      '用真实素材、内容池和复盘规则决定下一篇写什么。这是内容实验，不是海外获客成绩。',
+      'Choose what to publish using source material, content pools and review rules. This is a content experiment, not an overseas acquisition result.',
+    ),
+  },
+].filter((reading) => publicSlugs.has(reading.slug));
+const filters = [
+  ['all', t('全部', 'All')],
+  ['business', t('商业实践', 'Business')],
+  ['technology', t('技术作品', 'Technology')],
+];
 const cases = [
   {
     cover: 'atlas',
+    zhTitleParts: ['只有一套样板，', '先寄给谁？'],
+    group: 'business',
+    action: t('比较送样路线', 'Compare routes'),
     note: t('市场进入研究', 'Market entry'),
     title: t('只有一套样板，先寄给谁？', 'One sample. Who gets it first?'),
     summary: t(
@@ -50,6 +135,9 @@ const cases = [
   },
   {
     cover: 'stone',
+    zhTitleParts: ['谁能把样板', '变成订单？'],
+    group: 'business',
+    action: t('选择买家角色', 'Choose a buyer'),
     note: t('渠道开发', 'Channel development'),
     title: t('谁能把样板变成订单？', 'Who turns a sample into an order?'),
     summary: t(
@@ -86,6 +174,9 @@ const cases = [
   },
   {
     cover: 'flow',
+    zhTitleParts: ['第一封信，', '该问什么？'],
+    group: 'technology',
+    action: t('模拟邮件跟进', 'Try an email follow-up'),
     note: t('AI 销售工作台', 'AI sales desk'),
     title: t('第一封信，该问什么？', 'What should the first email ask?'),
     summary: t(
@@ -97,6 +188,8 @@ const cases = [
   },
   {
     cover: 'glass',
+    group: 'technology',
+    action: t('查阅邮件证据', 'Inspect the evidence'),
     title: 'Mail2Knowledge',
     note: t('邮件知识库', 'Email intelligence'),
     summary: t(
@@ -118,160 +211,285 @@ const routes = [
 <html lang={lang}>
   <head>
     <SeoHead
-      title={t('作品集', 'Portfolio')}
+      title={t(
+        '出海手记 · 海外销售、GTM 与 BD',
+        'Field Notes · Overseas Sales, GTM & BD',
+      )}
       description={t(
-        '海外市场调研与销售工具开发作品集。',
-        'Market research and tools for international sales by 0xAlchemist.',
+        '0xAlchemist 的海外销售、GTM 与 BD 作品集：渠道研究、市场进入、英文开发与可追溯的销售工具。',
+        '0xAlchemist’s overseas sales, GTM and BD portfolio: channel research, market entry, outreach and evidence-first sales tools.',
       )}
       alternate={alt}
     />
   </head>
   <body>
+    <a class="portfolio-skip" href="#main-content">
+      {t('跳到主要内容', 'Skip to content')}
+    </a>
     <header>
       <a class="brand" href={url('/')}>
         <b>A</b>0xAlchemist
       </a>
-      <nav>
-        <a href="#work">{t('作品', 'Work')}</a>
+      <nav aria-label={t('作品集导航', 'Portfolio navigation')}>
+        <a href="#interview">{t('面试入口', 'Interview')}</a>
+        <a href="#work">{t('互动案例', 'Cases')}</a>
         <a href={url('/blog/')}>{t('博客', 'Blog')}</a>
-        <a href="#trial">{t('试单推演', 'Trial order')}</a>
         <a href={alt}>{t('EN', '中文')}</a>
-        <button data-slide="0">▶　{t('演示', 'Present')}</button>
+        <button data-slide="0">{t('演示全部', 'Play all')}</button>
       </nav>
     </header>
-    <main>
-      <section class="hero">
-        <div class="intro">
-          <small>FIELD NOTES　 /　 VOL. 01　 ·　 2026</small>
-          <h1>
-            {t('跨过山海，', 'Across borders.')}
-            <br />
-            <em>{t('做成生意。', 'By design.')}</em>
-          </h1>
-          <p>
-            {t(
-              '从一块岩板如何进入海外市场，到第一封开发信怎么写。这是我的市场调研与销售工具手记。',
-              'How do you sell a stone slab overseas? Four field notes on market research, distribution and the tools I build for sales.',
-            )}
-          </p>
-          <div class="actions">
-            <a href="#work">{t('翻阅手记', 'Open the notes')} ↓</a>
-            <button data-slide="0">
-              <i>▶</i>
-              {t('演示模式', 'Presentation mode')}
-            </button>
+    <main id="main-content">
+      <section class="hero" aria-labelledby="portfolio-title">
+        <div class="hero-inner">
+          <div class="intro">
+            <small>FIELD NOTES / OVERSEAS BUSINESS</small>
+            <h1 id="portfolio-title">
+              {t('让海外商机，', 'Take overseas leads')}
+              <br />
+              <em>{t('走到下一步。', 'one step further.')}</em>
+            </h1>
+            <p class="role-line">
+              <span>{t('海外销售', 'OVERSEAS SALES')}</span>
+              <span>{t('市场进入（GTM）', 'GTM')}</span>
+              <span>{t('商务拓展（BD）', 'BUSINESS DEVELOPMENT')}</span>
+            </p>
+            <p>
+              {t(
+                '从印尼渠道走访、澳洲客户分层，到英文开发和销售工具。我把遇到的业务问题做成了四个能上手的演示。',
+                'From channel visits in Indonesia to prospect research and English outreach in Australia. I turned questions from that work into four hands-on demos.',
+              )}
+            </p>
+            <div class="actions">
+              <a href="#interview">
+                {t('按岗位看案例', 'Explore by role')}{' '}
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button data-slide="0">
+                <i>▶</i>
+                {t('演示模式', 'Presentation mode')}
+              </button>
+            </div>
+            <p class="simulation-note">
+              {t(
+                '使用示例报价与虚构往来，不发送邮件。',
+                'Illustrative quotes and fictional correspondence. No emails are sent.',
+              )}
+            </p>
+          </div>
+          <div class="hero-atlas">
+            <div class="atlas-meta" aria-hidden="true">
+              <span>
+                <i></i> FIELD ATLAS
+              </span>
+              <span>FIG. 01 / ASIA–PACIFIC</span>
+            </div>
+            <div class="sphere">
+              <canvas
+                tabindex="0"
+                aria-label={t(
+                  '粒子地球，拖动或按方向键旋转',
+                  'Globe: drag or use arrow keys to rotate',
+                )}
+              ></canvas>
+              <div class="orbit"></div>
+              <svg class="flight" viewBox="0 0 600 600" aria-hidden="true">
+                <circle
+                  cx="300"
+                  cy="300"
+                  r="268"
+                  fill="none"
+                  stroke="#214aa9"
+                  stroke-opacity=".24"
+                />
+                <circle
+                  cx="300"
+                  cy="300"
+                  r="282"
+                  fill="none"
+                  stroke="#214aa9"
+                  stroke-opacity=".45"
+                  stroke-dasharray="1 10"
+                />
+                <path
+                  d="M12 460 C128 548 385 438 410 350 C428 286 319 320 336 378 C359 464 560 300 523 169"
+                  fill="none"
+                  stroke="#eb5122"
+                  stroke-width="2.6"
+                  class="trail"
+                  stroke-dasharray="8 7"
+                />
+                <circle cx="12" cy="460" r="7" fill="#eb5122" />
+                <g class="takeoff">
+                  <g class="plane">
+                    <path
+                      d="M426 160 588 63 507 214 492 165 455 187 461 165Z"
+                      fill="#fa521b"
+                    />
+                    <path d="M461 165 588 63 478 157 455 187Z" fill="#95240d" />
+                    <path d="M478 157 588 63 507 214Z" fill="#ff762a" />
+                    <path d="M455 187 492 165 478 157Z" fill="#b63411" />
+                  </g>
+                </g>
+              </svg>
+              <button
+                class="seal"
+                data-slide="0"
+                aria-label={t('打开市场地图', 'Open market map')}
+              >
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <path
+                      id="rim"
+                      d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"
+                    />
+                  </defs>
+                  <circle cx="60" cy="60" r="57" />
+                  <circle cx="60" cy="60" r="36" />
+                  <text>
+                    <textPath href="#rim" textLength="269">
+                      0xALCHEMIST • MARKET ATLAS • 2026 •{' '}
+                    </textPath>
+                  </text>
+                  <path d="M17 46H103V74H17Z" fill="#fffaf0" />
+                  <text x="60" y="66" text-anchor="middle" font-size="17">
+                    AIR MAIL
+                  </text>
+                </svg>
+              </button>
+              <button
+                id="motion"
+                data-play={t('开始自转', 'Start rotation')}
+                data-pause={t('暂停自转', 'Pause rotation')}
+              >
+                Ⅱ
+              </button>
+            </div>
+            <div class="atlas-legend" aria-hidden="true">
+              <span>01 / {t('找市场', 'MARKET')}</span>
+              <span>02 / {t('找渠道', 'CHANNEL')}</span>
+              <span>03 / {t('定下一步', 'NEXT STEP')}</span>
+            </div>
           </div>
         </div>
-        <div class="sphere">
-          <canvas
-            tabindex="0"
-            aria-label={t(
-              '粒子地球，拖动或按方向键旋转',
-              'Globe: drag or use arrow keys to rotate',
+      </section>
+      <section
+        id="interview"
+        class="interview"
+        aria-labelledby="interview-title"
+      >
+        <div class="interview-heading">
+          <small class="section-index">01 / INTERVIEW ROUTES</small>
+          <h2 id="interview-title">
+            {t('先看你在招的岗位', 'Start with the role you’re hiring for')}
+          </h2>
+          <p>
+            {t(
+              '我的实际经历是一回事，下面的互动演示是另一回事。每条路线选了一个最能展示我怎么判断的场景。',
+              'Each route pairs work I’ve done with a simulated decision you can try yourself.',
             )}
-          ></canvas>
-          <div class="orbit"></div>
-          <svg class="flight" viewBox="0 0 600 600" aria-hidden="true">
-            <circle
-              cx="300"
-              cy="300"
-              r="268"
-              fill="none"
-              stroke="#214aa9"
-              stroke-opacity=".24"
-            />
-            <circle
-              cx="300"
-              cy="300"
-              r="282"
-              fill="none"
-              stroke="#214aa9"
-              stroke-opacity=".45"
-              stroke-dasharray="1 10"
-            />
-            <path
-              d="M12 460 C128 548 385 438 410 350 C428 286 319 320 336 378 C359 464 560 300 523 169"
-              fill="none"
-              stroke="#eb5122"
-              stroke-width="2.6"
-              class="trail"
-              stroke-dasharray="8 7"
-            />
-            <circle cx="12" cy="460" r="7" fill="#eb5122" />
-            <g class="takeoff">
-              <g class="plane">
-                <path
-                  d="M426 160 588 63 507 214 492 165 455 187 461 165Z"
-                  fill="#fa521b"
-                />
-                <path d="M461 165 588 63 478 157 455 187Z" fill="#95240d" />
-                <path d="M478 157 588 63 507 214Z" fill="#ff762a" />
-                <path d="M455 187 492 165 478 157Z" fill="#b63411" />
-              </g>
-            </g>
-          </svg>
-          <button
-            class="seal"
-            data-slide="0"
-            aria-label={t('打开市场地图', 'Open market map')}
+          </p>
+        </div>
+        <div class="route-board">
+          <div
+            class="route-switch"
+            role="group"
+            aria-label={t('按岗位选案例', 'Choose an interview route')}
           >
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <path
-                  id="rim"
-                  d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"
-                />
-              </defs>
-              <circle cx="60" cy="60" r="57" />
-              <circle cx="60" cy="60" r="36" />
-              <text>
-                <textPath href="#rim" textLength="269">
-                  0xALCHEMIST • MARKET ATLAS • 2026 •{' '}
-                </textPath>
-              </text>
-              <path d="M17 46H103V74H17Z" fill="#fffaf0" />
-              <text x="60" y="66" text-anchor="middle" font-size="17">
-                AIR MAIL
-              </text>
-            </svg>
-          </button>
-          <button
-            id="motion"
-            data-play={t('开始自转', 'Start rotation')}
-            data-pause={t('暂停自转', 'Pause rotation')}
-          >
-            Ⅱ
-          </button>
+            {paths.map((path, i) => (
+              <button
+                type="button"
+                data-role-path={path.id}
+                aria-controls={`role-${path.id}`}
+                aria-pressed={i === 0}
+              >
+                <span class="route-no" aria-hidden="true">
+                  0{i + 1}
+                </span>
+                <span class="route-name">{path.name}</span>
+                <span class="route-code" aria-hidden="true">
+                  {path.code}
+                </span>
+              </button>
+            ))}
+          </div>
+          {paths.map((path, i) => (
+            <div
+              class="route-body"
+              id={`role-${path.id}`}
+              data-role-copy={path.id}
+              hidden={i !== 0}
+            >
+              <small>
+                {t('真实经历 → 模拟决策', 'ACTUAL WORK → SIMULATED DECISION')}
+              </small>
+              <h3>{path.title}</h3>
+              <p>{path.work}</p>
+              <button type="button" data-slide={path.slide}>
+                {path.action} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          ))}
         </div>
       </section>
-      <section id="work">
+      <section id="work" aria-labelledby="work-title">
         <div class="row">
-          <h2>{t('出海手记', 'Field notes')}</h2>
           <div>
-            {[t('商业实践', 'Business'), t('技术作品', 'Technology')].map(
-              (item, index) => (
-                <button data-filter={index} aria-pressed="false">
-                  {item}
+            <small class="section-index">02 / FIELD NOTES</small>
+            <h2 id="work-title">{t('出海手记', 'Field notes')}</h2>
+          </div>
+          <div class="case-controls">
+            <div
+              class="case-filters"
+              role="group"
+              aria-label={t('筛选案例', 'Filter case studies')}
+            >
+              {filters.map(([key, label]) => (
+                <button
+                  type="button"
+                  data-filter={key}
+                  aria-pressed={key === 'all'}
+                >
+                  {label}
                 </button>
-              ),
-            )}
+              ))}
+            </div>
+            <p class="case-count" role="status" aria-atomic="true">
+              {t('4 则互动案例', '4 interactive cases')}
+            </p>
           </div>
         </div>
         <div class="grid">
           {cases.map((item, index) => (
-            <article>
-              <button data-slide={index}>
-                <div
-                  class:list={['cover', item.cover]}
-                  aria-hidden="true"
-                ></div>
+            <article data-case-group={item.group} class="field-card">
+              <div class:list={['cover', item.cover]} aria-hidden="true"></div>
+              <div class="field-copy">
                 <small>
                   0{index + 1} / {item.note}
                 </small>
-                <h3>{item.title} ↗</h3>
+                <h3>
+                  {lang === 'zh-CN' && item.zhTitleParts ? (
+                    <>
+                      {item.zhTitleParts.map((part, i) => (
+                        <>
+                          {i > 0 && <wbr />}
+                          <span class="title-phrase">{part}</span>
+                        </>
+                      ))}
+                    </>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p>{item.summary}</p>
-                <span class="ticket">FIELD NOTE · 0{index + 1}　 /　 04</span>
-              </button>
+                <button
+                  type="button"
+                  class="field-action"
+                  data-slide={index}
+                  aria-label={`${item.action}${t('：', ': ')}${item.title}`}
+                >
+                  {item.action} <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -330,14 +548,16 @@ const routes = [
           <small>0xA — 001　 /　 USD</small>
           <dl>
             <dt>{t('货值 · 每块 $80', 'Goods · $80 each')}</dt>
-            <dd id="goods"></dd>
+            <dd id="goods">$1280</dd>
             <dt>{t('整批运费', 'Freight per shipment')}</dt>
             <dd>$400</dd>
             <dt>{t('完好数量', 'Usable slabs')}</dt>
-            <dd id="usable"></dd>
+            <dd id="usable">14</dd>
           </dl>
           {t('每块完好岩板分摊成本', 'Cost per usable slab')}
-          <output aria-live="polite" id="unit"></output>
+          <output aria-live="polite" id="unit" for="shipped damaged">
+            $120.00
+          </output>
           <p id="premium"></p>
           <p data-advice>
             {t(
@@ -353,14 +573,45 @@ const routes = [
           </p>
           <details>
             <summary>{t('查看计算过程', 'Show the math')}</summary>
-            <p id="math"></p>
-            {t(
-              '模拟数据，仅计货值和固定运费。假定破损无残值、无赔付，未计税费和仓储。',
-              'Illustrative figures. Goods and flat freight only. No salvage or reimbursement; taxes and storage excluded.',
-            )}
+            <p id="math">($80 × 16 + $400) ÷ 14</p>
           </details>
+          <p class="trial-assumptions">
+            {t(
+              '仅计货值和固定运费；无残值、赔付、税费或仓储费。',
+              'Goods and flat freight only. No salvage, reimbursement, taxes or storage.',
+            )}
+          </p>
         </div>
       </section>
+      {readings.length > 0 && (
+        <section class="field-reading" aria-labelledby="reading-title">
+          <div>
+            <small class="section-index">03 / FROM THE BLOG</small>
+            <h2 id="reading-title">
+              {t('想看我怎么做？', 'Want to see how I build?')}
+            </h2>
+            <p>
+              {t(
+                '演示用虚构材料。项目写作讲我怎么做、为什么这样做，以及哪些结论不能下。',
+                'The demos use fictional material. The write-ups explain what I built, why I built it, and what the evidence doesn’t prove.',
+              )}
+            </p>
+          </div>
+          <ul>
+            {readings.map((reading) => (
+              <li>
+                <small>{reading.category}</small>
+                <h3>
+                  <a href={url(`/blog/${reading.slug}/`)}>
+                    {reading.title} <span aria-hidden="true">↗</span>
+                  </a>
+                </h3>
+                <p>{reading.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div class="signoff">
         <div>
           <small>0xAlchemist</small>
@@ -578,26 +829,45 @@ const routes = [
         document.querySelector<HTMLButtonElement>('#motion')!,
         dialog,
       );
+      const roles =
+        document.querySelectorAll<HTMLButtonElement>('[data-role-path]');
+      const roleCopy =
+        document.querySelectorAll<HTMLElement>('[data-role-copy]');
+      roles.forEach((role) => {
+        role.onclick = () => {
+          roles.forEach((item) =>
+            item.setAttribute('aria-pressed', String(item === role)),
+          );
+          roleCopy.forEach((panel) => {
+            panel.hidden = panel.dataset.roleCopy !== role.dataset.rolePath;
+          });
+        };
+      });
+      const cards = [
+        ...document.querySelectorAll<HTMLElement>('#work .grid > article'),
+      ];
       const filters =
         document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-      filters.forEach(
-        (btn, n) =>
-          (btn.onclick = () => {
-            const reset = btn.getAttribute('aria-pressed') === 'true';
-            filters.forEach((b, i) =>
-              b.setAttribute('aria-pressed', String(!reset && i === n)),
-            );
-            document
-              .querySelectorAll('article')
-              .forEach(
-                (card, i) => (card.hidden = !reset && Math.floor(i / 2) !== n),
-              );
-          }),
-      );
-      const slides = dialog.querySelectorAll('section');
+      const caseCount = document.querySelector('.case-count')!;
+      filters.forEach((button) => {
+        button.onclick = () => {
+          const group = button.dataset.filter;
+          filters.forEach((item) =>
+            item.setAttribute('aria-pressed', String(item === button)),
+          );
+          const visible = cards.reduce((count, card) => {
+            card.hidden = group !== 'all' && group !== card.dataset.caseGroup;
+            return count + Number(!card.hidden);
+          }, 0);
+          caseCount.textContent = zh
+            ? `${visible} 则互动案例`
+            : `${visible} interactive cases`;
+        };
+      });
+      const slides = dialog.querySelectorAll<HTMLElement>(':scope > section');
       const jumps = dialog.querySelectorAll<HTMLButtonElement>('[data-jump]');
       const translate = dialog.querySelector<HTMLAnchorElement>('#translate')!;
-      const alternate = translate.pathname;
+      const alternate = translate.href.split('#')[0];
       const budget = dialog.querySelector<HTMLInputElement>('#budget')!;
       const deadline = dialog.querySelector<HTMLInputElement>('#deadline')!;
       const options = [
@@ -810,13 +1080,13 @@ const routes = [
         jumps.forEach((b, i) =>
           b.setAttribute('aria-pressed', String(i === active)),
         );
-        dialog.querySelector('output')!.value =
+        dialog.querySelector<HTMLOutputElement>('footer > output')!.value =
           active + 1 + ' / ' + slides.length;
         step(part ?? (active === 0 ? Math.max(0, pick) : 0));
         dialog.scrollTop = 0;
         if (!dialog.open) dialog.showModal();
         dialog.dataset.chapter = String(active);
-        document.querySelectorAll('article')[active].classList.add('opened');
+        cards[active].classList.add('opened');
       }
       jumps.forEach((b, i) => (b.onclick = () => show(i)));
       dialog
@@ -859,7 +1129,7 @@ const routes = [
           reply = Number(match[7]);
           refreshDesk();
         }
-        history.replaceState(null, '', location.pathname);
+        history.replaceState(null, '', location.href.split('#')[0]);
         show(+match[1], +match[2]);
         if (active === 3 && match[8]) filterMail(Number(match[8]));
       }
