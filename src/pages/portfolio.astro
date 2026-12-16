@@ -8,9 +8,17 @@ const lang = localeOf(Astro.url.pathname),
   t = copyFor(lang),
   url = (path: string) => localizedPath(path, lang);
 const alt = t('/en/portfolio/', '/portfolio/');
+const filters = [
+  ['all', t('全部', 'All')],
+  ['business', t('商业实践', 'Business')],
+  ['technology', t('技术作品', 'Technology')],
+];
 const cases = [
   {
     cover: 'atlas',
+    zhTitleParts: ['只有一套样板，', '先寄给谁？'],
+    group: 'business',
+    action: t('比较送样路线', 'Compare routes'),
     note: t('市场进入研究', 'Market entry'),
     title: t('只有一套样板，先寄给谁？', 'One sample. Who gets it first?'),
     summary: t(
@@ -50,6 +58,9 @@ const cases = [
   },
   {
     cover: 'stone',
+    zhTitleParts: ['谁能把样板', '变成订单？'],
+    group: 'business',
+    action: t('选择买家角色', 'Choose a buyer'),
     note: t('渠道开发', 'Channel development'),
     title: t('谁能把样板变成订单？', 'Who turns a sample into an order?'),
     summary: t(
@@ -86,6 +97,9 @@ const cases = [
   },
   {
     cover: 'flow',
+    zhTitleParts: ['第一封信，', '该问什么？'],
+    group: 'technology',
+    action: t('模拟邮件跟进', 'Try an email follow-up'),
     note: t('AI 销售工作台', 'AI sales desk'),
     title: t('第一封信，该问什么？', 'What should the first email ask?'),
     summary: t(
@@ -97,6 +111,8 @@ const cases = [
   },
   {
     cover: 'glass',
+    group: 'technology',
+    action: t('查阅邮件证据', 'Inspect the evidence'),
     title: 'Mail2Knowledge',
     note: t('邮件知识库', 'Email intelligence'),
     summary: t(
@@ -127,22 +143,25 @@ const routes = [
     />
   </head>
   <body>
+    <a class="portfolio-skip" href="#main-content">
+      {t('跳到主要内容', 'Skip to content')}
+    </a>
     <header>
       <a class="brand" href={url('/')}>
         <b>A</b>0xAlchemist
       </a>
-      <nav>
+      <nav aria-label={t('作品集导航', 'Portfolio navigation')}>
         <a href="#work">{t('作品', 'Work')}</a>
         <a href={url('/blog/')}>{t('博客', 'Blog')}</a>
         <a href="#trial">{t('试单推演', 'Trial order')}</a>
         <a href={alt}>{t('EN', '中文')}</a>
-        <button data-slide="0">▶　{t('演示', 'Present')}</button>
+        <button data-slide="0">{t('演示全部', 'Play all')}</button>
       </nav>
     </header>
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="intro">
-          <small>FIELD NOTES　 /　 VOL. 01　 ·　 2026</small>
+          <small>FIELD NOTES / VOL. 01</small>
           <h1>
             {t('跨过山海，', 'Across borders.')}
             <br />
@@ -150,8 +169,8 @@ const routes = [
           </h1>
           <p>
             {t(
-              '从一块岩板如何进入海外市场，到第一封开发信怎么写。这是我的市场调研与销售工具手记。',
-              'How do you sell a stone slab overseas? Four field notes on market research, distribution and the tools I build for sales.',
+              '一套岩板样板，先寄给谁？四则出海手记，带你选市场、找买家、写开发信，再回到原始邮件核对交付记录。',
+              'Who gets the first sample? Explore four decisions in overseas sales, from choosing a market and finding a buyer to writing the first email and checking delivery records.',
             )}
           </p>
           <div class="actions">
@@ -161,6 +180,12 @@ const routes = [
               {t('演示模式', 'Presentation mode')}
             </button>
           </div>
+          <p class="simulation-note">
+            {t(
+              '使用示例报价与虚构往来，不发送邮件。',
+              'Illustrative quotes and fictional correspondence. No emails are sent.',
+            )}
+          </p>
         </div>
         <div class="sphere">
           <canvas
@@ -244,34 +269,65 @@ const routes = [
           </button>
         </div>
       </section>
-      <section id="work">
+      <section id="work" aria-labelledby="work-title">
         <div class="row">
-          <h2>{t('出海手记', 'Field notes')}</h2>
           <div>
-            {[t('商业实践', 'Business'), t('技术作品', 'Technology')].map(
-              (item, index) => (
-                <button data-filter={index} aria-pressed="false">
-                  {item}
+            <small class="section-index">01 / FIELD NOTES</small>
+            <h2 id="work-title">{t('出海手记', 'Field notes')}</h2>
+          </div>
+          <div class="case-controls">
+            <div
+              class="case-filters"
+              role="group"
+              aria-label={t('筛选案例', 'Filter case studies')}
+            >
+              {filters.map(([key, label]) => (
+                <button
+                  type="button"
+                  data-filter={key}
+                  aria-pressed={key === 'all'}
+                >
+                  {label}
                 </button>
-              ),
-            )}
+              ))}
+            </div>
+            <p class="case-count" role="status" aria-atomic="true">
+              {t('4 则互动案例', '4 interactive cases')}
+            </p>
           </div>
         </div>
         <div class="grid">
           {cases.map((item, index) => (
-            <article>
-              <button data-slide={index}>
-                <div
-                  class:list={['cover', item.cover]}
-                  aria-hidden="true"
-                ></div>
+            <article data-case-group={item.group} class="field-card">
+              <div class:list={['cover', item.cover]} aria-hidden="true"></div>
+              <div class="field-copy">
                 <small>
                   0{index + 1} / {item.note}
                 </small>
-                <h3>{item.title} ↗</h3>
+                <h3>
+                  {lang === 'zh-CN' && item.zhTitleParts ? (
+                    <>
+                      {item.zhTitleParts.map((part, i) => (
+                        <>
+                          {i > 0 && <wbr />}
+                          <span class="title-phrase">{part}</span>
+                        </>
+                      ))}
+                    </>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p>{item.summary}</p>
-                <span class="ticket">FIELD NOTE · 0{index + 1}　 /　 04</span>
-              </button>
+                <button
+                  type="button"
+                  class="field-action"
+                  data-slide={index}
+                  aria-label={`${item.action}${t('：', ': ')}${item.title}`}
+                >
+                  {item.action} <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -330,14 +386,16 @@ const routes = [
           <small>0xA — 001　 /　 USD</small>
           <dl>
             <dt>{t('货值 · 每块 $80', 'Goods · $80 each')}</dt>
-            <dd id="goods"></dd>
+            <dd id="goods">$1280</dd>
             <dt>{t('整批运费', 'Freight per shipment')}</dt>
             <dd>$400</dd>
             <dt>{t('完好数量', 'Usable slabs')}</dt>
-            <dd id="usable"></dd>
+            <dd id="usable">14</dd>
           </dl>
           {t('每块完好岩板分摊成本', 'Cost per usable slab')}
-          <output aria-live="polite" id="unit"></output>
+          <output aria-live="polite" id="unit" for="shipped damaged">
+            $120.00
+          </output>
           <p id="premium"></p>
           <p data-advice>
             {t(
@@ -353,12 +411,14 @@ const routes = [
           </p>
           <details>
             <summary>{t('查看计算过程', 'Show the math')}</summary>
-            <p id="math"></p>
-            {t(
-              '模拟数据，仅计货值和固定运费。假定破损无残值、无赔付，未计税费和仓储。',
-              'Illustrative figures. Goods and flat freight only. No salvage or reimbursement; taxes and storage excluded.',
-            )}
+            <p id="math">($80 × 16 + $400) ÷ 14</p>
           </details>
+          <p class="trial-assumptions">
+            {t(
+              '仅计货值和固定运费；无残值、赔付、税费或仓储费。',
+              'Goods and flat freight only. No salvage, reimbursement, taxes or storage.',
+            )}
+          </p>
         </div>
       </section>
       <div class="signoff">
@@ -578,23 +638,28 @@ const routes = [
         document.querySelector<HTMLButtonElement>('#motion')!,
         dialog,
       );
+      const cards = [
+        ...document.querySelectorAll<HTMLElement>('#work .grid > article'),
+      ];
       const filters =
         document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-      filters.forEach(
-        (btn, n) =>
-          (btn.onclick = () => {
-            const reset = btn.getAttribute('aria-pressed') === 'true';
-            filters.forEach((b, i) =>
-              b.setAttribute('aria-pressed', String(!reset && i === n)),
-            );
-            document
-              .querySelectorAll('article')
-              .forEach(
-                (card, i) => (card.hidden = !reset && Math.floor(i / 2) !== n),
-              );
-          }),
-      );
-      const slides = dialog.querySelectorAll('section');
+      const caseCount = document.querySelector('.case-count')!;
+      filters.forEach((button) => {
+        button.onclick = () => {
+          const group = button.dataset.filter;
+          filters.forEach((item) =>
+            item.setAttribute('aria-pressed', String(item === button)),
+          );
+          const visible = cards.reduce((count, card) => {
+            card.hidden = group !== 'all' && group !== card.dataset.caseGroup;
+            return count + Number(!card.hidden);
+          }, 0);
+          caseCount.textContent = zh
+            ? `${visible} 则互动案例`
+            : `${visible} interactive cases`;
+        };
+      });
+      const slides = dialog.querySelectorAll<HTMLElement>(':scope > section');
       const jumps = dialog.querySelectorAll<HTMLButtonElement>('[data-jump]');
       const translate = dialog.querySelector<HTMLAnchorElement>('#translate')!;
       const alternate = translate.pathname;
@@ -810,13 +875,13 @@ const routes = [
         jumps.forEach((b, i) =>
           b.setAttribute('aria-pressed', String(i === active)),
         );
-        dialog.querySelector('output')!.value =
+        dialog.querySelector<HTMLOutputElement>('footer > output')!.value =
           active + 1 + ' / ' + slides.length;
         step(part ?? (active === 0 ? Math.max(0, pick) : 0));
         dialog.scrollTop = 0;
         if (!dialog.open) dialog.showModal();
         dialog.dataset.chapter = String(active);
-        document.querySelectorAll('article')[active].classList.add('opened');
+        cards[active].classList.add('opened');
       }
       jumps.forEach((b, i) => (b.onclick = () => show(i)));
       dialog
