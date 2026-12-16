@@ -1,0 +1,203 @@
+---
+import { posts } from '../lib/content';
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
+const lang = localeOf(Astro.url.pathname);
+const t = copyFor(lang);
+const slug = 'mail2knowledge-email-evidence';
+const hasArticle = (await posts(lang)).some(
+  (entry) => entry.data.slug === slug,
+);
+const dates = ['12 / 01', '12 / 04', '12 / 07'];
+const mail = [
+  {
+    day: 0,
+    from: t('仓库', 'Warehouse'),
+    subject: t('样板发货计划', 'Sample dispatch plan'),
+    type: t('计划', 'Plan'),
+    line: t('计划于 12 月 4 日发货。', 'We plan to dispatch on December 4.'),
+    context: t(
+      '货物已打包，交运后我会补发回执。',
+      'The sample is packed. I’ll forward the receipt after handoff.',
+    ),
+  },
+  {
+    day: 0,
+    from: 'Studio North',
+    subject: t('试切报告时间', 'Cut test report'),
+    type: t('承诺', 'Promise'),
+    line: t(
+      '我们会在 12 月 9 日前提交试切报告。',
+      'We’ll send the cut test report by December 9.',
+    ),
+    context: t(
+      '请在样板上标出开孔位置。',
+      'Please mark the sink cutout on the sample.',
+    ),
+  },
+  {
+    day: 1,
+    from: t('仓库', 'Warehouse'),
+    subject: t('样板已交运', 'Carrier handoff'),
+    type: t('交运记录', 'Dispatch'),
+    line: t(
+      '样板今日已交承运方，回执附后。',
+      'We handed the sample to the carrier today. Receipt attached.',
+    ),
+    context: t('请协助确认到货情况。', 'Please confirm when it arrives.'),
+  },
+  {
+    day: 2,
+    from: 'Studio North',
+    subject: t('样板签收确认', 'Delivery confirmed'),
+    type: t('收货确认', 'Receipt'),
+    line: t(
+      '我们已收到样板，外包装完好。',
+      'We’ve received the sample. The packaging is intact.',
+    ),
+    context: t('开孔位置标记清晰。', 'The cutout marking is clear.'),
+  },
+  {
+    day: 2,
+    from: 'Studio North',
+    subject: t('试切报告改期', 'Revised report date'),
+    type: t('更新承诺', 'Revised promise'),
+    line: t(
+      '试切报告改为 12 月 11 日前提交，替代原定的 9 日。',
+      'We’ll send the cut test report by December 11 instead of December 9.',
+    ),
+    context: t('加工厂推迟了试切档期。', 'The shop moved our test slot.'),
+  },
+];
+const snapshots = [
+  [
+    [
+      0,
+      t(
+        '计划 4 日发货，尚无交运记录。',
+        'Planned for Dec 4. No handoff on record.',
+      ),
+    ],
+    [1, t('对方承诺 9 日前交报告。', 'Report promised by Dec 9.')],
+  ],
+  [
+    [
+      2,
+      t('已交承运方，尚无收货确认。', 'Dispatched. Receipt not yet confirmed.'),
+    ],
+    [1, t('仍按 9 日跟进，未收到报告。', 'Follow up on Dec 9. No report yet.')],
+  ],
+  [
+    [
+      3,
+      t(
+        '已确认收货，具体签收时间未知。',
+        'Receipt confirmed. Exact delivery time unknown.',
+      ),
+    ],
+    [
+      4,
+      t(
+        '试切报告改至 11 日，需更新跟进提醒。',
+        'Report now due Dec 11. Update the reminder.',
+      ),
+    ],
+  ],
+] as const;
+---
+
+<div class="archive-demo">
+  <div class="cutoffs">
+    <span>{t('查询截至', 'As of')}</span>
+    {dates.map((date, i) => (
+      <button data-step={i} aria-pressed={i === 0}>
+        {date}
+      </button>
+    ))}
+    <small>{t('虚构邮件 · 本地检索', 'Fictional mail · local search')}</small>
+  </div>
+  <div class="case-file">
+    <div class="index-mail">
+      <input
+        type="search"
+        id="find-mail"
+        autocomplete="off"
+        aria-label={t('检索邮件', 'Search messages')}
+        placeholder={t(
+          '搜索发件人、主题或正文',
+          'Search sender, subject or text',
+        )}
+      />
+      <div id="mail-list">
+        {mail.map((m, i) => (
+          <button
+            data-day={m.day}
+            data-search={[
+              'M2K-DEMO-01',
+              m.from,
+              m.subject,
+              m.type,
+              m.line,
+              m.context,
+              dates[m.day],
+            ]
+              .join(' ')
+              .toLowerCase()}
+            hidden={m.day > 0}
+          >
+            <span>
+              0{i + 1}　{m.from}
+            </span>
+            <time>{dates[m.day]}</time>
+            <b>{m.subject}</b>
+          </button>
+        ))}
+      </div>
+      <p id="no-mail" role="status" hidden>
+        {t(
+          '截至该日没有匹配的邮件。试试其他关键词或更晚的日期。',
+          'No matches by this date. Try another term or a later cutoff.',
+        )}
+      </p>
+    </div>
+    <div class="reading">
+      <div class="answers" aria-live="polite">
+        <small>
+          M2K-DEMO-01　/　
+          {t('截至当日 · 点击引文查原信', 'As of cutoff · open a citation')}
+        </small>
+        {snapshots.map((rows, i) => (
+          <div data-panel hidden={i !== 0}>
+            {rows.map(([ref, claim]) => (
+              <button data-ref={ref}>
+                <span>{claim}</span>
+                <b>[0{ref + 1}] ↘</b>
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {mail.map((m, i) => (
+          <div class="original" hidden={i !== 0}>
+            <small>
+              0{i + 1}　/　{dates[m.day]}　/　{m.from}
+            </small>
+            <h3>{m.subject}</h3>
+            <p>
+              <mark>{m.line}</mark> {m.context}
+            </p>
+            <b>{m.type}</b>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="mail-links">
+    <a href="https://github.com/0xAlchemist-cs/Mail2Knowledge">GitHub ↗</a>
+    {hasArticle && (
+      <a href={localizedPath('/blog/' + slug + '/', lang)}>
+        {t('阅读全文', 'Read the case study')} ↗
+      </a>
+    )}
+  </div>
+</div>
