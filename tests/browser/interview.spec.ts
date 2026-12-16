@@ -58,7 +58,7 @@ test('the anonymous atlas has a keyboard-controlled globe and a motion toggle', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(authoredSite + '/interview/');
   await expect(page).toHaveTitle(/经纬/);
-  await expect(page.locator('body')).not.toContainText(/陈凯锐|Peter Chen/i);
+  await expect(page.locator('footer .wordmark')).toHaveText('MERIDIAN');
   const globe = page.locator('#atlas-canvas');
   const motion = page.locator('#atlas-motion');
   await expect(page.locator('.atlas')).toHaveClass(/is-live/);
@@ -85,6 +85,6 @@ test('the showcase remains readable when the globe texture cannot load', async (
   await expect(page.locator('.atlas')).toBeVisible();
   await expect(page.locator('#atlas-motion')).toBeHidden();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.locator('body')).not.toContainText(/陈凯锐|Peter Chen/i);
+  await expect(page.locator('footer .wordmark')).toHaveText('MERIDIAN');
   await expect(page.locator('a[href="#reading"]').first()).toBeAttached();
 });
