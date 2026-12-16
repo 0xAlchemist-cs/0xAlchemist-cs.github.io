@@ -3,11 +3,88 @@ import MailEvidence from '../components/MailEvidence.astro';
 import SalesDesk from '../components/SalesDesk.astro';
 import SeoHead from '../components/SeoHead.astro';
 import { copyFor, localeOf, localizedPath } from '../lib/i18n';
+import { posts } from '../lib/content';
 import '../styles/portfolio.css';
 const lang = localeOf(Astro.url.pathname),
   t = copyFor(lang),
   url = (path: string) => localizedPath(path, lang);
 const alt = t('/en/portfolio/', '/portfolio/');
+const paths = [
+  {
+    id: 'sales',
+    name: t('海外销售', 'Overseas Sales'),
+    code: 'SALES',
+    title: t(
+      '先找到能验证需求的人。',
+      'Find the person who can validate demand.',
+    ),
+    work: t(
+      '做过澳洲客户分层和英文开发；把经销、加工和设计三类角色拆开，才知道第一封信该问什么。',
+      'I’ve segmented Australian prospects and written English outreach. Separating distributors, fabricators and designers changes the first question I ask.',
+    ),
+    action: t('试选一位买家', 'Choose a buyer'),
+    slide: 1,
+  },
+  {
+    id: 'gtm',
+    name: 'GTM',
+    code: 'MARKET ENTRY',
+    title: t(
+      '先验证哪里，再决定投入多少。',
+      'Pick the market to test before committing resources.',
+    ),
+    work: t(
+      '做过澳洲岩板市场调研，比较过竞品、渠道和准入条件。这里把同类取舍放进一个有预算和期限的送样场景。',
+      'I’ve researched competitors, channels and entry requirements in the Australian slab market. This demo turns those trade-offs into a pilot with a budget and a deadline.',
+    ),
+    action: t('比较送样路线', 'Compare pilot routes'),
+    slide: 0,
+  },
+  {
+    id: 'bd',
+    name: t('商务拓展', 'Business Development'),
+    code: 'BD',
+    title: t(
+      '把一次谈话推进到下一步。',
+      'Turn a conversation into a next step.',
+    ),
+    work: t(
+      '参加过印尼渠道走访。我的做法是先分清谁使用、谁采购、谁批准，再用一封信确认下一步动作。',
+      'After joining channel visits in Indonesia, I approach outreach by separating who uses, buys and approves, then confirming a concrete next step.',
+    ),
+    action: t('演练首封开发信', 'Try the first email'),
+    slide: 2,
+  },
+];
+const publicSlugs = new Set(
+  (await posts(lang)).map((entry) => entry.data.slug),
+);
+const readings = [
+  {
+    slug: 'mail2knowledge-email-evidence',
+    category: t('销售运营 · 可追溯工具', 'Sales ops · Evidence tooling'),
+    title: 'Mail2Knowledge',
+    summary: t(
+      '从发货计划追到交运和签收。答案可以回到原信核对，而不是把承诺当成已经发生的事实。',
+      'Trace a dispatch plan through handoff and receipt. Open the original email instead of treating a promise as an event.',
+    ),
+  },
+  {
+    slug: 'xhs-lifestyle-leadgen-introduction',
+    category: t(
+      '增长实验 · 方法迁移',
+      'Growth experiments · Transferable method',
+    ),
+    title: t(
+      '把内容运营拆成可复盘的流程',
+      'Make content decisions easier to review',
+    ),
+    summary: t(
+      '用真实素材、内容池和复盘规则决定下一篇写什么。这是内容实验，不是海外获客成绩。',
+      'Choose what to publish using source material, content pools and review rules. This is a content experiment, not an overseas acquisition result.',
+    ),
+  },
+].filter((reading) => publicSlugs.has(reading.slug));
 const filters = [
   ['all', t('全部', 'All')],
   ['business', t('商业实践', 'Business')],
@@ -134,10 +211,13 @@ const routes = [
 <html lang={lang}>
   <head>
     <SeoHead
-      title={t('作品集', 'Portfolio')}
+      title={t(
+        '出海手记 · 海外销售、GTM 与 BD',
+        'Field Notes · Overseas Sales, GTM & BD',
+      )}
       description={t(
-        '海外市场调研与销售工具开发作品集。',
-        'Market research and tools for international sales by 0xAlchemist.',
+        '0xAlchemist 的海外销售、GTM 与 BD 作品集：渠道研究、市场进入、英文开发与可追溯的销售工具。',
+        '0xAlchemist’s overseas sales, GTM and BD portfolio: channel research, market entry, outreach and evidence-first sales tools.',
       )}
       alternate={alt}
     />
@@ -151,128 +231,210 @@ const routes = [
         <b>A</b>0xAlchemist
       </a>
       <nav aria-label={t('作品集导航', 'Portfolio navigation')}>
-        <a href="#work">{t('作品', 'Work')}</a>
+        <a href="#interview">{t('面试入口', 'Interview')}</a>
+        <a href="#work">{t('互动案例', 'Cases')}</a>
         <a href={url('/blog/')}>{t('博客', 'Blog')}</a>
-        <a href="#trial">{t('试单推演', 'Trial order')}</a>
         <a href={alt}>{t('EN', '中文')}</a>
         <button data-slide="0">{t('演示全部', 'Play all')}</button>
       </nav>
     </header>
     <main id="main-content">
-      <section class="hero">
-        <div class="intro">
-          <small>FIELD NOTES / VOL. 01</small>
-          <h1>
-            {t('跨过山海，', 'Across borders.')}
-            <br />
-            <em>{t('做成生意。', 'By design.')}</em>
-          </h1>
+      <section class="hero" aria-labelledby="portfolio-title">
+        <div class="hero-inner">
+          <div class="intro">
+            <small>FIELD NOTES / OVERSEAS BUSINESS</small>
+            <h1 id="portfolio-title">
+              {t('让海外商机，', 'Take overseas leads')}
+              <br />
+              <em>{t('走到下一步。', 'one step further.')}</em>
+            </h1>
+            <p class="role-line">
+              <span>{t('海外销售', 'OVERSEAS SALES')}</span>
+              <span>{t('市场进入（GTM）', 'GTM')}</span>
+              <span>{t('商务拓展（BD）', 'BUSINESS DEVELOPMENT')}</span>
+            </p>
+            <p>
+              {t(
+                '从印尼渠道走访、澳洲客户分层，到英文开发和销售工具。我把遇到的业务问题做成了四个能上手的演示。',
+                'From channel visits in Indonesia to prospect research and English outreach in Australia. I turned questions from that work into four hands-on demos.',
+              )}
+            </p>
+            <div class="actions">
+              <a href="#interview">
+                {t('按岗位看案例', 'Explore by role')}{' '}
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button data-slide="0">
+                <i>▶</i>
+                {t('演示模式', 'Presentation mode')}
+              </button>
+            </div>
+            <p class="simulation-note">
+              {t(
+                '使用示例报价与虚构往来，不发送邮件。',
+                'Illustrative quotes and fictional correspondence. No emails are sent.',
+              )}
+            </p>
+          </div>
+          <div class="hero-atlas">
+            <div class="atlas-meta" aria-hidden="true">
+              <span>
+                <i></i> FIELD ATLAS
+              </span>
+              <span>FIG. 01 / ASIA–PACIFIC</span>
+            </div>
+            <div class="sphere">
+              <canvas
+                tabindex="0"
+                aria-label={t(
+                  '粒子地球，拖动或按方向键旋转',
+                  'Globe: drag or use arrow keys to rotate',
+                )}
+              ></canvas>
+              <div class="orbit"></div>
+              <svg class="flight" viewBox="0 0 600 600" aria-hidden="true">
+                <circle
+                  cx="300"
+                  cy="300"
+                  r="268"
+                  fill="none"
+                  stroke="#214aa9"
+                  stroke-opacity=".24"
+                />
+                <circle
+                  cx="300"
+                  cy="300"
+                  r="282"
+                  fill="none"
+                  stroke="#214aa9"
+                  stroke-opacity=".45"
+                  stroke-dasharray="1 10"
+                />
+                <path
+                  d="M12 460 C128 548 385 438 410 350 C428 286 319 320 336 378 C359 464 560 300 523 169"
+                  fill="none"
+                  stroke="#eb5122"
+                  stroke-width="2.6"
+                  class="trail"
+                  stroke-dasharray="8 7"
+                />
+                <circle cx="12" cy="460" r="7" fill="#eb5122" />
+                <g class="takeoff">
+                  <g class="plane">
+                    <path
+                      d="M426 160 588 63 507 214 492 165 455 187 461 165Z"
+                      fill="#fa521b"
+                    />
+                    <path d="M461 165 588 63 478 157 455 187Z" fill="#95240d" />
+                    <path d="M478 157 588 63 507 214Z" fill="#ff762a" />
+                    <path d="M455 187 492 165 478 157Z" fill="#b63411" />
+                  </g>
+                </g>
+              </svg>
+              <button
+                class="seal"
+                data-slide="0"
+                aria-label={t('打开市场地图', 'Open market map')}
+              >
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <path
+                      id="rim"
+                      d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"
+                    />
+                  </defs>
+                  <circle cx="60" cy="60" r="57" />
+                  <circle cx="60" cy="60" r="36" />
+                  <text>
+                    <textPath href="#rim" textLength="269">
+                      0xALCHEMIST • MARKET ATLAS • 2026 •{' '}
+                    </textPath>
+                  </text>
+                  <path d="M17 46H103V74H17Z" fill="#fffaf0" />
+                  <text x="60" y="66" text-anchor="middle" font-size="17">
+                    AIR MAIL
+                  </text>
+                </svg>
+              </button>
+              <button
+                id="motion"
+                data-play={t('开始自转', 'Start rotation')}
+                data-pause={t('暂停自转', 'Pause rotation')}
+              >
+                Ⅱ
+              </button>
+            </div>
+            <div class="atlas-legend" aria-hidden="true">
+              <span>01 / {t('找市场', 'MARKET')}</span>
+              <span>02 / {t('找渠道', 'CHANNEL')}</span>
+              <span>03 / {t('定下一步', 'NEXT STEP')}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="interview"
+        class="interview"
+        aria-labelledby="interview-title"
+      >
+        <div class="interview-heading">
+          <small class="section-index">01 / INTERVIEW ROUTES</small>
+          <h2 id="interview-title">
+            {t('先看你在招的岗位', 'Start with the role you’re hiring for')}
+          </h2>
           <p>
             {t(
-              '一套岩板样板，先寄给谁？四则出海手记，带你选市场、找买家、写开发信，再回到原始邮件核对交付记录。',
-              'Who gets the first sample? Explore four decisions in overseas sales, from choosing a market and finding a buyer to writing the first email and checking delivery records.',
-            )}
-          </p>
-          <div class="actions">
-            <a href="#work">{t('翻阅手记', 'Open the notes')} ↓</a>
-            <button data-slide="0">
-              <i>▶</i>
-              {t('演示模式', 'Presentation mode')}
-            </button>
-          </div>
-          <p class="simulation-note">
-            {t(
-              '使用示例报价与虚构往来，不发送邮件。',
-              'Illustrative quotes and fictional correspondence. No emails are sent.',
+              '我的实际经历是一回事，下面的互动演示是另一回事。每条路线选了一个最能展示我怎么判断的场景。',
+              'Each route pairs work I’ve done with a simulated decision you can try yourself.',
             )}
           </p>
         </div>
-        <div class="sphere">
-          <canvas
-            tabindex="0"
-            aria-label={t(
-              '粒子地球，拖动或按方向键旋转',
-              'Globe: drag or use arrow keys to rotate',
-            )}
-          ></canvas>
-          <div class="orbit"></div>
-          <svg class="flight" viewBox="0 0 600 600" aria-hidden="true">
-            <circle
-              cx="300"
-              cy="300"
-              r="268"
-              fill="none"
-              stroke="#214aa9"
-              stroke-opacity=".24"
-            />
-            <circle
-              cx="300"
-              cy="300"
-              r="282"
-              fill="none"
-              stroke="#214aa9"
-              stroke-opacity=".45"
-              stroke-dasharray="1 10"
-            />
-            <path
-              d="M12 460 C128 548 385 438 410 350 C428 286 319 320 336 378 C359 464 560 300 523 169"
-              fill="none"
-              stroke="#eb5122"
-              stroke-width="2.6"
-              class="trail"
-              stroke-dasharray="8 7"
-            />
-            <circle cx="12" cy="460" r="7" fill="#eb5122" />
-            <g class="takeoff">
-              <g class="plane">
-                <path
-                  d="M426 160 588 63 507 214 492 165 455 187 461 165Z"
-                  fill="#fa521b"
-                />
-                <path d="M461 165 588 63 478 157 455 187Z" fill="#95240d" />
-                <path d="M478 157 588 63 507 214Z" fill="#ff762a" />
-                <path d="M455 187 492 165 478 157Z" fill="#b63411" />
-              </g>
-            </g>
-          </svg>
-          <button
-            class="seal"
-            data-slide="0"
-            aria-label={t('打开市场地图', 'Open market map')}
+        <div class="route-board">
+          <div
+            class="route-switch"
+            role="group"
+            aria-label={t('按岗位选案例', 'Choose an interview route')}
           >
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <path
-                  id="rim"
-                  d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"
-                />
-              </defs>
-              <circle cx="60" cy="60" r="57" />
-              <circle cx="60" cy="60" r="36" />
-              <text>
-                <textPath href="#rim" textLength="269">
-                  0xALCHEMIST • MARKET ATLAS • 2026 •{' '}
-                </textPath>
-              </text>
-              <path d="M17 46H103V74H17Z" fill="#fffaf0" />
-              <text x="60" y="66" text-anchor="middle" font-size="17">
-                AIR MAIL
-              </text>
-            </svg>
-          </button>
-          <button
-            id="motion"
-            data-play={t('开始自转', 'Start rotation')}
-            data-pause={t('暂停自转', 'Pause rotation')}
-          >
-            Ⅱ
-          </button>
+            {paths.map((path, i) => (
+              <button
+                type="button"
+                data-role-path={path.id}
+                aria-controls={`role-${path.id}`}
+                aria-pressed={i === 0}
+              >
+                <span class="route-no" aria-hidden="true">
+                  0{i + 1}
+                </span>
+                <span class="route-name">{path.name}</span>
+                <span class="route-code" aria-hidden="true">
+                  {path.code}
+                </span>
+              </button>
+            ))}
+          </div>
+          {paths.map((path, i) => (
+            <div
+              class="route-body"
+              id={`role-${path.id}`}
+              data-role-copy={path.id}
+              hidden={i !== 0}
+            >
+              <small>
+                {t('真实经历 → 模拟决策', 'ACTUAL WORK → SIMULATED DECISION')}
+              </small>
+              <h3>{path.title}</h3>
+              <p>{path.work}</p>
+              <button type="button" data-slide={path.slide}>
+                {path.action} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          ))}
         </div>
       </section>
       <section id="work" aria-labelledby="work-title">
         <div class="row">
           <div>
-            <small class="section-index">01 / FIELD NOTES</small>
+            <small class="section-index">02 / FIELD NOTES</small>
             <h2 id="work-title">{t('出海手记', 'Field notes')}</h2>
           </div>
           <div class="case-controls">
@@ -421,6 +583,35 @@ const routes = [
           </p>
         </div>
       </section>
+      {readings.length > 0 && (
+        <section class="field-reading" aria-labelledby="reading-title">
+          <div>
+            <small class="section-index">03 / FROM THE BLOG</small>
+            <h2 id="reading-title">
+              {t('想看我怎么做？', 'Want to see how I build?')}
+            </h2>
+            <p>
+              {t(
+                '演示用虚构材料。项目写作讲我怎么做、为什么这样做，以及哪些结论不能下。',
+                'The demos use fictional material. The write-ups explain what I built, why I built it, and what the evidence doesn’t prove.',
+              )}
+            </p>
+          </div>
+          <ul>
+            {readings.map((reading) => (
+              <li>
+                <small>{reading.category}</small>
+                <h3>
+                  <a href={url(`/blog/${reading.slug}/`)}>
+                    {reading.title} <span aria-hidden="true">↗</span>
+                  </a>
+                </h3>
+                <p>{reading.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div class="signoff">
         <div>
           <small>0xAlchemist</small>
@@ -638,6 +829,20 @@ const routes = [
         document.querySelector<HTMLButtonElement>('#motion')!,
         dialog,
       );
+      const roles =
+        document.querySelectorAll<HTMLButtonElement>('[data-role-path]');
+      const roleCopy =
+        document.querySelectorAll<HTMLElement>('[data-role-copy]');
+      roles.forEach((role) => {
+        role.onclick = () => {
+          roles.forEach((item) =>
+            item.setAttribute('aria-pressed', String(item === role)),
+          );
+          roleCopy.forEach((panel) => {
+            panel.hidden = panel.dataset.roleCopy !== role.dataset.rolePath;
+          });
+        };
+      });
       const cards = [
         ...document.querySelectorAll<HTMLElement>('#work .grid > article'),
       ];
@@ -662,7 +867,7 @@ const routes = [
       const slides = dialog.querySelectorAll<HTMLElement>(':scope > section');
       const jumps = dialog.querySelectorAll<HTMLButtonElement>('[data-jump]');
       const translate = dialog.querySelector<HTMLAnchorElement>('#translate')!;
-      const alternate = translate.pathname;
+      const alternate = translate.href.split('#')[0];
       const budget = dialog.querySelector<HTMLInputElement>('#budget')!;
       const deadline = dialog.querySelector<HTMLInputElement>('#deadline')!;
       const options = [
@@ -924,7 +1129,7 @@ const routes = [
           reply = Number(match[7]);
           refreshDesk();
         }
-        history.replaceState(null, '', location.pathname);
+        history.replaceState(null, '', location.href.split('#')[0]);
         show(+match[1], +match[2]);
         if (active === 3 && match[8]) filterMail(Number(match[8]));
       }

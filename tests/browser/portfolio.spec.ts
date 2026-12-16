@@ -110,3 +110,38 @@ test('case dialogs, language deep link, and trial calculator still work', async 
     'true',
   );
 });
+
+test('interview routes open the intended examples in both languages', async ({
+  page,
+}) => {
+  const routeCases = [
+    ['sales', '1', 'Who turns a sample into an order?'],
+    ['gtm', '0', 'One sample. Who gets it first?'],
+    ['bd', '2', 'What should the first email ask?'],
+  ] as const;
+  for (const prefix of ['', '/en']) {
+    await page.goto(site + prefix + '/portfolio/');
+    await expect(page.locator('[data-role-copy]:visible')).toHaveCount(1);
+    for (const [role, slide, title] of routeCases) {
+      const tab = page.locator(`[data-role-path="${role}"]`);
+      await tab.focus();
+      await page.keyboard.press('Enter');
+      await expect(tab).toHaveAttribute('aria-pressed', 'true');
+      const panel = page.locator(`[data-role-copy="${role}"]`);
+      await expect(panel).toBeVisible();
+      await expect(page.locator('[data-role-copy]:visible')).toHaveCount(1);
+      const example = panel.locator(`[data-slide="${slide}"]`);
+      await example.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toHaveAttribute('data-chapter', slide);
+      if (prefix) {
+        await expect(
+          dialog.getByRole('heading', { level: 2, name: title }),
+        ).toBeVisible();
+      }
+      await page.keyboard.press('Escape');
+      await expect(dialog).not.toBeVisible();
+      await expect(example).toBeFocused();
+    }
+  }
+});
