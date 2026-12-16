@@ -2,7 +2,16 @@
 export async function globe(
   canvas: HTMLCanvasElement,
   toggle: HTMLButtonElement,
-  dialog: HTMLDialogElement,
+  dialog: HTMLDialogElement | null,
+  {
+    color = [22, 76, 255],
+    autoplay = true,
+    onReady,
+  }: {
+    color?: readonly [number, number, number];
+    autoplay?: boolean;
+    onReady?: () => void;
+  } = {},
 ) {
   const img = new Image();
   img.src = '/images/portfolio-land.png';
@@ -40,7 +49,7 @@ export async function globe(
     visible = false,
     drag: PointerEvent | null = null;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
+  let paused = reduced.matches || !autoplay;
   let buffer: ImageData;
   function draw() {
     if (!buffer) return;
@@ -77,11 +86,15 @@ export async function globe(
       }
     }
     ctx.putImageData(buffer, 0, 0);
+    if (onReady) {
+      onReady();
+      onReady = undefined;
+    }
   }
   function tick(t: number) {
     frame = 0;
     const rotating =
-      visible && !document.hidden && !paused && !drag && !dialog.open;
+      visible && !document.hidden && !paused && !drag && !dialog?.open;
     if (rotating && last) yaw += Math.min(t - last, 50) * 0.000046;
     last = rotating ? t : 0;
     draw();
@@ -104,9 +117,9 @@ export async function globe(
     );
     buffer = ctx.createImageData(canvas.width, canvas.height);
     for (let i = 0; i < buffer.data.length; i += 4) {
-      buffer.data[i] = 22;
-      buffer.data[i + 1] = 76;
-      buffer.data[i + 2] = 255;
+      buffer.data[i] = color[0];
+      buffer.data[i + 1] = color[1];
+      buffer.data[i + 2] = color[2];
     }
     sync();
   }).observe(canvas);
@@ -115,12 +128,13 @@ export async function globe(
     sync();
   }).observe(canvas);
   document.addEventListener('visibilitychange', sync);
-  new MutationObserver(sync).observe(dialog, {
-    attributes: true,
-    attributeFilter: ['open'],
-  });
+  if (dialog)
+    new MutationObserver(sync).observe(dialog, {
+      attributes: true,
+      attributeFilter: ['open'],
+    });
   reduced.onchange = () => {
-    paused = reduced.matches;
+    paused = reduced.matches || !autoplay;
     sync();
   };
   toggle.onclick = () => {

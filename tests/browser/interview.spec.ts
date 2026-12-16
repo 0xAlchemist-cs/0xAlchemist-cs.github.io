@@ -51,3 +51,40 @@ test('an isolated build does not surface hidden articles as reading links', asyn
     '/blog/',
   );
 });
+
+test('the anonymous atlas has a keyboard-controlled globe and a motion toggle', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(authoredSite + '/interview/');
+  await expect(page).toHaveTitle(/经纬/);
+  await expect(page.locator('body')).not.toContainText(/陈凯锐|Peter Chen/i);
+  const globe = page.locator('#atlas-canvas');
+  const motion = page.locator('#atlas-motion');
+  await expect(page.locator('.atlas')).toHaveClass(/is-live/);
+  await expect(globe).toBeVisible();
+  await expect(motion).toBeVisible();
+  const still = await globe.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+  await globe.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(() => globe.evaluate((el: HTMLCanvasElement) => el.toDataURL()))
+    .not.toBe(still);
+  const before = await motion.getAttribute('aria-label');
+  await motion.click();
+  await expect(motion).not.toHaveAttribute('aria-label', before!);
+  await motion.click();
+  await expect(motion).toHaveAttribute('aria-label', before!);
+});
+
+test('the showcase remains readable when the globe texture cannot load', async ({
+  page,
+}) => {
+  await page.route('**/images/portfolio-land.png', (route) => route.abort());
+  await page.goto(authoredSite + '/en/interview/');
+  await expect(page.locator('.atlas')).toBeVisible();
+  await expect(page.locator('#atlas-motion')).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText(/陈凯锐|Peter Chen/i);
+  await expect(page.locator('a[href="#reading"]').first()).toBeAttached();
+});
