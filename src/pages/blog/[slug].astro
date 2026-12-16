@@ -152,17 +152,13 @@ const toc = headings.filter(
       {interviewTrail && (
         <aside
           class="notice"
-          aria-label={t('作品集阅读路线', 'Portfolio reading trail')}
+          aria-label={t('相关展示', 'Related showcase')}
           data-pagefind-ignore
         >
           <strong>{t(interviewTrail.zh, interviewTrail.en)}</strong>
           <span aria-hidden="true"> · </span>
-          <a href={href('/interview/') + '#reading-' + interviewTrail.id}>
-            {t(
-              '回到展示页，继续这条阅读路线',
-              'Back to the showcase to continue this reading trail',
-            )}{' '}
-            →
+          <a href={href('/portfolio/')}>
+            {t('查看《出海手记》', 'See Field Notes')} →
           </a>
         </aside>
       )}

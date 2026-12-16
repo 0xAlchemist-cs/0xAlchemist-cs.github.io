@@ -1,44 +1,29 @@
 ---
-import { copyFor, localeOf, localizedPath } from '../lib/i18n';
-import InterviewReading from '../components/InterviewReading.astro';
 import SeoHead from '../components/SeoHead.astro';
-import zhIntro from '../components/interview/zh-intro.html?raw';
-import enIntro from '../components/interview/en-intro.html?raw';
-import zhProjects from '../components/interview/zh-projects.html?raw';
-import enProjects from '../components/interview/en-projects.html?raw';
-import '../styles/interview-showcase.css';
+import { copyFor, localeOf, localizedPath } from '../lib/i18n';
+
 const locale = localeOf(Astro.url.pathname);
 const t = copyFor(locale);
-const intro = locale === 'en' ? enIntro : zhIntro;
-const projects = locale === 'en' ? enProjects : zhProjects;
-const [top, hero] = intro.split('<!-- PAGE HERO -->');
-const footerIndex = projects.indexOf('<footer>');
-const work = projects.slice(0, footerIndex);
-const footer = projects.slice(footerIndex);
-const title = t('经纬｜项目与手记', 'Meridian | Projects & Field Notes');
-const description = t(
-  '海外商务案例、开源贡献、项目和个人写作。',
-  'International sales work, open-source contributions, projects, and writing.',
-);
+const target = localizedPath('/portfolio/', locale);
+const title = t('前往出海手记', 'Go to Field Notes');
 ---
 
-<!doctype html>
 <html lang={locale}>
   <head>
     <SeoHead
       title={title}
-      description={description}
-      alternate={localizedPath('/interview/', locale === 'en' ? 'zh-CN' : 'en')}
+      description={t(
+        '展示页已迁回原版《出海手记》。',
+        'The showcase has moved back to the original Field Notes.',
+      )}
+      noindex
     />
+    <meta http-equiv="refresh" content={'0;url=' + target} />
   </head>
-  <body id="top">
-    <Fragment set:html={top} />
-    <main id="main">
-      <Fragment set:html={hero} />
-      <InterviewReading locale={locale} />
-      <Fragment set:html={work} />
+  <body>
+    <main>
+      <h1>{title}</h1>
+      <a href={target}>{title}</a>
     </main>
-    <Fragment set:html={footer} />
-    <script src="../scripts/interview-showcase.js"></script>
   </body>
 </html>
