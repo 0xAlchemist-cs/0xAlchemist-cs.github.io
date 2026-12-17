@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332">
+  <defs>
+    <linearGradient id="table" x2="1" y2=".65">
+      <stop stop-color="#f9d299"/><stop offset="1" stop-color="#ffefc9"/>
+    </linearGradient>
+    <linearGradient id="onyx" x2=".8" y2="1">
+      <stop stop-color="#347cb2"/><stop offset=".4" stop-color="#0e416f"/><stop offset="1" stop-color="#081e41"/>
+    </linearGradient>
+    <pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+      <rect width="3" height="9" fill="#fff" opacity=".2"/>
+    </pattern>
+    <pattern id="dots" width="30" height="28" patternUnits="userSpaceOnUse">
+      <path fill="#525878" d="m3 2 6 2-1 5-5-2zM20 19l2-2 4 3-3 4z"/>
+      <path fill="#e79e78" d="m19 5 6 4-7 4zM5 17l4 2-4 4z"/>
+      <circle cx="14" cy="24" r="2" fill="#d4b381"/>
+    </pattern>
+    <g id="veins" fill="none" stroke="currentColor">
+      <path d="m0 149 16-6 18-21 16-9 12-23 14-4 11-13 29-17 11-24 16-7 9-15M47 114l2 19-19 31 1 19-8 12M116 56l-7-7 6-23 16-26M15 143l7-30-3-8 14-11 2-24 14-26" stroke-width="2.4"/>
+      <path d="m0 164 12-8 5-10 18-15 12-16 12-5 4-10 28-9 17-21 6-13M22 114l5-9-1-15 6-14-9-23 8-10M0 71l13-17 7-22 14-6 13-15 2-11M71 195l8-25 16-6 9-18 19-11 4-12 25-11M120 136l-2 23-24 36M98 87l15-8 5-14 9-4 6-18 19-13"/>
+      <path d="m3 149 33-24 17-7 6-21 31-20 23-14 6-21 19-22" stroke-width="7" opacity=".18"/>
+    </g>
+    <g id="check" fill="none" stroke="#204a73" stroke-width="2">
+      <rect width="11" height="11"/><path d="M20 6h72M116 6h18"/>
+      <path d="m2 2 5 5 9-13" stroke="#e96330" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="600" height="332" fill="url(#table)"/>
+  <path fill="#94afc1" d="M0 0h370L95 332H0zM420 0h23L168 332h-23zM600 0v78L396 332h-68z"/>
+  <path fill="#183f69" d="M0 0h214L0 257z"/>
+  <path fill="url(#stripe)" d="M0 0h214L0 257z"/>
+  <!-- Open catalogue -->
+  <g transform="translate(27 46) rotate(-12 90 100)">
+    <path d="M0 0h201v232l-29 22H-23V20z" fill="#183b60"/>
+    <rect x="-4" y="0" width="205" height="236" fill="#0a2249"/>
+    <path d="M1 0h196v231H1z" fill="#b0ccde"/>
+    <path d="M0 0h194v224H0z" fill="#fdf7e7"/>
+    <path d="M0 0h19v225H0z" fill="#144f98"/>
+    <path d="M35 28h95" stroke="#153056" stroke-width="10"/>
+    <path d="M35 42h59" stroke="#9fbcce" stroke-width="4"/>
+    <path d="M157 -6h19v53l-10-8-9 8z" fill="#ff592a"/>
+    <path d="M35 65h63v58H35z" fill="#4781ac"/>
+    <path d="M108 65h63v58h-63z" fill="#193c60"/>
+    <path d="M35 141h63v58H35z" fill="#ccd4d3"/>
+    <path d="M108 141h63v58h-63z" fill="#f8b377"/>
+    <path d="M35 129h37m36 0h54M35 205h44m29 0h25" stroke="#7396aa" stroke-width="3"/>
+    <path d="M0 224 194 61v163z" fill="#002347" opacity=".18"/>
+  </g>
+  <!-- Buyer's notepad -->
+  <g transform="translate(418 8) rotate(11 80 100)">
+    <path fill="#ba8c67" d="M0 8h170v220l-21 13H-20V35z"/>
+    <rect width="170" height="226" fill="#12365f"/>
+    <rect x="6" y="4" width="158" height="211" fill="#c1d4dc"/>
+    <rect x="6" width="158" height="210" fill="#fffaf0"/>
+    <path d="M23 38h77" stroke="#124372" stroke-width="9"/>
+    <path d="M22 54h128" stroke="#ef6938" stroke-width="3"/>
+    <path d="M22 159h128m-128 15h128m-128 15h72" stroke="#acc5cd" stroke-width="2"/>
+    <path d="M60-7h51v21H60z" fill="#153051"/>
+    <path d="M60 9h51" stroke="#9dbbd2" stroke-width="6"/>
+    <use href="#check" x="22" y="74"/><use href="#check" x="22" y="100"/><use href="#check" x="22" y="126"/>
+  </g>
+  <!-- Three overlapping samples -->
+  <path fill="#082045" opacity=".4" d="M235 58 419 85 392 313 344 332H195L94 169z"/>
+  <g transform="translate(120 140) rotate(-27)">
+    <rect y="8" width="152" height="195" fill="#744637"/>
+    <rect width="152" height="195" fill="#ed9a62"/>
+    <use href="#veins" color="#ffe4bc"/>
+  </g>
+  <g transform="translate(214 49) rotate(-5)">
+    <rect y="7" width="152" height="195" fill="#8a9298"/>
+    <rect width="152" height="195" fill="#fff2d8"/>
+    <rect width="152" height="195" fill="url(#dots)"/>
+  </g>
+  <g transform="translate(283 75) rotate(14)">
+    <path fill="#041836" d="M0 0h152v195l-5 9H-5V10z"/>
+    <rect width="152" height="195" fill="url(#onyx)"/>
+    <use href="#veins" color="#c5e3ec"/>
+    <path d="M0 0h134L0 158z" fill="#d5f5ff" opacity=".11"/>
+    <path d="M131 0h9L0 165v-9z" fill="#c6edff" opacity=".2"/>
+  </g>
+  <g transform="translate(403 300) rotate(-17)">
+    <path d="M0 3 25 0H177v14H24z" fill="#b47759"/>
+    <path d="M0 0 23-7H174V7H23z" fill="#ff6a28"/>
+    <path d="M0 0 23-7v14z" fill="#eabf86"/>
+    <path d="M0 0 10-3v6z" fill="#142d52"/>
+    <path d="M23-4H164" stroke="#ffb468" stroke-width="4"/>
+    <path d="M161-7h18V7h-18z" fill="#10254b"/>
+    <path d="M158 0h9" stroke="#96b2ba" stroke-width="14"/>
+  </g>
+</svg>
