@@ -1,0 +1,723 @@
+---
+import { copyFor, localeOf } from '../lib/i18n';
+const t = copyFor(localeOf(Astro.url.pathname));
+---
+
+<section id="slab-case">
+  <div class="case-lead">
+    <small>
+      AU　/　{t('厨房台面 · 渠道推演', 'Benchtops · channel study')}
+    </small>
+    <h2>
+      {t('一柜岩板，', 'Who would place')}
+      <br />
+      {t('谁会再订一柜？', 'a second container order?')}
+    </h2>
+    <p>
+      {t(
+        '我会先找一家能约到加工厂的澳洲经销商，拿一张厨房图纸试一款花色。试切通过后，按 20 尺整柜订货，按平方米报价。加工厂另报完工价。',
+        'I’d start with one Australian distributor, one local fabricator, one kitchen plan and one finish. After a test cut, the distributor orders by 20′ container at a price per m². The shop quotes the installed job.',
+      )}
+    </p>
+    <a href="#trial">{t('比较两种装柜方案', 'Compare packing options')} ↓</a>
+  </div>
+  <ol class="handoffs">
+    <li>
+      <h3>{t('设计师选色，谁负责开孔？', 'Who cuts the sink opening?')}</h3>
+      <p>
+        {t(
+          '独立站先收图纸、邮编和交期，再把询盘交给当地加工厂。若对方只想看颜色，先寄小样，不发整板。',
+          'Collect the plan, postcode and deadline online. Refer the job to a local shop. For colour approval alone, send a swatch, not a slab.',
+        )}
+      </p>
+      <button data-slide="2">
+        {t('模拟第一封开发信', 'Try the first email')} ↗
+      </button>
+    </li>
+    <li>
+      <h3>{t('加工厂愿意接这个活吗？', 'Will the shop take the job?')}</h3>
+      <p>
+        {t(
+          '先核对材料成分和当地加工要求。请加工厂按同一张图分别给现用板和新板报价，记录用板数、工时、崩边和返工责任。',
+          'Check composition and local processing requirements first. Ask for two quotes on the same plan: the current material and the new slab. Record slab count, hours, chipping and who covers rework.',
+        )}
+      </p>
+    </li>
+    <li>
+      <h3>
+        {t('经销商接得下一柜吗？', 'Can the distributor take a full load?')}
+      </h3>
+      <p>
+        {t(
+          '按花色核实已签项目、可用库存和在途面积。若一家加工厂的用量撑不起整柜，就请经销商汇总多个项目，再向工厂确认能否混色。',
+          'Check contracts, stock and inbound area by finish. If one shop cannot absorb a full load, aggregate projects and ask the supplier which finishes can ship together.',
+        )}
+      </p>
+      <button data-slide="1">
+        {t('对照三种买家问法', 'Compare buyer interviews')} ↗
+      </button>
+    </li>
+  </ol>
+</section>
+
+<section id="trial">
+  <div class="blueprint">
+    <small>01　/　1 × 20′ GP　·　SINISO</small>
+    <h2>{t('一柜能装多少？', 'What fits in one 20′ container?')}</h2>
+    <p>1,600 × 3,200 × 12 mm　·　5.12 m² / {t('片', 'slab')}</p>
+    <div class="packs">
+      <button data-pack="3" aria-pressed="true">
+        {t('A 字架', 'A-frame')} × 3
+      </button>
+      <button data-pack="7" aria-pressed="false">
+        {t('捆装', 'Bundle')} × 7
+      </button>
+    </div>
+    <div class="cargo" aria-hidden="true">
+      {Array.from({ length: 7 }, () => (
+        <svg viewBox="0 0 66 110">
+          <path
+            d="M4 100V15L20 5H62V92L49 100Z"
+            fill="#7fc4ff"
+            stroke="#0c2979"
+          />
+          {Array.from({ length: 8 }, (_, j) => (
+            <path
+              d={`M${4 + j * 2} ${15 - j * 1.25}h43l2 85`}
+              stroke="#174aa4"
+              fill="none"
+            />
+          ))}
+          <path d="M4 15H47V100H4Z" fill="#effaff" stroke="#0c2979" />
+          <path
+            d="M4 64L17 50L21 51L47 23M9 100L28 75L41 70L47 60"
+            fill="none"
+            stroke="#a2c0eb"
+          />
+          <path
+            d="M11 15L27 5M38 15L54 5M11 15V100M38 15V100"
+            stroke="#21d2cd"
+            stroke-width="3"
+          />
+          <text
+            x="25"
+            y="64"
+            text-anchor="middle"
+            fill="#103ca5"
+            font-size="18"
+          >
+            24
+          </text>
+        </svg>
+      ))}
+    </div>
+    <p class="caption">
+      {t(
+        '每组 24 片 · 数量示意，非装箱图',
+        '24 slabs per unit · count illustration, not a stowage plan',
+      )}
+    </p>
+  </div>
+  <div class="manifest" aria-live="polite">
+    <small>{t('整柜清单', 'Load sheet')}　/　20′ GP</small>
+    <dl>
+      <dt>{t('装柜数量', 'Slabs loaded')}</dt>
+      <dd id="quantity"></dd>
+      <dt>{t('板材净重', 'Slabs only')}</dt>
+      <dd id="weight"></dd>
+    </dl>
+    {t('整柜计价面积', 'Billed area per container')}
+    <output id="unit"></output>
+    <p>
+      {t(
+        '两种包装来自同一厂家的公开目录。下单前需核实实际包装、含架毛重、运输限重和到仓卸货条件。',
+        'Both packs come from one supplier’s catalogue. Confirm packaging, gross weight, route limits and unloading facilities before booking.',
+      )}
+    </p>
+    <a href="https://www.sinisoglobal.com/wp-content/uploads/2025/08/2025-SINISO-1600x3200x12T.pdf#page=116">
+      {t(
+        '查看厂家装柜表 · 印刷页 116',
+        'See supplier packing table · printed p. 116',
+      )}{' '}
+      ↗
+    </a>
+  </div>
+</section>
+
+<section id="deal">
+  <div class="deal-setup">
+    <small>02　/　{t('首柜推演', 'First shipment')}</small>
+    <h2>{t('谁能消化这一柜？', 'Who can sell through this load?')}</h2>
+    <p>
+      {t(
+        '假设到仓后 90 天内，已有项目能消化以下原板面积。试切损耗应先算进项目用量。',
+        'Estimate raw slab demand from projects in the first 90 days after delivery. Include fabrication waste in the takeoff.',
+      )}
+    </p>
+    <label>
+      {t('项目用量', 'Demand')}
+      <input
+        type="range"
+        min="0"
+        max="1000"
+        step="0.01"
+        value="300"
+        id="demand"
+      />
+      <span>300 m²</span>
+    </label>
+    <label>
+      {t('破损报废', 'Lost in transit')}
+      <input type="range" min="0" max="12" value="2" id="damaged" />
+      <span></span>
+    </label>
+    <a href="#trial">{t('切换整柜包装方案', 'Change the packing method')} ↑</a>
+  </div>
+  <div class="ledger" aria-live="polite">
+    <div class="coverage" aria-hidden="true">
+      <i id="covered"></i>
+      <i id="loss"></i>
+    </div>
+    <dl>
+      <dt>{t('到仓可售面积', 'Usable on arrival')}</dt>
+      <dd id="usable"></dd>
+      <dt>{t('项目覆盖率', 'Demand coverage of stock')}</dt>
+      <dd id="coverage"></dd>
+      <dt id="balance-label"></dt>
+      <dd id="balance"></dd>
+    </dl>
+    <h3 id="decision"></h3>
+    <p id="action"></p>
+  </div>
+  <details id="terms">
+    <summary>
+      {t(
+        '有报价？按平方米算货值，按整柜算回款',
+        'Have a quote? Check the cash needed for one container',
+      )}
+    </summary>
+    <p>
+      {t(
+        '同一币种，按发货面积计价。整柜费用只填买方另外承担的运保、税费和到仓费用，避免重复计费。切换包装后请重填两项整柜成本。',
+        'Use one currency. Only add freight, insurance, duties and delivery not already included in the quote. Re-enter both per-load costs after changing packs.',
+      )}
+    </p>
+    <div class="rates">
+      <label>
+        {t('供货价 / m²', 'Supply price / m²')}
+        <input
+          id="price"
+          type="number"
+          min="0.01"
+          step="any"
+          inputmode="decimal"
+        />
+      </label>
+      <label>
+        {t('另付费用 / 柜', 'Extra costs / load')}
+        <input
+          id="extras"
+          type="number"
+          min="0"
+          step="any"
+          inputmode="decimal"
+        />
+      </label>
+      <label>
+        {t('销售净回款 / m²', 'Net receipts / m²')}
+        <input
+          id="resale"
+          type="number"
+          min="0.01"
+          step="any"
+          inputmode="decimal"
+        />
+      </label>
+      <label>
+        {t('工厂履约成本 / 柜', 'Supplier cost / load')}
+        <input
+          id="expense"
+          type="number"
+          min="0"
+          step="any"
+          inputmode="decimal"
+        />
+      </label>
+    </div>
+    <p>
+      {t(
+        '假设经销商预付，项目实际用量以可售面积为限，90 天内全部结清，净回款已扣本地销售费用。无破损赔付，未售库存不计现金流入。',
+        'Assume prepayment and collection within 90 days on project sales up to usable stock. Net receipts exclude local selling expenses. No claims or proceeds from unsold stock.',
+      )}
+    </p>
+    <div class="ledger">
+      <dl aria-live="polite">
+        <dt>{t('整柜货值', 'Invoice value')}</dt>
+        <dd id="goods">—</dd>
+        <dt>{t('工厂订单贡献', 'Supplier contribution')}</dt>
+        <dd id="factory">—</dd>
+        <dt>{t('经销商到仓支出', 'Dealer outlay')}</dt>
+        <dd id="outlay">—</dd>
+        <dt>{t('90 天净现金流', '90-day cash flow')}</dt>
+        <dd id="cash">—</dd>
+      </dl>
+    </div>
+  </details>
+</section>
+
+<section class="case-close">
+  <small>{t('复盘　/　下一笔订单', 'Review　/　The next order')}</small>
+  <h2>
+    {t('我会带着三张单据回访。', 'Three records I’d bring to the review.')}
+  </h2>
+  <p>
+    {t(
+      '试切单看返工，签收单追破损，按花色核对的销售回款单看动销。只要有一项对不上，就先查原因。三项都过关，再用补货期内的预计销量减去可用库存和在途量，判断是否能再订一整柜。',
+      'Check rework on the cut sheet, damage on the delivery receipt and paid sales by finish in the ledger. Resolve discrepancies first. Then compare demand over the lead time with usable stock plus incoming slabs before reordering.',
+    )}
+  </p>
+  <button data-slide="3">
+    {t('从邮件里核对交付承诺', 'Verify delivery promises in email')} ↗
+  </button>
+  <details>
+    <summary>
+      {t(
+        '为什么不先做整板零售？查看调研依据',
+        'Why not start with direct retail? View sources',
+      )}
+    </summary>
+    <p>
+      <a href="https://www.marmore.com.au/porcelain-slabs">Marmoré ↗</a>{' '}
+      {t(
+        '已列出瓷质大板的每平方米和整板价格。公开价格本身很难成为差异点。',
+        'lists porcelain prices per square metre and per slab. Publishing prices alone is a weak differentiator.',
+      )}
+    </p>
+    <p>
+      <a href="https://www.smartstone.com.au/how-to-buy-smartstone">
+        Smartstone ↗
+      </a>{' '}
+      {t(
+        '由安装商或石材加工商给出项目报价。这让我优先验证当地加工能力，再试经销备货。',
+        'directs buyers to installers or stonemasons for quotes. I’d verify local fabrication before testing dealer inventory.',
+      )}
+    </p>
+    <p>
+      <a href="https://www.safeworkaustralia.gov.au/safety-topic/hazards/silica/engineered-stone-ban">
+        Safe Work Australia ↗
+      </a>{' '}
+      {t(
+        '对烧结石的排除条件包括不含树脂。具体产品须核实成分及所在地的加工安全要求。',
+        'excludes resin-free sintered stone from the engineered stone definition. Verify product composition and local processing rules.',
+      )}
+    </p>
+  </details>
+</section>
+
+<script>
+  import { slabTrial } from '../lib/slab-trial';
+  const zh = document.documentElement.lang.startsWith('zh');
+  const packs = document.querySelectorAll<HTMLButtonElement>('[data-pack]');
+  const demand = document.querySelector<HTMLInputElement>('#demand')!;
+  const damaged = document.querySelector<HTMLInputElement>('#damaged')!;
+  const price = document.querySelector<HTMLInputElement>('#price')!;
+  const extras = document.querySelector<HTMLInputElement>('#extras')!;
+  const resale = document.querySelector<HTMLInputElement>('#resale')!;
+  const expense = document.querySelector<HTMLInputElement>('#expense')!;
+  let packages = 3;
+  function calculate() {
+    const lost = damaged.valueAsNumber,
+      needed = demand.valueAsNumber;
+    const { count, area, usable, tonnes, allocated } = slabTrial(
+      packages,
+      lost,
+      needed,
+    );
+    const coverage = (allocated / usable) * 100;
+    const show = (id: string, value: string) =>
+      (document.getElementById(id)!.textContent = value);
+    show('quantity', packages + ' × 24 = ' + count);
+    show('weight', tonnes.toFixed(2) + ' t');
+    show('unit', area.toFixed(2) + ' m²');
+    demand.nextElementSibling!.textContent = needed + ' m²';
+    damaged.nextElementSibling!.textContent = lost + (zh ? ' 片' : ' slabs');
+    show('usable', usable.toFixed(2) + ' m²');
+    show(
+      'coverage',
+      (allocated === usable ? 100 : Math.min(99.9, coverage)).toFixed(1) + '%',
+    );
+    document.getElementById('covered')!.style.width =
+      (allocated / area) * 100 + '%';
+    document.getElementById('loss')!.style.width = (lost / count) * 100 + '%';
+    const short = needed > usable;
+    show(
+      'balance-label',
+      short
+        ? zh
+          ? '待补缺口'
+          : 'Shortfall'
+        : zh
+          ? '待消化库存'
+          : 'Unallocated stock',
+    );
+    show('balance', Math.abs(usable - needed).toFixed(2) + ' m²');
+    if (short) {
+      show(
+        'decision',
+        zh
+          ? '一柜不够，第二柜有销路吗？'
+          : 'Can the next container find buyers?',
+      );
+      show(
+        'action',
+        zh
+          ? '先查同花色的本地库存和在途量。缺口不足一柜时，再向其他项目确认需求，决定是否补柜。'
+          : 'Check matching local stock and incoming deliveries. If the gap is smaller than a full load, confirm demand from other jobs before reordering.',
+      );
+    } else if (needed === usable) {
+      show(
+        'decision',
+        zh ? '项目刚好覆盖到货量。' : 'The projects match the load.',
+      );
+      show(
+        'action',
+        zh
+          ? '核对每款花色和交付日期，再确认付款安排。'
+          : 'Verify the finish mix, delivery dates and payment schedule.',
+      );
+    } else {
+      show(
+        'decision',
+        zh ? '剩下的面积，谁来接？' : 'Who takes the remaining stock?',
+      );
+      show(
+        'action',
+        zh
+          ? '我会让经销商按花色列出后续项目和预计回款日。若余货没有明确去向，就先谈预售或延后订柜。'
+          : 'Ask the distributor for upcoming jobs by finish and expected payment date. Without a buyer for the balance, seek preorders or delay booking.',
+      );
+    }
+    const has = (field: HTMLInputElement) =>
+      field.value !== '' && field.validity.valid;
+    const invoice = has(price) ? area * price.valueAsNumber : null;
+    const outlay =
+      invoice !== null && has(extras) ? invoice + extras.valueAsNumber : null;
+    show('goods', invoice?.toFixed(2) ?? '—');
+    show(
+      'factory',
+      invoice !== null && has(expense)
+        ? (invoice - expense.valueAsNumber).toFixed(2)
+        : '—',
+    );
+    show('outlay', outlay?.toFixed(2) ?? '—');
+    show(
+      'cash',
+      outlay !== null && has(resale)
+        ? (allocated * resale.valueAsNumber - outlay).toFixed(2)
+        : '—',
+    );
+  }
+  packs.forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        if (packages === Number(btn.dataset.pack)) return;
+        packages = Number(btn.dataset.pack);
+        packs.forEach((el) =>
+          el.setAttribute('aria-pressed', String(el === btn)),
+        );
+        document
+          .querySelector('.cargo')!
+          .classList.toggle('bundles', packages === 7);
+        extras.value = expense.value = '';
+        calculate();
+      }),
+  );
+  document
+    .querySelectorAll<HTMLInputElement>('#deal input')
+    .forEach((field) => (field.oninput = calculate));
+  calculate();
+</script>
+
+<style>
+  #slab-case,
+  .case-close,
+  #deal {
+    scroll-margin-top: 28px;
+    border-top: 1px solid #a4b5d1;
+    padding: clamp(28px, 4vw, 70px) 0;
+  }
+  #slab-case,
+  #deal {
+    display: grid;
+    grid-template-columns: 42fr 50fr;
+    column-gap: 8%;
+    align-items: start;
+  }
+  #slab-case h2,
+  #deal h2,
+  .case-close h2 {
+    margin: 20px 0;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  #slab-case h2 {
+    font-size: clamp(40px, 4.6vw, 76px);
+  }
+  #slab-case p,
+  #deal p,
+  .case-close p {
+    line-height: 1.72;
+    font-size: clamp(16px, 1.3vw, 20px);
+    color: #33445f;
+  }
+  #slab-case a,
+  #slab-case button,
+  .case-close button,
+  .case-close a,
+  .deal-setup a {
+    font-size: 16px;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    line-height: 1.7;
+  }
+  .handoffs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: leg;
+  }
+  .handoffs li {
+    position: relative;
+    padding: 0 0 22px 56px;
+    counter-increment: leg;
+  }
+  .handoffs li:last-child {
+    padding-bottom: 0;
+  }
+  .handoffs li:before {
+    content: counter(leg, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    text-align: center;
+    border-radius: 50%;
+    background: #e3edff;
+    color: var(--blue);
+    font: 16px/36px monospace;
+    width: 36px;
+  }
+  .handoffs li:not(:last-child):after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 36px;
+    bottom: 0;
+    border-left: 1px dashed #7696cb;
+  }
+  .handoffs h3,
+  #decision {
+    font-size: clamp(23px, 2vw, 33px);
+    line-height: 1.25;
+    margin: 0;
+  }
+  .handoffs p {
+    margin: 8px 0;
+  }
+  #deal {
+    background: linear-gradient(105deg, #070f24, #102558);
+    color: white;
+    padding: clamp(24px, 4vw, 64px);
+    border: 0;
+    column-gap: 6%;
+    grid-template-columns: 41fr 53fr;
+  }
+  #deal small,
+  #deal a,
+  #deal summary,
+  #decision {
+    color: #7ff5ed;
+  }
+  #deal p {
+    color: #d2e0fa;
+    margin: 10px 0;
+  }
+  .packs {
+    display: flex;
+    margin-top: 24px;
+  }
+  .packs button {
+    flex: 1;
+    min-height: 46px;
+    border: 1px solid #a7d3ff;
+    color: white;
+  }
+  .packs button[aria-pressed='true'] {
+    background: #7ff5ed;
+    color: #071d32;
+  }
+  .cargo {
+    display: flex;
+    align-items: center;
+    gap: 2%;
+    justify-content: center;
+    margin: 32px auto 12px;
+    min-height: 120px;
+  }
+  .cargo svg {
+    width: 12%;
+    max-width: 76px;
+  }
+  .cargo:not(.bundles) svg {
+    width: 21%;
+    max-width: 90px;
+  }
+  .cargo:not(.bundles) svg:nth-child(n + 4) {
+    display: none;
+  }
+  .caption {
+    font-size: 15px;
+    text-align: center;
+    color: #d3e4ff;
+  }
+  .manifest a {
+    color: var(--blue);
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .deal-setup label {
+    display: grid;
+    grid-template-columns: auto minmax(50px, 1fr) 9ch;
+    gap: 12px;
+    align-items: center;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .deal-setup input {
+    accent-color: #7ff5ed;
+    width: 100%;
+    cursor: pointer;
+  }
+  .deal-setup label span {
+    text-align: right;
+    font: 15px monospace;
+  }
+  .deal-setup a {
+    display: inline-block;
+    margin-top: 12px;
+  }
+  .coverage {
+    height: 26px;
+    background: #295397;
+    display: flex;
+    justify-content: space-between;
+  }
+  #covered {
+    background: #77eee6;
+  }
+  #loss {
+    background: #ffa777;
+  }
+  .rates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .rates label {
+    font-size: 16px;
+  }
+  .rates input {
+    display: block;
+    width: 100%;
+    font-size: 18px;
+    color: white;
+    padding: 10px;
+    background: #10234a;
+    border: 1px solid #92ace3;
+    margin-top: 10px;
+  }
+  #terms dd {
+    overflow-wrap: anywhere;
+    max-width: 42vw;
+  }
+
+  .ledger dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    align-items: center;
+    padding: 24px 0;
+    border-block: 1px dashed #8aa2c688;
+    margin: 24px 0;
+  }
+  .ledger dd {
+    font:
+      clamp(22px, 2.3vw, 38px)/1.1 'Times New Roman',
+      serif;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    text-align: right;
+  }
+  #deal details,
+  .case-close details {
+    grid-column: 1/-1;
+    border-top: 1px solid #8292bb66;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  #deal summary,
+  .case-close summary {
+    cursor: pointer;
+    line-height: 1.6;
+  }
+  .case-close summary {
+    color: var(--blue);
+  }
+  .case-close {
+    border: none;
+    padding-bottom: 0;
+  }
+  .case-close p,
+  #deal details p {
+    max-width: 75ch;
+  }
+  #deal details p[id] {
+    font: 16px/1.6 monospace;
+    color: #7ff5ed;
+  }
+  @media (max-width: 850px) {
+    #slab-case,
+    #deal {
+      grid-template-columns: 100%;
+    }
+    .handoffs,
+    .ledger {
+      margin-top: 32px;
+    }
+    #slab-case small,
+    #deal small,
+    .case-close small {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+    .handoffs li {
+      padding-left: 45px;
+    }
+    .ledger dt,
+    #deal summary,
+    .case-close summary,
+    .packs button {
+      font-size: 16px;
+    }
+
+    .ledger dl {
+      gap: 14px 6px;
+    }
+    .deal-setup label {
+      gap: 6px;
+      font-size: 14px;
+    }
+  }
+</style>

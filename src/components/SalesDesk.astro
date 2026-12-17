@@ -25,11 +25,6 @@ const leads = [
       'Do you cut the openings in-house or work with a local fabricator?',
       'Would a one-page cutout guide be useful for your fabricator?',
     ],
-    reply: 'Our partner cuts the slabs. Can you share a guide?',
-    next: t(
-      '发开孔指南，征得许可后联系加工方。等对方确认设备和试切档期，再安排样板。',
-      'Send the guide and ask for an introduction. Confirm tooling and a test slot before shipping.',
-    ),
   },
   {
     name: 'Harbor Surfaces',
@@ -54,11 +49,6 @@ const leads = [
       'When do you next review finishes for the showroom?',
       'May I send a side-by-side finish sheet for your next range review?',
     ],
-    reply: 'We review in March. Please send the two finishes.',
-    next: t(
-      '发两款花色对比页，确认三月评审日期。评审前两周再问是否需要实物色板。',
-      'Send the comparison and confirm the March review date. Check two weeks before the review whether physical samples would help.',
-    ),
   },
   {
     name: 'Banyan Build',
@@ -83,18 +73,12 @@ const leads = [
       'Is the architect still reviewing alternatives for phase two?',
       'Would a technical sheet help your architect screen our material before sampling?',
     ],
-    reply: 'The architect is reviewing options until Friday. Send specs.',
-    next: t(
-      '当天发送技术资料，确认建筑师已收到。周五前核对缺项，获准后再谈送样。',
-      'Send specifications today and confirm receipt. Check for missing documents before Friday and wait for approval before sampling.',
-    ),
   },
 ];
 const steps = [
   t('发现线索', 'Discover'),
   t('人工判断', 'Qualify'),
   t('英文开发信', 'Draft'),
-  t('跟进记录', 'Follow-up'),
 ];
 ---
 
@@ -182,49 +166,6 @@ const steps = [
             </p>
           </div>
         ))}
-      </div>
-      <div data-panel hidden>
-        <small>{t('模拟首次触达后的反馈', 'Simulate a response')}</small>
-        <div class="choices">
-          {[
-            t('有兴趣', 'Interested'),
-            t('未回复', 'No reply'),
-            t('拒绝联系', 'Opt out'),
-          ].map((label, i) => (
-            <button data-reply={i} aria-pressed={i === 0}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <div aria-live="polite">
-          <div data-result="0">
-            {leads.map((l, i) => (
-              <div data-client={i} hidden={i !== 0}>
-                <blockquote lang="en">“{l.reply}”</blockquote>
-                <h3>{t('今天 · 回复并确认', 'Today · Reply and confirm')}</h3>
-                <p>{l.next}</p>
-              </div>
-            ))}
-          </div>
-          <div data-result="1" hidden>
-            <h3>{t('第 5 个工作日 · 提醒一次', 'Day 5 · One follow-up')}</h3>
-            <p>
-              {t(
-                '在原邮件下补充一句与项目有关的问题。若仍无回复，暂停跟进，不把沉默记成意向。',
-                'Follow up in the same thread with one project-specific question. If there’s still no reply, pause outreach. Silence is not buying intent.',
-              )}
-            </p>
-          </div>
-          <div data-result="2" hidden>
-            <h3>{t('立即停止联系', 'Stop outreach now')}</h3>
-            <p>
-              {t(
-                '标记为禁止联系，取消后续触达任务，不再发送资料。',
-                'Mark the contact as opted out, cancel follow-ups and do not send materials.',
-              )}
-            </p>
-          </div>
-        </div>
       </div>
       <button id="advance">
         {[...steps.slice(1), t('重新看线索', 'Back to leads')].map(

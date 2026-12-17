@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332" aria-hidden="true">
+  <defs>
+    <linearGradient id="daylight" x2=".9" y2="1">
+      <stop stop-color="#9dd6f5" />
+      <stop offset="1" stop-color="#fff6db" />
+    </linearGradient>
+    <pattern
+      id="flutes"
+      width="12"
+      height="12"
+      patternUnits="userSpaceOnUse"
+    >
+      <path d="M0 0V12" stroke="#3063a7" stroke-width="4" />
+    </pattern>
+    <g id="panel">
+      <path d="M-9 6 0 0H142V176L132 183H-9Z" fill="#081d43" />
+      <path d="M-9 6 0 0H142L132 6Z" fill="#bbd7ec" />
+      <path d="M-9 6H132V183H-9Z" fill="currentColor" />
+      <path
+        d="M-9 153 14 131 18 115 40 98 47 83 52 82 81 44 87 45 111 12 127 6M18 115 21 126 13 149 19 155 3 183M33 104 51 100 77 77 81 64 108 50 132 20M-9 77 14 45 9 41 34 6M65 183 88 146 95 145 132 91"
+        fill="none"
+        stroke="currentColor"
+        style="color:var(--vein)"
+        stroke-width="2"
+      />
+      <path
+        d="M-9 170 14 135 40 106 61 96 92 55 106 52 132 27M72 183 83 161 105 146 132 102"
+        fill="none"
+        stroke="currentColor"
+        style="color:var(--vein)"
+        opacity=".55"
+      />
+    </g>
+  </defs>
+  <rect width="600" height="332" fill="url(#daylight)" />
+  <circle cx="463" cy="86" r="46" fill="#ff6334" />
+  <path
+    fill="#719cbe"
+    d="M0 188H175V125h95v23h40V95h15v-14h16v47h78v-22h12v38h72v-26h97v93H0Z"
+  />
+  <path d="M0 0H294V232H0Z" fill="#164883" />
+  <path d="M0 0H294V232H0Z" fill="url(#flutes)" />
+  <path d="M0 0H600V18H323L0 96Z" fill="#082049" />
+  <path d="M0 78 330 6M0 110 334 16" stroke="#659fda" stroke-width="4" />
+  <path
+    d="M289 0V220M565 0V200M292 73 348 16M508 16 564 68"
+    stroke="#0e2c59"
+    stroke-width="12"
+  />
+  <path d="M0 202H600V332H0Z" fill="#b5d1eb" />
+  <path d="M0 320 292 202H600L360 332H0Z" fill="#f9e4c3" />
+  <path d="M0 332V253L420 211 584 224 286 332Z" fill="#305687" />
+  <g transform="translate(60 95) skewY(-9)">
+    <use href="#panel" x="0" y="0" style="color:#6c93bb;--vein:#7396b5" />
+    <use href="#panel" x="11" y="5" style="color:#93b6d2;--vein:#7396b5" />
+    <use href="#panel" x="22" y="10" style="color:#acc7db;--vein:#7396b5" />
+    <use href="#panel" x="33" y="15" style="color:#f5f1de;--vein:#7396b5" />
+  </g>
+  <g transform="translate(270 120) skewY(-8)">
+    <use href="#panel" style="color:#6998c9;--vein:#406893" />
+    <use
+      href="#panel"
+      x="14"
+      y="8"
+      style="color:#102b53;--vein:#6da4ca"
+    />
+    <use
+      href="#panel"
+      x="28"
+      y="16"
+      style="color:#ffe6c6;--vein:#bf8056"
+    />
+  </g>
+  <g transform="translate(465 54) skewY(9)">
+    <use href="#panel" style="color:#eff8fa;--vein:#779dbd" />
+    <use
+      href="#panel"
+      x="16"
+      y="10"
+      style="color:#102f59;--vein:#91c7e7"
+    />
+  </g>
+  <path
+    d="M0 294 257 251M250 315 447 286M447 238 600 266"
+    stroke="#10234b"
+    stroke-width="13"
+  />
+  <path
+    d="M0 298 257 255M250 319 447 290M447 242 600 270"
+    stroke="#f89552"
+    stroke-width="4"
+  />
+</svg>
