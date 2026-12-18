@@ -10,6 +10,14 @@ export async function sail(
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl', { alpha: false, antialias: true });
   if (!gl) return; // The photograph underneath also serves as the still version.
+  // CPU rasterizers cannot afford the second geometry pass or full-size shadows.
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const software =
+    info &&
+    /swiftshader|llvmpipe|software rasterizer|basic render driver/i.test(
+      gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+    );
+  const shadowSize = software ? 256 : 1024;
   const program = gl.createProgram()!;
   const sunlight = `precision highp float;
 uniform float vertical;
@@ -150,8 +158,8 @@ vec2 groundUV(vec2 p,bool yard){
     gl.TEXTURE_2D,
     0,
     gl.RGBA,
-    2048,
-    1024,
+    shadowSize * 2,
+    shadowSize,
     0,
     gl.RGBA,
     gl.UNSIGNED_BYTE,
@@ -171,12 +179,17 @@ vec2 groundUV(vec2 p,bool yard){
     mask,
     0,
   );
-  gl.viewport(0, 0, 2048, 1024);
+  gl.viewport(0, 0, shadowSize * 2, shadowSize);
   // Store the highest sun-facing point along each ray in G, alongside
   // the projected silhouette in R. Both are static in vessel coordinates.
   const caster = gl.createRenderbuffer();
   gl.bindRenderbuffer(gl.RENDERBUFFER, caster);
-  gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, 2048, 1024);
+  gl.renderbufferStorage(
+    gl.RENDERBUFFER,
+    gl.DEPTH_COMPONENT16,
+    shadowSize * 2,
+    shadowSize,
+  );
   gl.framebufferRenderbuffer(
     gl.FRAMEBUFFER,
     gl.DEPTH_ATTACHMENT,
@@ -278,7 +291,7 @@ vec2 groundUV(vec2 p,bool yard){
   let blend = 0,
     sourceAspect = 0;
   const draw = (now: number) => {
-    const dt = last ? Math.min(34, now - last) : 0;
+    const dt = last ? Math.min(software ? 120 : 34, now - last) : 0;
     // Frames were rendered at 30 fps from this camera. Warm the GPU behind
     // the moving shot, then dissolve before easing out of object-fit: cover.
     if (!opening.hidden) {
@@ -453,7 +466,7 @@ vec2 groundUV(vec2 p,bool yard){
       );
     }
     // Reproject both moving geometry and its water reflection each frame.
-    if (elevation < 0.86) {
+    if (!software && elevation < 0.86) {
       gl.bindTexture(gl.TEXTURE_2D, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, reflection);
       gl.viewport(0, 0, mirrorWidth, mirrorHeight);
@@ -519,13 +532,13 @@ vec2 groundUV(vec2 p,bool yard){
       devicePixelRatio,
       1.5,
       1920 / Math.max(w, h),
-      Math.sqrt(1750000 / (w * h)),
+      Math.sqrt((software ? 81000 : 1750000) / (w * h)),
     );
     canvas.width = Math.round(w * scale);
     canvas.height = Math.round(h * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    mirrorWidth = Math.ceil(canvas.width / 2);
-    mirrorHeight = Math.ceil(canvas.height / 2);
+    mirrorWidth = software ? 1 : Math.ceil(canvas.width / 2);
+    mirrorHeight = software ? 1 : Math.ceil(canvas.height / 2);
     gl.texImage2D(
       gl.TEXTURE_2D,
       0,
