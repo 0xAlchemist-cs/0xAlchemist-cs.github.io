@@ -139,6 +139,8 @@ for (const prefix of ['', '/en']) {
     );
   });
   test('inline bilingual sales brief ' + prefix, async ({ page }) => {
+    // Covers playback, pause, eight chapters, globe controls and two deep links.
+    test.setTimeout(60000);
     const portfolio = origin + prefix + '/portfolio/';
     await page.goto(portfolio);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(

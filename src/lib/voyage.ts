@@ -54,7 +54,7 @@ vec2 groundUV(vec2 p,bool yard){
   }
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  const { mesh, portStart } = freighter();
+  const { mesh, portStart } = freighter(Boolean(software));
   const count = mesh.length / stride - 3;
   const portCount = mesh.length / stride - portStart;
   gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
@@ -320,6 +320,7 @@ vec2 groundUV(vec2 p,bool yard){
       elapsed += dt;
       blend += dt;
     }
+    const cameraDt = software && last ? now - last : dt;
     last = now;
     // Closed-form critically damped motion: a wheel notch changes the target,
     // not the camera pose. Native scrolling and keyboard navigation stay intact.
@@ -327,10 +328,10 @@ vec2 groundUV(vec2 p,bool yard){
     // Soften the angular acceleration of wheel notches; use a little
     // more runway for large touchpad flicks through the two crane shots.
     const damping = 112 + 36 * Math.min(1, diff * diff);
-    const decay = Math.exp(-dt / damping);
+    const decay = Math.exp(-cameraDt / damping);
     const impulse = velocity + diff / damping;
-    progress = target + (diff + impulse * dt) * decay;
-    velocity = (velocity - (impulse * dt) / damping) * decay;
+    progress = target + (diff + impulse * cameraDt) * decay;
+    velocity = (velocity - (impulse * cameraDt) / damping) * decay;
     if (Math.abs(progress - target) < 0.0001 && Math.abs(velocity) < 0.00001) {
       progress = target;
       velocity = 0;

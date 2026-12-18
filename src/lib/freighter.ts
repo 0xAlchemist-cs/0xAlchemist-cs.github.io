@@ -2,7 +2,7 @@
 // above the waterline. One static buffer serves every angle of the voyage.
 type Point = [number, number, number];
 export const stride = 9;
-export function freighter() {
+export function freighter(coarse = false) {
   const data: number[] = [];
   for (const [x, y] of [
     [-1, -1],
@@ -64,6 +64,13 @@ export function freighter() {
     m: number,
     roof = m,
   ) {
+    // Subpixel railings and fittings are invisible at software resolution.
+    if (
+      coarse &&
+      Math.max(width, length, h) < 12 &&
+      Math.min(width, length, h) < 2
+    )
+      return;
     const l = x - width / 2,
       r = x + width / 2,
       f = y - length / 2,
