@@ -1,4 +1,6 @@
 ---
+import PortfolioProfile from '../components/PortfolioProfile.astro';
+import InterviewDeck from '../components/InterviewDeck.astro';
 import JakartaCase from '../components/JakartaCase.astro';
 import SlabCase from '../components/SlabCase.astro';
 import MailEvidence from '../components/MailEvidence.astro';
@@ -125,6 +127,15 @@ const routes = [
         '雅加达客户走访与高端岩板订单复盘、海外市场调研和销售工具。',
         'A Jakarta account expansion case, market research and sales tools by 0xAlchemist.',
       )}
+      socialImage={{
+        src: t('/images/portfolio-zh.png', '/images/portfolio-en.png'),
+        width: 1200,
+        height: 630,
+        alt: t(
+          '0xAlchemist 海外销售作品集：从中国到雅加达的两笔岩板订单',
+          '0xAlchemist’s international sales portfolio: trade routes and two slab orders in Jakarta',
+        ),
+      }}
       alternate={alt}
     />
   </head>
@@ -133,37 +144,76 @@ const routes = [
       <a class="brand" href={url('/')}>
         <b>A</b>0xAlchemist
       </a>
+      <a class="profile-link" href="#profile">
+        {t('一页履历', 'Profile')} ↘
+      </a>
       <nav>
         <a href="#work">{t('作品', 'Work')}</a>
         <a href={url('/blog/')}>{t('博客', 'Blog')}</a>
-        <a href="#slab-case">{t('整柜推演', 'Load model')}</a>
+        <a href="#jakarta">{t('客户案例', 'Cases')}</a>
         <a href={alt}>{t('EN', '中文')}</a>
-        <button data-slide="0">▶　{t('演示', 'Present')}</button>
+        <a class="brief-link" href="#pitch-2">
+          {t('航程', 'Voyage')} ↓
+        </a>
       </nav>
     </header>
     <main>
-      <section class="hero">
-        <div class="intro">
-          <small>FIELD NOTES　 /　 VOL. 01</small>
-          <h1>
-            {t('跨过山海，', 'Across borders.')}
-            <br />
-            <em>{t('做成生意。', 'By design.')}</em>
-          </h1>
-          <p>
-            {t(
-              '在雅加达，一家加工厂为何愿意试一柜高端岩板？一家批发商已有低价货源，为什么还向我们下单？',
-              'Two orders in Jakarta: why a fabricator tried premium slabs and why a wholesaler with a low-cost supplier still bought from us.',
-            )}
-          </p>
-          <div class="actions">
-            <a href="#jakarta">{t('看雅加达案例', 'Jakarta cases')} ↓</a>
-            <button data-slide="0">
-              <i>▶</i>
-              {t('演示模式', 'Presentation mode')}
-            </button>
-          </div>
+      <InterviewDeck />
+
+      <details class="archive">
+        <summary>
+          {t(
+            '查阅走访笔记、市场地图与项目资料',
+            'Explore the field notes, market atlas and projects',
+          )}
+        </summary>
+        <div class="references-menu">
+          <a href="#jakarta">{t('加工厂案例', 'Fabricator')}</a>
+          <a href="#buyer-access">{t('批发商案例', 'Wholesaler')}</a>
+          <a href="#slab-case">{t('整柜推演', 'Load model')}</a>
+          <a href="#profile">{t('一页履历', 'Profile')}</a>
         </div>
+        <details class="visit-archive">
+          <summary>
+            {t(
+              '走访笔记 · 查看两家客户的选品细节',
+              'Field notes · Explore the two buying decisions',
+            )}
+          </summary>
+          <JakartaCase />
+        </details>
+        <section id="work">
+          <div class="row">
+            <h2>{t('出海手记', 'Field notes')}</h2>
+            <div>
+              {[t('商业实践', 'Business'), t('技术作品', 'Technology')].map(
+                (item, index) => (
+                  <button data-filter={index} aria-pressed="false">
+                    {item}
+                  </button>
+                ),
+              )}
+            </div>
+          </div>
+          <div class="grid">
+            {cases.map((item, index) => (
+              <article>
+                <button data-slide={index}>
+                  <div
+                    class:list={['cover', item.cover]}
+                    aria-hidden="true"
+                  ></div>
+                  <small>
+                    0{index + 1} / {item.note}
+                  </small>
+                  <h3>{item.title} ↗</h3>
+                  <p>{item.summary}</p>
+                  <span class="ticket">FIELD NOTE · 0{index + 1}　 /　 04</span>
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
         <div class="sphere">
           <canvas
             tabindex="0"
@@ -188,41 +238,10 @@ const routes = [
             Ⅱ
           </button>
         </div>
-      </section>
-      <JakartaCase />
-      <section id="work">
-        <div class="row">
-          <h2>{t('出海手记', 'Field notes')}</h2>
-          <div>
-            {[t('商业实践', 'Business'), t('技术作品', 'Technology')].map(
-              (item, index) => (
-                <button data-filter={index} aria-pressed="false">
-                  {item}
-                </button>
-              ),
-            )}
-          </div>
-        </div>
-        <div class="grid">
-          {cases.map((item, index) => (
-            <article>
-              <button data-slide={index}>
-                <div
-                  class:list={['cover', item.cover]}
-                  aria-hidden="true"
-                ></div>
-                <small>
-                  0{index + 1} / {item.note}
-                </small>
-                <h3>{item.title} ↗</h3>
-                <p>{item.summary}</p>
-                <span class="ticket">FIELD NOTE · 0{index + 1}　 /　 04</span>
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-      <SlabCase />
+
+        <SlabCase />
+        <PortfolioProfile />
+      </details>
       <div class="signoff">
         <div>
           <small>0xAlchemist</small>
@@ -238,7 +257,6 @@ const routes = [
           {t('地形数据', 'Terrain credits')} ↗
         </a>
         <a href={url('/about/')}>{t('关于我', 'About me')} ↗</a>
-        <a href="https://github.com/0xAlchemist-cs">GitHub ↗</a>
         <a href="#">{t('回到顶部', 'Back to top')} ↑</a>
       </div>
     </main>
@@ -404,7 +422,7 @@ const routes = [
       const zh = document.documentElement.lang.startsWith('zh');
       const dialog = document.querySelector('dialog')!;
       globe(
-        document.querySelector('canvas')!,
+        document.querySelector<HTMLCanvasElement>('.sphere canvas')!,
         document.querySelector<HTMLButtonElement>('#motion')!,
         dialog,
       );
@@ -424,7 +442,7 @@ const routes = [
               );
           }),
       );
-      const slides = dialog.querySelectorAll('section');
+      const slides = dialog.querySelectorAll<HTMLElement>(':scope > section');
       const jumps = dialog.querySelectorAll<HTMLButtonElement>('[data-jump]');
       const translate = dialog.querySelector<HTMLAnchorElement>('#translate')!;
       const alternate = translate.pathname;
@@ -638,8 +656,8 @@ const routes = [
           active + 1 + ' / ' + slides.length;
         step(part ?? (active === 0 ? Math.max(0, pick) : 0));
         dialog.scrollTop = 0;
-        if (!dialog.open) dialog.showModal();
         dialog.dataset.chapter = String(active);
+        if (!dialog.open) dialog.showModal();
         document.querySelectorAll('article')[active].classList.add('opened');
       }
       jumps.forEach((b, i) => (b.onclick = () => show(i)));

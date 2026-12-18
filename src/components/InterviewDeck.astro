@@ -1,0 +1,544 @@
+---
+import Voyage from './Voyage.astro';
+import { copyFor, localeOf } from '../lib/i18n';
+const t = copyFor(localeOf(Astro.url.pathname));
+const chapters = [
+  {
+    label: t(
+      '海外商务实习　/　印度尼西亚',
+      'International sales internship　/　Indonesia',
+    ),
+    title: t('从中国\n到雅加达', 'From China\nto Jakarta'),
+    lead: '',
+    note: t('两家客户，\n两笔岩板订单', 'Two buyers,\ntwo slab orders'),
+    text: t(
+      '在雅加达，我跟着销售团队拜访加工厂和批发商。我的工作是了解客户、挑选样板，回来后整理拜访记录和选品建议。',
+      'I visited fabricators and wholesalers with our sales team. I researched each buyer, selected samples and wrote up my recommendations after each visit.',
+    ),
+  },
+  {
+    label: t('渠道策略', 'Distribution'),
+    title: t('在雅加达看样\n从中国发货', 'Local samples,\nsupply from China'),
+    lead: t(
+      '当地一些工厂直接卖给消费者，零售价较高。对经销商来说，从中国进口岩板再转卖，仍有利润空间。',
+      'Some local factories sold directly to homeowners at prices that left distributors room to import slabs from China and earn a margin.',
+    ),
+    note: t('一间展厅就够了', 'A showroom in Jakarta'),
+    text: t(
+      '客户不用飞到中国就能看样，有问题也能当面找我们。等客户选好花色、付了定金，我们再向国内工厂下单，不用在当地囤货。',
+      'Buyers could see samples and talk to us in person without flying to China. We ordered from the factory after they chose a design and paid a deposit, so we held no local stock.',
+    ),
+  },
+  {
+    label: t('加工厂 · 老客户增购', 'Fabricator · Repeat order'),
+    title: t('仓库里的货\n和车间的手艺', 'What the shop\ncould make'),
+    lead: t(
+      '这家老客户的仓库里大多是中低端产品，车间却有能力加工高端岩板。我走访了几家同行，发现他们已经在进高端货了。',
+      'This customer stocked mostly entry-level and mid-range slabs. Its workshop could handle premium slabs, and other fabricators I visited were already buying them.',
+    ),
+    note: t('一整柜高端岩板', 'One full container'),
+    text: t(
+      '我在报告里建议试一批高端岩板，选品时尤其看重通体工艺和纹理的连贯性。团队接着跟客户谈，最后客户自己挑了几种花色，混装了一整柜。',
+      'In my report I suggested a trial order of premium slabs, focusing on through-body patterns and continuous veining. Our sales team handled the talks. The buyer chose several designs to fill one container.',
+    ),
+  },
+  {
+    label: t('批发商 · 新客户', 'Wholesaler · New account'),
+    title: t('再找一家\n供应商', 'A second source\nof supply'),
+    lead: t(
+      '一位熟人把我们介绍给采购经理。原来的供应商价格低，但客户想提高产品品质，也想减少对单一货源的依赖。',
+      'A mutual contact introduced us to the purchasing manager. The existing supplier was inexpensive, but the buyer wanted better quality and a second source of supply.',
+    ),
+    note: t('花色和工艺是关键', 'Patterns and finishes'),
+    text: t(
+      '我按采购经理的要求，对照他们已有的产品，挑出花色和表面处理明显不同的样板。团队介绍完这些差别，客户按报价下了单，没有要求降价。',
+      'I compared the buyer’s requirements with their current range and picked samples with distinctive patterns and finishes. After our team explained the differences, the buyer ordered without asking for a discount.',
+    ),
+  },
+  {
+    label: t('拜访前后', 'Customer visits'),
+    title: t('拜访前的功课', 'Before the visit'),
+    lead: t(
+      '我用 AI 整理客户的主要产品、供应商和竞争对手，再想好哪些问题要当面问。',
+      'I used AI to research the buyer’s products, suppliers and competitors. That helped me decide what to ask in person.',
+    ),
+    note: t('现场看什么？', 'What I checked on site'),
+    text: t(
+      '去加工厂，我先逛仓库，再看车间能做什么。见批发商，我先听采购讲为什么想换供应商。回来写报告时，我会把每款推荐的理由写清楚。',
+      'At a fabricator’s, I compared the stock with what the workshop could process. With a wholesaler, I asked why they were looking elsewhere. In my report I explained why each sample made the shortlist.',
+    ),
+  },
+  {
+    label: t('订单与资金', 'Working capital'),
+    title: t('订一柜货\n要垫多少钱？', 'How much cash\ndo we need?'),
+    lead: t(
+      '从下单到货抵印尼，预计要一个月左右。工厂可能要求先付全款，而客户这时只付了定金。',
+      'We expected the slabs to reach Indonesia about a month after ordering. Some factories required full payment up front, while the buyer paid only a deposit.',
+    ),
+    note: t('算一笔账', 'An example'),
+    text: t(
+      '假设一笔订单卖 100，客户先付 30，工厂要收 80，我们就得垫 50。能不能接下一柜，还要看上一笔尾款什么时候能收回来。',
+      'On a sale of 100, the buyer puts down 30 and the factory needs 80. We have to cover 50. When the buyer pays the balance affects whether we can fund the next order.',
+    ),
+    caption: t(
+      '假设金额，单位相同，不含运费。',
+      'Illustrative amounts in the same units, excluding freight.',
+    ),
+  },
+
+  {
+    label: t('市场拓展设想', 'Market expansion idea'),
+    title: t('澳洲厨房台面\n怎么卖？', 'Kitchen benchtops\nin Australia'),
+    lead: t(
+      '我会先联系当地经销商，请他们介绍一家愿意试切岩板的加工厂。',
+      'I’d ask a local distributor to introduce me to a fabricator willing to cut a sample slab.',
+    ),
+    note: t('先试切，再谈整柜', 'A trial cut first'),
+    text: t(
+      '拿一张厨房图纸，选一种花色，看看切完水槽孔会损耗多少材料。等加工费和交期也确认了，再和经销商讨论首柜怎么订。',
+      'With one kitchen plan and one slab design, I’d measure waste around the sink cutout, then confirm costs and lead times before discussing a first container with the distributor.',
+    ),
+    caption: t(
+      '市场推演，非实际订单。',
+      'Proposed pilot, not an actual order.',
+    ),
+  },
+  {
+    label: t('海外销售 · BD · GTM', 'International sales · BD · GTM'),
+    title: t('我想继续做\n海外销售', 'Working with\nbuyers abroad'),
+    lead: t(
+      '0xAlchemist  /  中文、英语、闽南话',
+      '0xAlchemist  /  Mandarin, English and Hokkien',
+    ),
+    note: t('我最喜欢的环节', 'What I enjoyed most'),
+    text: t(
+      '在雅加达，我最喜欢跟着客户逛仓库。看他们备了什么货，听他们聊最近什么好卖，我才知道下次该带哪几块样板。',
+      'My favourite part of a visit was walking through the warehouse with the buyer. Seeing what they stocked and hearing what sold well helped me decide which samples to bring next time.',
+    ),
+    caption: t('航线为市场关系示意。', 'Routes illustrate market connections.'),
+  },
+];
+---
+
+<div id="pitch" aria-label={t('商务简报', 'Sales brief')} role="region">
+  <Voyage />
+  {chapters.map((item, i) => (
+    <section class="chapter" id={'pitch-' + (i + 1)}>
+      <div class="copy">
+        <div class="left">
+          <span>{item.label}</span>
+          {i === 0 ? (
+            <h1>
+              <strong>{item.title.split('\n')[0]}</strong>
+              {item.title.split('\n')[1]}
+            </h1>
+          ) : (
+            <h2>{item.title}</h2>
+          )}
+          {item.lead && <p>{item.lead}</p>}
+        </div>
+        <div class="right">
+          <h3>{item.note}</h3>
+          <p>{item.text}</p>
+          {item.caption && <p class="caption">{item.caption}</p>}
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  #pitch {
+    position: relative;
+    view-timeline: --journey;
+    isolation: isolate;
+    margin-inline: calc(50% - 50vw);
+    color: white;
+    background: #052437;
+  }
+  .chapter {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    view-timeline: --chapter;
+    pointer-events: none;
+  }
+  .copy {
+    display: grid;
+    grid-template-columns: 33% 33%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12svh 6vw;
+    pointer-events: auto;
+    text-shadow: 0 2px 14px #001424aa;
+  }
+  .left span {
+    color: #9dfbe6;
+    line-height: 1.5;
+    font-size: clamp(14px, 1.15vw, 20px);
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  h2 {
+    white-space: pre-line;
+    font-size: clamp(36px, 4.3vw, 100px);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    margin: 0.4em 0 0.48em;
+    text-wrap: balance;
+  }
+  h3 {
+    font:
+      bold clamp(21px, 2.05vw, 44px)/1.22 Arial,
+      'Microsoft YaHei',
+      sans-serif;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.68em;
+  }
+  h3:before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    background: #86ecdf;
+    margin-bottom: 22px;
+  }
+  p {
+    font-size: clamp(17px, 1.47vw, 33px);
+    line-height: 1.72;
+    margin: 0;
+    color: #eff9ff;
+    text-wrap: pretty;
+  }
+  .caption {
+    margin-top: 1em;
+    font-size: 0.85em;
+    color: #c0dce8;
+  }
+  :lang(en) h2 {
+    font-size: clamp(32px, 3.65vw, 84px);
+  }
+  :lang(en) p {
+    line-height: 1.52;
+  }
+  @media (max-width: 840px) {
+    .copy {
+      padding-inline: 4vw;
+      grid-template-columns: 35% 35%;
+    }
+    .left span {
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    h2,
+    :lang(en) h2 {
+      font-size: clamp(16px, 5.2vw, 36px);
+      white-space: pre-line;
+    }
+    h3 {
+      font-size: clamp(17px, 3vw, 22px);
+    }
+    p {
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.6;
+    }
+    .caption {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 520px) {
+    .copy {
+      padding-block: 14svh;
+      grid-template-columns: 35% 35%;
+    }
+    .left {
+      padding-bottom: 11svh;
+    }
+    .right {
+      padding-top: 11svh;
+    }
+    .left span {
+      display: block;
+      max-width: 10em;
+    }
+    :lang(en) h2 {
+      font-size: clamp(20px, 5.5vw, 28px);
+    }
+    :lang(en) p {
+      font-size: 14px;
+      line-height: 1.42;
+    }
+  }
+
+  h2 {
+    font-family: Arial, 'Microsoft Yahei', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+  h3:before {
+    background: #ff7651;
+  }
+  .left span {
+    color: #ffb59d;
+  }
+  #pitch-8 .copy {
+    pointer-events: none;
+  }
+  #pitch-8 .copy > div {
+    pointer-events: auto;
+  }
+  #pitch-1 .copy {
+    position: relative;
+    align-items: start;
+    grid-template-columns: 46% 25%;
+    padding: 0 3.5vw;
+    align-self: end;
+    margin-bottom: 12svh;
+  }
+  #pitch-1 .left > span {
+    display: block;
+    color: white;
+    font-size: clamp(12px, 0.93vw, 18px);
+    letter-spacing: 0.06em;
+    margin-bottom: 2svh;
+  }
+  #pitch-1 .left:after {
+    content: '';
+    position: absolute;
+    left: 3.5vw;
+    right: 3.5vw;
+    top: calc(2svh + 1.5 * clamp(12px, 0.93vw, 18px));
+    border-top: 1px solid #e4f2f544;
+  }
+  #pitch-1 h1 {
+    font:
+      400 clamp(52px, min(7.25vw, 13svh), 170px)/1.05 Arial,
+      'Microsoft Yahei',
+      sans-serif;
+    letter-spacing: -0.075em;
+    margin: 4svh 0 0;
+  }
+  #pitch-1 h1 strong {
+    display: block;
+    color: #ff6947;
+    font-weight: inherit;
+  }
+  #pitch-1 h3 {
+    white-space: pre-line;
+    font-size: clamp(23px, 2.23vw, 53px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  #pitch-1 h3:before {
+    display: none;
+  }
+  #pitch-1 .right {
+    padding-top: calc(5svh + 1.5 * clamp(12px, 0.93vw, 18px));
+  }
+  #pitch-1 .right p {
+    font-size: clamp(14px, 1.18vw, 24px);
+  }
+  @media (min-width: 841px) {
+    #pitch-5 .copy {
+      padding-inline: 3.5vw;
+      grid-template-columns: 32% 32%;
+    }
+    #pitch-4 .copy,
+    #pitch-6 .copy {
+      align-items: end;
+    }
+    #pitch-4 .right,
+    #pitch-6 .right {
+      padding-top: 23svh;
+    }
+    #pitch-4 .left,
+    #pitch-6 .left {
+      padding-bottom: 22svh;
+    }
+    #pitch-8 .copy {
+      grid-template-columns: 26% 26%;
+      padding-inline: 3.5vw;
+    }
+    #pitch-8 h2 {
+      font-size: 3.5vw;
+    }
+    #pitch-8 p {
+      font-size: clamp(15px, 1.22vw, 24px);
+    }
+  }
+  @media (max-width: 840px) {
+    #pitch-1 .copy {
+      grid-template-columns: 50% 42%;
+      align-items: start;
+      margin-bottom: 13svh;
+    }
+    #pitch-1 .left,
+    #pitch-1 .right {
+      padding-bottom: 0;
+    }
+    #pitch-1 .left > span {
+      font-size: 11px;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    #pitch-1 h1 {
+      font-size: 10vw;
+      line-height: 1.08;
+      margin-top: 3.3svh;
+    }
+    #pitch-1 h3 {
+      font-size: 4.65vw;
+    }
+    #pitch-1 .right {
+      padding-top: calc(3svh + 18px);
+    }
+    #pitch-1 .right p {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    #pitch-8 .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: start;
+      min-height: 100svh;
+      padding: 6svh 6vw 12svh;
+    }
+    #pitch-8 .left,
+    #pitch-8 .right {
+      padding: 0;
+    }
+    #pitch-8 h2 {
+      white-space: normal;
+      margin: 0.28em 0;
+      font-size: 6.4vw;
+    }
+    #pitch-8 h3:before {
+      display: none;
+    }
+    #pitch-8 h3 {
+      margin-bottom: 0.35em;
+    }
+    #pitch-8 .caption {
+      margin-top: 0.4em;
+    }
+  }
+  @media (max-height: 640px) {
+    #pitch-1 h1 {
+      font-size: min(7vw, 12svh);
+    }
+  }
+
+  @media (max-width: 840px) and (max-height: 740px) {
+    .copy {
+      padding-block: 7svh;
+    }
+    .left {
+      padding-bottom: 6svh;
+    }
+    .right {
+      padding-top: 6svh;
+    }
+    #pitch-8 .copy {
+      padding-block: 4svh 11svh;
+    }
+    #pitch-8 p {
+      font-size: 14px;
+      line-height: 1.33;
+    }
+    #pitch-8 .caption {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+    @supports (animation-timeline: view()) {
+      .tracking .copy {
+        animation: follow linear both;
+        animation-timeline: --chapter;
+        opacity: 0;
+      }
+      /* Fade the two text columns without rasterizing every glyph and
+         its shadow on each scroll tick. */
+      .tracking .copy > :is(.left, .right) {
+        will-change: opacity;
+        /* Keep the first fade on the same blend path as the opening frame. */
+        opacity: calc(0.995 * var(--ink, 1));
+      }
+      .tracking .current .copy {
+        opacity: 1;
+      }
+    }
+  }
+  @keyframes follow {
+    0%,
+    25% {
+      transform: translateY(-47svh);
+    }
+    75%,
+    100% {
+      transform: translateY(47svh);
+    }
+  }
+
+  :is(#pitch-2, #pitch-5) .copy {
+    min-height: 100svh;
+    align-items: start;
+    padding: 8svh 4vw 12svh;
+    grid-template-columns: 41% 40%;
+  }
+  :is(#pitch-2, #pitch-5) .right {
+    align-self: end;
+  }
+  :is(#pitch-2, #pitch-5) h2 {
+    font-size: min(4.1vw, 7.2svh);
+    margin: 0.18em 0 0.28em;
+  }
+  :is(#pitch-2, #pitch-5) p {
+    font-size: clamp(16px, 1.28vw, 29px);
+    line-height: 1.48;
+  }
+  :is(#pitch-2, #pitch-5) h3 {
+    margin-bottom: 0.32em;
+  }
+  :is(#pitch-2, #pitch-5) h3:before {
+    margin-bottom: 12px;
+  }
+  @media (max-aspect-ratio: 1/1) {
+    :is(#pitch-2, #pitch-5) .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7svh 6vw 12svh;
+    }
+    :is(#pitch-2, #pitch-5) h2 {
+      font-size: clamp(23px, 6.6vw, 46px);
+      white-space: normal;
+    }
+    :is(#pitch-2, #pitch-5) p {
+      font-size: clamp(14px, 3.7vw, 20px);
+    }
+    :is(#pitch-2, #pitch-5) .left,
+    :is(#pitch-2, #pitch-5) .right {
+      padding: 0;
+    }
+  }
+</style>
+<script>
+  const brief = document.querySelector<HTMLElement>('#pitch')!;
+  const chapters = brief.querySelectorAll('.chapter');
+  let current = chapters[0];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.5) continue;
+        current.classList.remove('current');
+        current = entry.target;
+        current.classList.add('current');
+        brief.classList.add('tracking');
+      }
+    },
+    { threshold: 0.5 },
+  );
+  chapters.forEach((chapter) => observer.observe(chapter));
+</script>

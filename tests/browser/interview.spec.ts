@@ -8,15 +8,17 @@ for (const prefix of ['', '/en']) {
       const portfolio = origin + prefix + '/portfolio/';
       await page.goto(origin + prefix + '/interview/');
       await expect(page).toHaveURL(portfolio);
+      await expect(page.locator('#pitch-1 h1')).toBeInViewport();
+      await page.locator('header [href="#work"]').click();
       await expect(
         page.getByRole('heading', {
           name: prefix ? 'Field notes' : '出海手记',
           exact: true,
         }),
       ).toBeVisible();
-      await expect(page.locator('canvas').first()).toBeVisible();
+      await expect(page.locator('.sphere canvas')).toBeVisible();
       await expect(page.locator('main')).not.toContainText(/Peter Chen|陈凯锐/);
-      await page.locator('.actions a').click();
+      await page.locator('header a[href="#jakarta"]').click();
       const story = page.locator('#jakarta');
       await expect(story).toBeInViewport();
       await expect(story.locator('.result')).toContainText(
@@ -50,9 +52,8 @@ for (const prefix of ['', '/en']) {
       await expect(wholesale).not.toContainText(
         /整柜|到港|container|port arrival/i,
       );
-      await page.locator('.actions button[data-slide="0"]').first().click();
-      await expect(page.getByRole('dialog')).toBeVisible();
-      await page.keyboard.press('Escape');
+      await page.locator('header .brief-link').click();
+      await expect(page.locator('#pitch-2')).toBeInViewport();
       await expect(page.getByRole('dialog')).not.toBeVisible();
       await expect(page.locator('#unit')).toHaveText('368.64 m²');
       await page.locator('#damaged').focus();
@@ -109,6 +110,7 @@ for (const prefix of ['', '/en']) {
 
   test('sales desk ends with the first email ' + prefix, async ({ page }) => {
     await page.goto(origin + prefix + '/portfolio/');
+    await page.locator('header [href="#work"]').click();
     await page.locator('article [data-slide="2"]').click();
     const desk = page.locator('.desk');
     await expect(desk.locator('[data-step]')).toHaveCount(3);
@@ -136,4 +138,199 @@ for (const prefix of ['', '/en']) {
       'Would a technical sheet',
     );
   });
+  test('inline bilingual sales brief ' + prefix, async ({ page }) => {
+    // Covers playback, pause, eight chapters, globe controls and two deep links.
+    test.setTimeout(60000);
+    const portfolio = origin + prefix + '/portfolio/';
+    await page.goto(portfolio);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://0xalchemist-cs.github.io/images/portfolio-' +
+        (prefix ? 'en' : 'zh') +
+        '.png',
+    );
+    const deck = page.locator('#pitch');
+
+    const sheets = deck.locator(':scope > [id^="pitch-"]');
+    await expect(sheets).toHaveCount(8);
+    await expect(
+      sheets.locator('a,button,input,select,details,[hidden]'),
+    ).toHaveCount(0);
+    await expect(page.locator('#profile')).toContainText(
+      prefix ? 'Hokkien' : '闽南话',
+    );
+    await expect(sheets.nth(1)).toContainText(prefix ? 'deposit' : '定金');
+    await expect(sheets.nth(2)).toContainText(
+      prefix ? 'full container' : '一整柜',
+    );
+    await expect(sheets.nth(3)).toContainText(
+      prefix ? 'without asking for a discount' : '没有要求降价',
+    );
+    await expect(sheets.nth(4)).toContainText('AI');
+    await expect(sheets.nth(5)).toContainText(
+      prefix ? 'Illustrative amounts' : '假设金额',
+    );
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const stage = deck.locator('.voyage');
+    await expect(sheets.first().locator('.copy')).toHaveCSS('opacity', '1');
+    await stage
+      .locator('img')
+      .evaluate((img: HTMLImageElement) => img.decode());
+    // WebGL is optional, but a broken shader must not silently pass as the still.
+    if (
+      await page.evaluate(() =>
+        Boolean(document.createElement('canvas').getContext('webgl')),
+      )
+    ) {
+      await expect(stage.locator('canvas')).toBeVisible();
+      const toggle = stage.locator('button');
+      // With no scroll input the fixed quay must pass the ship, and the
+      // tracking shot must let the bow advance in the frame too.
+      const pose = () =>
+        stage.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
+          const gl = canvas.getContext('webgl')!;
+          const program = gl.getParameter(gl.CURRENT_PROGRAM);
+          const get = (name: string) =>
+            gl.getUniform(program, gl.getUniformLocation(program, name)!);
+          return {
+            elevation: get('camera')[3],
+            distance: get('harbor')[3],
+            aim: get('lens')[0],
+            scroll: window.scrollY,
+          };
+        });
+      const start = await pose();
+      expect(start.elevation).toBeLessThan(0.25);
+      await expect
+        .poll(async () => (await pose()).distance)
+        .toBeLessThan(start.distance - 0.004);
+      const underway = await pose();
+      expect(underway.scroll).toBe(start.scroll);
+      expect(underway.aim).not.toBe(start.aim);
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+      const stopped = await pose();
+      await page.evaluate(
+        () =>
+          new Promise<void>((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          ),
+      );
+      expect(await pose()).toEqual(stopped);
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+      await expect
+        .poll(async () => (await pose()).distance)
+        .toBeLessThan(stopped.distance - 0.004);
+    }
+    await page.evaluate(() => window.scrollBy(0, innerHeight * 1.68));
+    await expect(sheets.nth(2).locator('.copy')).toHaveCSS('opacity', '1');
+    await expect(sheets.first().locator('.copy')).toHaveCSS('opacity', '0');
+    await expect(sheets.nth(2).locator('h2')).toBeInViewport();
+    await expect(sheets.nth(2).locator('.right')).toBeInViewport();
+    await expect(stage).toBeInViewport({ ratio: 0.95 });
+    await expect(page.locator('dialog')).not.toBeVisible();
+    if (await stage.locator('canvas').isVisible()) {
+      await sheets
+        .last()
+        .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+      const globe = stage.locator('.network.orbiting');
+      await expect(globe).toBeVisible();
+      const longitude = () =>
+        stage.locator('canvas').evaluate((el: HTMLCanvasElement) => {
+          const gl = el.getContext('webgl')!;
+          const program = gl.getParameter(gl.CURRENT_PROGRAM);
+          return gl.getUniform(
+            program,
+            gl.getUniformLocation(program, 'longitude')!,
+          ) as number;
+        });
+      const angle = await longitude();
+      await expect.poll(longitude).toBeLessThan(angle - 0.01);
+      const toggle = stage.locator('button');
+      await toggle.click();
+      const fixed = await longitude();
+      const box = (await globe.boundingBox())!;
+      const path = globe.locator('path');
+      const before = await path.getAttribute('d');
+      const x = box.x + box.width / 2,
+        y = box.y + box.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      expect(await longitude()).toBe(fixed);
+      await page.mouse.move(x + 0.2 * box.width, y, { steps: 6 });
+      await page.mouse.up();
+      await expect.poll(longitude).toBeLessThan(fixed - 0.3);
+      await expect(path).not.toHaveAttribute('d', before!);
+      const dragged = await longitude();
+      await globe.press('ArrowRight');
+      await expect.poll(longitude).toBeGreaterThan(dragged + 0.1);
+      await toggle.click();
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(stage.locator('canvas')).not.toBeVisible();
+    await expect(stage.locator('img')).toBeVisible();
+    await page.goto(portfolio + '#pitch-4');
+    await expect(sheets.nth(3)).toBeInViewport();
+    await page.goto(portfolio + '#pitch-3');
+    await expect(sheets.nth(2)).toBeInViewport();
+    await expect(page.locator('dialog')).not.toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.locator('header [href="#work"]').click();
+    await page.locator('.atlas-key').click();
+    await expect(page.locator('dialog')).toHaveAttribute('data-chapter', '0');
+    await page.keyboard.press('Escape');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('#profile')).toBeVisible();
+    await expect(page.locator('#pitch')).not.toBeVisible();
+  });
 }
+
+test('the ship is moving before the realtime scene is ready', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  test.skip(
+    !(await page.evaluate(() =>
+      Boolean(
+        document
+          .createElement('video')
+          .canPlayType('video/mp4; codecs="avc1.640028"'),
+      ),
+    )),
+    'H.264 unavailable',
+  );
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/crates.webp', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto(origin + '/portfolio/', { waitUntil: 'domcontentloaded' });
+  const launch = page.locator('.voyage video');
+  try {
+    await expect
+      .poll(() => launch.evaluate((v: HTMLVideoElement) => v.currentTime))
+      .toBeGreaterThan(0.1);
+    await expect(launch).toBeVisible();
+    await expect(page.locator('.voyage canvas')).toBeHidden();
+  } finally {
+    release();
+  }
+  if (
+    await page.evaluate(() =>
+      Boolean(document.createElement('canvas').getContext('webgl')),
+    )
+  ) {
+    await expect(launch).toBeHidden();
+    await expect(page.locator('.voyage canvas')).toBeVisible();
+    expect(await launch.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  }
+});

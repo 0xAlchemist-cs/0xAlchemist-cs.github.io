@@ -1,0 +1,396 @@
+---
+import { copyFor, localeOf } from '../lib/i18n';
+const t = copyFor(localeOf(Astro.url.pathname));
+---
+
+<div class="voyage">
+  <div class="water">
+    <picture>
+      <source
+        media="(max-aspect-ratio: 1/1)"
+        srcset="/images/underway-tall.webp"
+      />
+      <img
+        src="/images/underway-wide.webp"
+        alt=""
+        width="1680"
+        height="945"
+        fetchpriority="high"
+      />
+    </picture>
+    <video
+      muted
+      autoplay
+      playsinline
+      disablepictureinpicture
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source
+        media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1)"
+        src="/images/launch-tall.mp4"
+        type="video/mp4"
+      />
+      <source
+        media="(prefers-reduced-motion: no-preference)"
+        src="/images/launch-wide.mp4"
+        type="video/mp4"
+      />
+    </video>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <svg
+    class="network"
+    viewBox="-100 -100 200 200"
+    fill="#fff4cf"
+    role="group"
+    tabindex="-1"
+    aria-label={t(
+      '旋转地球：左右拖动或使用左右方向键',
+      'Rotate Earth: drag horizontally or use left and right arrows',
+    )}
+  >
+    <circle class="surface" r="100" fill="transparent" />
+    <path
+      fill="none"
+      stroke="#ffc66f"
+      stroke-width="1.05"
+      stroke-opacity=".86"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+  <div class="anchor-label" aria-hidden="true">
+    {t('雅加达', 'JAKARTA')}
+  </div>
+  <div class="mast">
+    <button
+      hidden
+      aria-label={t('暂停航行', 'Pause voyage')}
+      aria-pressed="false"
+    >
+      Ⅱ
+    </button>
+  </div>
+  <div class="course" aria-hidden="true">
+    <span>CHINA</span>
+    <i></i>
+    <span>JAKARTA</span>
+  </div>
+</div>
+<style>
+  .voyage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
+    background: #022639;
+    overflow: hidden;
+  }
+  .water {
+    pointer-events: none;
+  }
+  .water,
+  .water:after,
+  canvas,
+  video,
+  img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+  }
+  .water:after {
+    content: '';
+    background:
+      linear-gradient(
+        90deg,
+        rgba(1, 16, 31, 0.66),
+        rgba(1, 24, 41, 0.4) 31%,
+        transparent 44% 56%,
+        rgba(1, 20, 37, 0.37) 69%,
+        rgba(1, 17, 33, 0.69)
+      ),
+      linear-gradient(180deg, #03182955, transparent 12% 86%, #021523aa);
+  }
+  video,
+  img {
+    object-fit: cover;
+  }
+  canvas {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    video {
+      display: none;
+    }
+  }
+  .mast,
+  .course {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    left: 6vw;
+    right: 6vw;
+    color: #d9f6ff;
+    letter-spacing: 0.13em;
+    font:
+      600 clamp(12px, 1vw, 16px) Consolas,
+      monospace;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .mast {
+    bottom: 4svh;
+    left: auto;
+    right: 3vw;
+    min-height: 38px;
+  }
+  button {
+    border: 1px solid #bed9e076;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    background: #001a2a44;
+    font: 15px Arial;
+    color: white;
+  }
+  button:hover {
+    background: #e1f7fe;
+    color: #013650;
+  }
+  .course {
+    bottom: 6svh;
+    right: 10vw;
+    gap: 18px;
+  }
+  .course i {
+    height: 1px;
+    flex: 1;
+    background: repeating-linear-gradient(
+      90deg,
+      #94dfffaa 0 6px,
+      transparent 6px 12px
+    );
+    position: relative;
+  }
+  @supports (animation-timeline: view()) {
+    .course i:before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff6947;
+      box-shadow: 0 0 10px #ff7744;
+      animation: progress linear both;
+      animation-timeline: --journey;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+  @keyframes progress {
+    from {
+      left: 0;
+    }
+    to {
+      left: 100%;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .water:after {
+      background:
+        linear-gradient(
+          90deg,
+          #001524be 0%,
+          #00152480 34%,
+          transparent 42% 58%,
+          #00152490 66%,
+          #001524be
+        ),
+        linear-gradient(#03152b66, transparent 27% 75%, #03152baa);
+    }
+    .course {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      left: 4vw;
+      right: 16vw;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .course i:before {
+      display: none;
+    }
+  }
+  @media (max-height: 540px) {
+    .course {
+      display: none;
+    }
+  }
+
+  .network,
+  .anchor-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .network {
+    transform: translate(-50%, -50%);
+  }
+  /* Hit-test the disc without masking the changing routes on every frame. */
+  .network.orbiting .surface {
+    pointer-events: all;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+  .network.orbiting:active .surface {
+    cursor: grabbing;
+  }
+  .network:focus {
+    outline: none;
+  }
+  .network:focus-visible .surface {
+    stroke: #ffcb75;
+    stroke-width: 1;
+  }
+  .network :global(text) {
+    font:
+      3px Arial,
+      sans-serif;
+    fill: #fff;
+    paint-order: stroke;
+    stroke: #05213d;
+    stroke-width: 0.46;
+  }
+  @media (max-width: 680px) {
+    .network :global(text) {
+      display: none;
+    }
+  }
+  .anchor-label {
+    margin-top: clamp(38px, 11svh, 130px);
+    transform: translateX(-50%);
+    font:
+      600 12px Consolas,
+      monospace;
+    white-space: nowrap;
+    color: white;
+    letter-spacing: 0.12em;
+    text-shadow: 1px 2px 6px #000;
+  }
+  .anchor-label:before {
+    content: '';
+    position: absolute;
+    bottom: 130%;
+    height: 8svh;
+    border-left: 1px solid #fff9;
+    left: 50%;
+  }
+  .anchor-label:after {
+    content: '';
+    position: absolute;
+    bottom: calc(130% + 8svh);
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    left: calc(50% - 3px);
+    border-radius: 50%;
+    box-shadow: 0 0 14px 3px #7ef9ff;
+  }
+  @media (max-width: 680px) {
+    .anchor-label {
+      font-size: 9px;
+      letter-spacing: 0;
+    }
+    .course {
+      gap: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .network,
+    .anchor-label {
+      display: none !important;
+    }
+  }
+
+  /* Composite the full-bleed gradients before the first camera dip. */
+  .water:before,
+  .water:after {
+    will-change: opacity;
+  }
+  .water:after {
+    opacity: calc(1 - 0.77 * var(--horizon, 1));
+  }
+  .water:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: max(0.004, var(--horizon, 1));
+    background:
+      radial-gradient(ellipse 64% 60% at 0% 9%, #001322ec, transparent),
+      linear-gradient(180deg, transparent 50%, #01111e22 60%, #01111ecc 100%),
+      radial-gradient(ellipse 54% 37% at 94% 94%, #041726ae, transparent);
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .water:before {
+      background: linear-gradient(
+        #011326ee,
+        #041c2e80 24%,
+        transparent 40% 58%,
+        #041322bd 76%,
+        #01131fee
+      );
+    }
+  }
+</style>
+<script>
+  import { sail } from '../lib/voyage';
+  const stage = document.querySelector<HTMLElement>('.voyage')!;
+  const plates = [
+    'jakarta-freighter.webp',
+    'jakarta-quay.webp',
+    'blue-marble.jpg',
+    'strait.webp',
+    'crates.webp',
+  ].map((file) => {
+    const img = new Image();
+    img.src = '/images/' + file;
+    return img;
+  });
+  // Give the compositor a moving frame before uploading the scene.
+  const clip = stage.querySelector('video')!;
+  const ready = plates.map((image) => image.decode());
+  if (
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !location.hash
+  ) {
+    ready.push(
+      Promise.race([
+        clip
+          .play()
+          .then(
+            () =>
+              new Promise<void>((resolve) =>
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => resolve()),
+                ),
+              ),
+          )
+          .catch(() => {}),
+        new Promise<void>((resolve) => setTimeout(resolve, 700)),
+      ]),
+    );
+  }
+  Promise.all(ready).then(() =>
+    sail(
+      stage.querySelector('canvas')!,
+      plates,
+      stage.querySelector('button')!,
+    ),
+  );
+</script>
