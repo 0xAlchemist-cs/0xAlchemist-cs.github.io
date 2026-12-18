@@ -20,3 +20,7 @@ https://github.com/tilezen/joerd/blob/master/docs/attribution.md
   2015. All rights reserved;
 * United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
   courtesy of the U.S. Geological Survey.
+
+Voyage: Earth imagery, NASA Earth Observatory Blue Marble Next Generation (May 2004), distributed via NASA WorldWind.
+https://github.com/NASAWorldWind/WebWorldWind/blob/develop/images/BMNG_world.topo.bathy.200405.3.2048x1024.jpg
+The ship and harbour are AI-generated illustrations, not photographs of a particular delivery. Routes show illustrative market links.

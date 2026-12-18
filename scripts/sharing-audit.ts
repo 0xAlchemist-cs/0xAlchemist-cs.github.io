@@ -225,7 +225,13 @@ export async function auditSharing(
           url.pathname.startsWith(expectedPrefix) &&
           /^[a-f0-9]{12}\.png$/.test(url.pathname.slice(expectedPrefix.length));
       } else {
-        expectedImage = url.pathname === '/images/default-og.png';
+        const expectedPath =
+          page === '/portfolio/'
+            ? '/images/portfolio-zh.png'
+            : page === '/en/portfolio/'
+              ? '/images/portfolio-en.png'
+              : '/images/default-og.png';
+        expectedImage = url.pathname === expectedPath;
       }
     } catch {
       /* Report the invalid URL below as well as its wrong namespace. */

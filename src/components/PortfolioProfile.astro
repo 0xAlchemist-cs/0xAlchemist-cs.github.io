@@ -1,0 +1,251 @@
+---
+import { site } from '../config/site';
+import { copyFor, localeOf } from '../lib/i18n';
+const t = copyFor(localeOf(Astro.url.pathname));
+const records = [
+  {
+    title: t('加工厂 · 老客户增购', 'Fabricator · Account expansion'),
+    href: '#jakarta',
+    observation: t(
+      '仓库以中低端产品为主，工厂有高端加工能力，同行已在采购高端岩板。',
+      'Most stock was entry to mid-range. The shop could process premium slabs, and competitors were buying them.',
+    ),
+    action: t(
+      '我把竞品和库存对照，在报告中建议补充高端岩板。销售团队继续洽谈，客户自己选花色。',
+      'I compared the range with competitors’ purchases and recommended premium slabs in my visit report. The sales team continued talks and the buyer chose the designs.',
+    ),
+    result: t(
+      '客户下单一整柜高端岩板，多款花色混拼。',
+      'The buyer ordered one full container of premium slabs in a mix of designs.',
+    ),
+  },
+  {
+    title: t('批发商 · 新渠道开发', 'Wholesaler · New account'),
+    href: '#buyer-access',
+    observation: t(
+      '经熟人引荐接触采购经理。客户希望改善品质，也想增加备选供应商，降低采购风险。',
+      'A mutual contact introduced us to the procurement manager. The buyer wanted better quality and another source of supply.',
+    ),
+    action: t(
+      '我根据采购要求筛选样板，和现有产品比较花色、表面工艺，参与方案准备和会后复盘。',
+      'I shortlisted samples against the brief, compared patterns and finishes with the existing range, and reviewed the meeting afterwards.',
+    ),
+    result: t(
+      '客户没有压价，团队获得订单。',
+      'The team won the order without a request for a discount.',
+    ),
+  },
+];
+---
+
+<section id="profile" aria-labelledby="profile-title">
+  <div class="heading">
+    <div>
+      <small>
+        {t(
+          '一页履历 · 海外销售 / BD / GTM',
+          'Profile · International sales / BD / GTM',
+        )}
+      </small>
+      <h2 id="profile-title">0xAlchemist</h2>
+    </div>
+    <div class="actions-profile">
+      <a href={site.github}>GitHub ↗</a>
+      <button id="print-profile">
+        {t('打印 / 保存为 PDF', 'Print / Save PDF')}
+      </button>
+    </div>
+  </div>
+  <p>
+    {t(
+      '海外商务实习 · 印度尼西亚，雅加达',
+      'International business internship · Jakarta, Indonesia',
+    )}
+    <br />
+    {t(
+      '沟通语言：中文、英语、闽南话',
+      'Languages: Mandarin, English and Hokkien',
+    )}
+  </p>
+  <h3>{t('我在客户拜访中做什么', 'My role on sales visits')}</h3>
+  <p>
+    {t(
+      '访前用 AI 辅助梳理客户的上下游、主要产品和竞争对手。随销售团队走访仓库，记录需求；会后写走访报告，提出产品组合建议。',
+      'I used AI to research suppliers, buyers and competitors before meetings. I joined the sales team on warehouse visits, documented requirements and proposed product combinations in my reports.',
+    )}
+  </p>
+  <div class="record-title">
+    {t(
+      '走访纪要 · 根据实习经历匿名整理',
+      'Visit notes · Reconstructed from my internship, with buyers anonymized',
+    )}
+  </div>
+  <div class="records-grid">
+    {records.map((record) => (
+      <div>
+        <h3>
+          <a href={record.href}>{record.title} ↗</a>
+        </h3>
+        <p>
+          <b>{t('观察', 'Observation')}</b>
+          {record.observation}
+        </p>
+        <p>
+          <b>{t('建议与分工', 'My part')}</b>
+          {record.action}
+        </p>
+        <p>
+          <b>{t('结果', 'Outcome')}</b>
+          {record.result}
+        </p>
+      </div>
+    ))}
+  </div>
+  <div class="references">
+    <a href={site.github}>github.com/{site.githubUsername}</a>
+    <a href={site.url + Astro.url.pathname}>
+      {new URL(site.url).host}
+      {Astro.url.pathname}
+    </a>
+  </div>
+</section>
+<script>
+  document.querySelector<HTMLButtonElement>('#print-profile')!.onclick = () =>
+    window.print();
+</script>
+<style>
+  #profile {
+    margin: 44px auto 0;
+    border-top: 2px solid #10295c;
+    padding: clamp(24px, 4vw, 56px) 0;
+    color: #0b2047;
+  }
+  .heading,
+  .actions-profile,
+  .references {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .heading,
+  .references {
+    justify-content: space-between;
+  }
+  h2 {
+    margin-top: 8px;
+  }
+  h3 {
+    font-size: clamp(23px, 2vw, 32px);
+    letter-spacing: -0.02em;
+  }
+  small {
+    letter-spacing: 0.06em;
+    font-size: 15px;
+  }
+  .actions-profile a,
+  .records-grid h3,
+  .references {
+    color: var(--blue);
+  }
+  .actions-profile button {
+    background: #103da9;
+    color: white;
+    font-size: 16px;
+    padding: 14px 18px;
+  }
+  .actions-profile button:hover {
+    background: #062868;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  p {
+    font-size: clamp(16px, 1.3vw, 20px);
+    line-height: 1.7;
+    color: #344766;
+    max-width: 72ch;
+    margin: 12px 0 24px;
+  }
+  .record-title {
+    padding: 14px 0;
+    border-block: 1px solid #a2b5d4;
+    letter-spacing: 0.04em;
+    font-size: 15px;
+  }
+  .records-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    margin-top: 24px;
+  }
+  b {
+    color: #10295c;
+    margin-right: 12px;
+  }
+  .references {
+    font: 15px monospace;
+    overflow-wrap: anywhere;
+  }
+  @media screen and (max-width: 820px) {
+    .records-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .actions-profile {
+      gap: 14px;
+    }
+    .references {
+      gap: 8px;
+      font-size: 14px;
+    }
+  }
+  @media print {
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+    :global(body) {
+      width: auto;
+      overflow: visible;
+      background: white;
+    }
+    :global(body > header),
+    :global(main > :not(.archive)),
+    :global(.archive > :not(#profile)),
+    :global(dialog),
+    .actions-profile {
+      display: none !important;
+    }
+    #profile {
+      margin: 0;
+      padding: 8mm 0 0;
+    }
+    h2 {
+      font-size: 34pt;
+    }
+    h3 {
+      font-size: 17pt;
+    }
+    p {
+      font-size: 11pt;
+      margin: 7pt 0 13pt;
+      line-height: 1.5;
+      max-width: none;
+    }
+    .record-title,
+    .references,
+    small {
+      font-size: 10pt;
+    }
+    .records-grid {
+      display: block;
+    }
+    .references {
+      margin-top: 9mm;
+      border-top: 1px solid #8ea6ce;
+      padding-top: 4mm;
+    }
+  }
+</style>

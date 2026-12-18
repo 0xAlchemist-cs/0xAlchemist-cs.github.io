@@ -66,7 +66,7 @@ nav {
   gap: 3vw;
   font-size: 17px;
 }
-nav button {
+nav .brief-link {
   color: var(--blue);
   border: 1px solid;
   padding: 9px 18px;
@@ -341,7 +341,7 @@ dialog p {
     justify-content: space-between;
     font-size: 15px;
   }
-  nav button {
+  nav .brief-link {
     padding: 6px 10px;
   }
   .hero,
@@ -549,6 +549,23 @@ header {
 }
 header {
   z-index: 2;
+}
+.profile-link {
+  margin-left: auto;
+  color: #8ef4ed;
+  font-size: 16px;
+}
+@media (max-width: 850px) {
+  .profile-link {
+    font-size: 14px;
+  }
+  header {
+    column-gap: 8px;
+  }
+  header .brand {
+    font-size: clamp(20px, 6vw, 27px);
+    gap: 8px;
+  }
 }
 .brand b,
 .actions a {
@@ -1472,5 +1489,157 @@ dialog[data-chapter='3'] h2 {
   }
   .answers button {
     padding: 10px 0;
+  }
+}
+
+.actions a[href='#jakarta'] {
+  background: none;
+  color: #affbf3;
+  border: 1px solid #90d9e997;
+  font-weight: 400;
+}
+.visit-archive {
+  border-top: 1px solid #b7c9ce;
+  margin: 0 0 3rem;
+  padding: 1.4rem 0;
+}
+.visit-archive > summary {
+  cursor: pointer;
+  color: #103d79;
+  font-weight: bold;
+}
+
+@media screen {
+  body {
+    background: #020b16;
+  }
+  header {
+    position: absolute;
+    top: 0;
+    width: inherit;
+    border: none;
+    padding: 20px 0;
+    gap: 2.3vw;
+  }
+  header .brand {
+    font: 600 clamp(16px, 1.5vw, 24px) Arial;
+    letter-spacing: -0.05em;
+  }
+  header nav a:first-child,
+  header a {
+    color: #eff9ff;
+    text-decoration: none;
+  }
+
+  header .profile-link {
+    font-size: 15px;
+  }
+  header a:hover {
+    color: #98e4ff;
+  }
+  .archive {
+    background: #fbfcff;
+    box-shadow: 0 0 0 100vw #fbfcff;
+    clip-path: inset(0 -100vw);
+    padding-bottom: 30px;
+  }
+  .archive:not([open]) {
+    background: transparent;
+    color: #def4ff;
+    box-shadow: none;
+    padding-bottom: 0;
+  }
+  .archive > summary {
+    cursor: pointer;
+    padding: 28px 0;
+    font-size: 17px;
+  }
+  .references-menu {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 0 0 24px;
+    color: #15478c;
+  }
+  .archive .sphere {
+    background: #071632;
+    border-radius: 50%;
+    margin: 26px auto 64px;
+  }
+  .signoff {
+    color: #bad1de;
+    border-color: #284058;
+  }
+  .signoff small {
+    color: #95efe1;
+  }
+  @media (max-width: 850px) {
+    header {
+      flex-wrap: nowrap;
+      padding: 22px 0;
+    }
+    header nav {
+      width: auto;
+      margin-left: auto;
+      gap: clamp(7px, 3vw, 20px);
+      font-size: 14px;
+    }
+    header .profile-link {
+      display: none;
+    }
+  }
+}
+
+@media screen {
+  header .brand b {
+    display: grid;
+    place-items: center;
+    background: #ff6845;
+    color: #131c25;
+    clip-path: none;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 3px;
+    font: 600 19px Arial;
+  }
+  header nav .brief-link {
+    border: none;
+    background: #f96542;
+    color: white;
+    padding: 0.75em 1.4em;
+    border-radius: 3px;
+  }
+  header nav .brief-link:hover {
+    color: white;
+    background: #da4423;
+  }
+  @media (max-width: 520px) {
+    header .brand b {
+      display: none;
+    }
+  }
+}
+
+@media screen and (max-width: 850px) {
+  header nav .brief-link {
+    display: block;
+    font-size: 0;
+    padding: 0;
+  }
+  header nav .brief-link:after {
+    content: '↓';
+    font: 18px/30px Arial;
+    display: block;
+    width: 28px;
+    text-align: center;
+  }
+}
+@media screen and (max-width: 360px) {
+  header nav {
+    font-size: 12px;
+    gap: 7px;
+  }
+  header .brand {
+    font-size: 14px;
   }
 }
