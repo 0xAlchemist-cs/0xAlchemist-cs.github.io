@@ -18,7 +18,7 @@ const cases = [
     note: t('市场进入研究', 'Market entry'),
     title: t('只有一套样板，先寄给谁？', 'One sample. Who gets it first?'),
     summary: t(
-      '改变预算和试切期限，比较三个市场的送样方案。',
+      '对比美国、澳洲和印尼的寄样费用与试切时间。',
       'Set a budget and a test deadline. Compare three pilot routes.',
     ),
     caption: t(
@@ -57,7 +57,7 @@ const cases = [
     note: t('渠道开发', 'Channel development'),
     title: t('谁能把样板变成订单？', 'Who turns a sample into an order?'),
     summary: t(
-      '同一块岩板，三种不同的商务对话。',
+      '经销商、加工厂和设计师，关心的各是什么？',
       'One slab, three different buyer conversations.',
     ),
     caption: t('模拟访谈 · 点击角色', 'Sample interviews · select a role'),
@@ -93,7 +93,7 @@ const cases = [
     note: t('AI 销售工作台', 'AI sales desk'),
     title: t('第一封信，该问什么？', 'What should the first email ask?'),
     summary: t(
-      '挑选线索，判断该问什么，起草第一封英文开发信。',
+      '从客户资料里找一个值得聊的问题，写进英文开发信。',
       'Choose a lead, decide what to ask and draft the first email.',
     ),
     caption: '',
@@ -104,7 +104,7 @@ const cases = [
     title: 'Mail2Knowledge',
     note: t('邮件知识库', 'Email intelligence'),
     summary: t(
-      '查原信，区分发货计划、签收确认和改期承诺。',
+      '交期改过几次？从往来邮件里找到最后一次确认。',
       'Trace a shipment and a revised promise back to the original emails.',
     ),
     caption: '',
@@ -160,28 +160,7 @@ const routes = [
     <main>
       <InterviewDeck />
 
-      <details class="archive">
-        <summary>
-          {t(
-            '查阅走访笔记、市场地图与项目资料',
-            'Explore the field notes, market atlas and projects',
-          )}
-        </summary>
-        <div class="references-menu">
-          <a href="#jakarta">{t('加工厂案例', 'Fabricator')}</a>
-          <a href="#buyer-access">{t('批发商案例', 'Wholesaler')}</a>
-          <a href="#slab-case">{t('整柜推演', 'Load model')}</a>
-          <a href="#profile">{t('一页履历', 'Profile')}</a>
-        </div>
-        <details class="visit-archive">
-          <summary>
-            {t(
-              '走访笔记 · 查看两家客户的选品细节',
-              'Field notes · Explore the two buying decisions',
-            )}
-          </summary>
-          <JakartaCase />
-        </details>
+      <div class="archive">
         <section id="work">
           <div class="row">
             <h2>{t('出海手记', 'Field notes')}</h2>
@@ -203,52 +182,86 @@ const routes = [
                     class:list={['cover', item.cover]}
                     aria-hidden="true"
                   ></div>
-                  <small>
-                    0{index + 1} / {item.note}
-                  </small>
-                  <h3>{item.title} ↗</h3>
-                  <p>{item.summary}</p>
-                  <span class="ticket">FIELD NOTE · 0{index + 1}　 /　 04</span>
+                  <div class="entry">
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                  </div>
+                  <span class="go" aria-hidden="true">
+                    ↗
+                  </span>
                 </button>
               </article>
             ))}
           </div>
         </section>
-        <div class="sphere">
-          <canvas
-            tabindex="0"
-            aria-label={t(
-              '市场航线地球，拖动或按方向键旋转',
-              'Globe: drag or use arrow keys to rotate',
-            )}
-          ></canvas>
-          <select
-            id="shipping-lane"
-            aria-label={t('选择示意航线', 'Choose an illustrative sea route')}
-          ></select>
-          <button class="atlas-key" data-slide="0">
-            <span aria-hidden="true"></span>
-            {t('市场地图', 'Market atlas')} ↗
-          </button>
-          <button
-            id="motion"
-            data-play={t('开始自转', 'Start rotation')}
-            data-pause={t('暂停自转', 'Pause rotation')}
-          >
-            Ⅱ
-          </button>
+        <div class="route-spread">
+          <div class="route-text">
+            <h2>{t('从样板到整柜', 'From sample to shipment')}</h2>
+            <p>
+              {t(
+                '我把两次拜访中客户关心的问题和选样的理由记了下来。谈到整柜采购，还得算清楚能装多少货、需要垫多少钱。',
+                'My notes from two Jakarta visits, plus a calculator for planning a container load.',
+              )}
+            </p>
+            <div class="references-menu">
+              <a href="#jakarta">
+                {t(
+                  '加工厂为什么试订一柜高端岩板',
+                  'Why a fabricator tried premium slabs',
+                )}{' '}
+                ↘
+              </a>
+              <a href="#buyer-access">
+                {t(
+                  '批发商为什么找第二家供应商',
+                  'Why the wholesaler wanted a second supplier',
+                )}{' '}
+                ↘
+              </a>
+              <a href="#slab-case">
+                {t('20 尺柜装载测算', 'Plan a 20-foot container load')} ↘
+              </a>
+            </div>
+          </div>
+          <div class="sphere">
+            <canvas
+              tabindex="0"
+              aria-label={t(
+                '市场航线地球，拖动或按方向键旋转',
+                'Globe: drag or use arrow keys to rotate',
+              )}
+            ></canvas>
+            <select
+              id="shipping-lane"
+              aria-label={t('选择示意航线', 'Choose an illustrative sea route')}
+            ></select>
+            <button class="atlas-key" data-slide="0">
+              <span aria-hidden="true"></span>
+              {t('市场地图', 'Market atlas')} ↗
+            </button>
+            <button
+              id="motion"
+              data-play={t('开始自转', 'Start rotation')}
+              data-pause={t('暂停自转', 'Pause rotation')}
+            >
+              Ⅱ
+            </button>
+          </div>
         </div>
-
+        <details class="visit-archive">
+          <summary>{t('雅加达走访记录', 'Jakarta visit notes')}</summary>
+          <JakartaCase />
+        </details>
         <SlabCase />
         <PortfolioProfile />
-      </details>
+      </div>
       <div class="signoff">
         <div>
           <small>0xAlchemist</small>
           <p>
             {t(
-              '海外销售 · 商务拓展 · 市场进入',
-              'International sales · Business development · GTM',
+              '海外销售与商务拓展',
+              'International sales & business development',
             )}
           </p>
         </div>
