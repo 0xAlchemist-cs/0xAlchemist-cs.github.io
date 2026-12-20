@@ -5,109 +5,99 @@ const t = copyFor(localeOf(Astro.url.pathname));
 const chapters = [
   {
     label: t(
-      '海外商务实习　/　印度尼西亚',
-      'International sales internship　/　Indonesia',
+      '海外商务实习 · 印度尼西亚',
+      'International sales internship · Indonesia',
     ),
     title: t('从中国\n到雅加达', 'From China\nto Jakarta'),
-    note: t('两家客户，\n两笔岩板订单', 'Two buyers,\ntwo slab orders'),
-    lead: '',
+    note: t('为什么去海外？', 'Why work abroad?'),
     text: t(
-      '在雅加达实习时，我跟着销售团队拜访客户。给加工厂和批发商挑样板，是我印象最深的两次经历。',
-      'During my internship in Jakarta, I helped our sales team select samples for two buyers: a fabricator and a wholesaler.',
+      '我喜欢和来自不同地方的人交朋友。比起去一个地方玩几天，我更想在那里住一阵，跟当地人一起做事。',
+      'I love making friends with people from different backgrounds. When I visit a new place, I always wonder what it would be like to live and work there.',
     ),
   },
   {
-    label: t('渠道策略', 'Distribution'),
-    title: t('在雅加达看样\n从中国发货', 'Local samples,\nsupply from China'),
+    label: t('客户拜访', 'Sales visits'),
+    title: t('在雅加达，\n听见了闽南话', 'A familiar voice\nin Jakarta'),
     lead: t(
-      '当地有些工厂直接卖给消费者，零售价不低。经销商从中国进货，再卖给当地客户，仍有利润空间。',
-      'Some local factories sold directly to homeowners. Their retail prices left room for distributors to import slabs from China and still make a margin.',
+      '跟着销售同事拜访客户时，大家会说英语、印尼语，有时也说中文。偶尔听见熟悉的闽南话，我也能接上几句。',
+      'On sales visits I heard English, Indonesian and Mandarin. Every so often, someone would switch to Hokkien, a language I speak too.',
     ),
-    note: t('为什么要在当地设展厅？', 'Why open a showroom?'),
+    note: t('第一次见面', 'Getting acquainted'),
     text: t(
-      '客户不用飞到中国就能看样，出了问题也找得到人。等他们选好花色、付了定金，我们再向国内工厂下单，省下了在当地囤货的钱。',
-      'Buyers could see samples without flying to China and knew whom to call if something went wrong. We ordered after they chose a design and paid a deposit, so we held no local stock.',
+      '第一次上门，我们通常不急着介绍产品。先认识一下，请对方带我们逛逛仓库，听听他们平时都跟谁做生意。',
+      'On a first visit, we’d usually save the pitch for later. We’d walk around the warehouse together and ask about their customers.',
     ),
   },
   {
-    label: t('加工厂 · 老客户增购', 'Fabricator · Repeat order'),
-    title: t('给老客户推荐\n高端岩板', 'A premium range\nfor a regular buyer'),
+    label: t('在客户的仓库里', 'Inside the warehouse'),
+    title: t('一家人的生意', 'A family business'),
     lead: t(
-      '仓库里大多是中低端产品。到车间一看，他们其实能加工高端岩板。我又走访了几家同行，发现他们已经开始采购高端款了。',
-      'The warehouse held mostly entry-level and mid-range stock. The workshop could handle premium slabs, and other fabricators nearby were already buying them.',
+      '我接触的几家华人企业，老板都很低调。到了现场才发现，有的光仓库就有好几座，占地几千平方米。',
+      'Some of the most unassuming owners I met ran family businesses with several warehouses covering thousands of square metres.',
+    ),
+    note: t('到了年轻一辈手里', 'The next generation'),
+    text: t(
+      '有的家庭在印尼生活了三四代，有的已经七八代了。见到厂里年轻的一辈，我很好奇，他们想把家里的生意做成什么样？',
+      'Some families had been in Indonesia for three or four generations, others for seven or eight. Meeting the younger generation made me wonder what they wanted to change as they took over.',
+    ),
+  },
+  {
+    label: t('一家石材加工厂', 'A stone fabricator'),
+    title: t('下次来，\n带什么样板？', 'Which samples\nshould I bring?'),
+    lead: t(
+      '这家老客户卖的多是中低端产品，车间却有能力加工高端岩板。走访其他客户时，我发现同行已经开始进高端货了。',
+      'This customer stocked mostly lower-priced slabs but could process premium ones. Other fabricators I visited had already started buying them.',
     ),
     note: t('客户试订了一整柜', 'One full container'),
     text: t(
-      '我在报告里建议试试高端款，选样时尤其留意板材内外的花纹是否一致、拼起来纹路能不能接上。销售同事接着谈，客户自己挑了几种花色，混装了一整柜。',
-      'I recommended premium slabs and looked for patterns that ran through the material and lined up across joints. The sales team negotiated the order. The buyer picked several designs for one container.',
+      '我在走访报告里建议试试高端款，选样时特别留意两块板拼起来，纹路能不能接上。销售同事继续洽谈，客户自己挑了几种花色，混装了一整柜高端岩板。',
+      'I suggested a premium range in my report and looked for patterns that lined up across joints. Our sales team handled the talks. The buyer chose several designs for a full container of premium slabs.',
     ),
   },
   {
-    label: t('批发商 · 新客户', 'Wholesaler · New account'),
-    title: t('批发商想多找\n一家供应商', 'Why look for\nanother supplier?'),
+    label: t('一家建材批发商', 'A building materials wholesaler'),
+    title: t('他们已经有了\n便宜的货源', 'A good price\nwasn’t enough'),
     lead: t(
-      '熟人把我们介绍给一家批发商的采购经理。原来的货便宜，但品质不够理想。他们也不想只靠一家供应商。',
-      'A mutual contact introduced us to the purchasing manager. The prices were good, but quality fell short. The wholesaler also wanted a second source.',
+      '熟人介绍我们认识了采购经理。对方想提高产品品质，也希望多一家供应商，万一供货出了问题，还有别的选择。',
+      'A mutual contact introduced us to the purchasing manager. The buyer wanted better quality and a backup if supply fell through.',
     ),
-    note: t('先看他们已经在卖什么', 'Choosing samples'),
+    note: t('采购经理怎么选？', 'The buyer had a brief'),
     text: t(
-      '我按采购经理的要求挑了几块样板，重点比较样板和在售款式的花色和表面工艺。客户接受了团队的报价，没有要求降价。',
-      'I compared the buyer’s range with our samples and picked the designs and finishes that best filled the gaps. The buyer accepted our quote without asking for a discount.',
+      '我对照他们正在卖的款式，挑了几块花色和表面工艺都不一样的样板。团队报了价，客户没有要求降价就下了单。',
+      'I compared their range with ours and picked samples with distinctive patterns and finishes. The buyer accepted our team’s quote without asking for a discount.',
     ),
   },
   {
-    label: t('拜访前后', 'Customer visits'),
-    title: t('见面之前', 'Before a visit'),
+    label: t('工作之外', 'Outside work'),
+    title: t('我也喜欢\n自己做工具', 'I like building\nmy own tools'),
     lead: t(
-      '我会先用 AI 查一遍：这家公司卖什么、卖给谁、当地还有谁在做同样的生意。',
-      'I used AI to research what the company sold, who bought from it and which competitors served the same customers.',
+      '拜访前，我会用 AI 整理客户和同行的资料。平时碰到反复要做的事，我也喜欢自己写个小工具。',
+      'I used AI to research buyers and competitors before visits. When I find myself doing the same task over and over, I like to build something to help.',
     ),
-    note: t('第一次见面，我不急着推产品', 'The first meeting'),
+    note: t('交期最后定在哪天？', 'Finding the right email'),
     text: t(
-      '我会请客户带我看看仓库。哪几款一直在补货？哪些想做还没做？聊完再回头看产品目录，值得带给他的样板往往就剩几款。',
-      'I asked to see the warehouse. What did they reorder? What would they like to carry? By the time I looked through our catalogue again, I usually had a short list.',
+      '一来一回十几封邮件，光找最后确认的那一封就得翻半天。我做了 Mail2Knowledge，方便随时查回原文。',
+      'After a long email thread, which date did everyone actually agree on? I built Mail2Knowledge to help me find the relevant messages and check the original wording.',
     ),
   },
   {
-    label: t('订单与资金', 'Working capital'),
-    title: t('订一柜货，\n要垫多少钱？', 'How much cash\nis tied up?'),
+    label: t('换个地方生活', 'Living abroad'),
+    title: t('重新学着\n跟人打交道', 'When things\nfeel unfamiliar'),
     lead: t(
-      '从下单到货抵印尼，预计要一个月。客户先交定金，有些工厂却要我们一次付清货款。',
-      'We expected delivery to Indonesia about a month after the order. Buyers paid a deposit, but some factories wanted full payment up front.',
+      '到了一个新地方，我不一定马上就懂当地人说话、做事的习惯。碰上拿不准的事，我愿意先听、多问，慢慢适应。',
+      'In a new place, even starting a conversation can take some thought. I’m happy to listen first and ask when I’m unsure.',
     ),
-    note: t('什么时候能收回？', 'When does it come back?'),
+    note: t('我也想听听生意以外的事', 'Beyond work'),
     text: t(
-      '比如一柜货卖 100，客户先付 30，工厂要收 80，我们就得先垫 50。下一柜能不能接，还得看这笔尾款什么时候到账。',
-      'Say we sell a shipment for 100. The buyer pays 30 up front and the factory bills us 80. We cover the other 50 until the balance comes in. That can affect whether we can take the next order.',
-    ),
-    caption: t(
-      '假设金额，单位相同，不含运费。',
-      'Illustrative amounts in the same units, excluding freight.',
-    ),
-  },
-
-  {
-    label: t('市场拓展设想', 'Market expansion idea'),
-    title: t('在澳洲卖\n厨房台面', 'Kitchen benchtops\nin Australia'),
-    lead: t(
-      '如果要试这个市场，我会先找当地经销商，请他介绍一家愿意试切的加工厂。',
-      'I’d start by asking a local distributor to introduce me to a fabricator willing to make a trial cut.',
-    ),
-    note: t('从一张厨房图纸开始', 'Start with a kitchen plan'),
-    text: t(
-      '选一款岩板，按图纸切出水槽孔，看看要损耗多少材料。等加工费和交期都问清楚了，再跟经销商谈第一柜怎么订。',
-      'I’d choose one design and measure the waste from cutting out the sink. Once we knew the cost and lead time, we could discuss a first container.',
-    ),
-    caption: t(
-      '市场推演，非实际订单。',
-      'Proposed pilot, not an actual order.',
+      '你当初怎么会来雅加达？后来又为什么留了下来？刚认识一个人时，我总对这些故事特别好奇。',
+      'How did you end up in Jakarta? What made you stay? Those are the stories I’m most curious about when I meet someone new.',
     ),
   },
   {
-    title: t('下次见面，\n带哪几块样板？', 'What should I\nbring next time?'),
+    title: t('下一站，\n我想多待一阵', 'I’d like to\nstay a while'),
     text: t(
-      '在雅加达，我学会了先跟着客户逛一圈仓库。听他们讲哪几款卖得好，还想接什么样的单，再翻自己的产品目录，心里就有数了。',
-      'In Jakarta I learned to walk the warehouse with the buyer first. Once I knew what sold well and what orders they wanted to win, it was much easier to pick samples.',
+      '毕业后，我想继续做海外销售。我期待有一天再去拜访客户，聊完这批货，还能像老朋友一样坐下来吃顿饭。',
+      'After graduation, I want to work in international sales. I’d love to go back to see a customer one day, talk through an order, then catch up over dinner like old friends.',
     ),
   },
 ];
@@ -133,7 +123,6 @@ const chapters = [
         <div class="right">
           {item.note && <h3>{item.note}</h3>}
           <p>{item.text}</p>
-          {item.caption && <p class="caption">{item.caption}</p>}
         </div>
       </div>
     </section>
@@ -204,11 +193,6 @@ const chapters = [
     color: #eff9ff;
     text-wrap: pretty;
   }
-  .caption {
-    margin-top: 1em;
-    font-size: 0.85em;
-    color: #c0dce8;
-  }
   :lang(en) h2 {
     font-size: clamp(32px, 3.65vw, 84px);
   }
@@ -235,9 +219,6 @@ const chapters = [
     p {
       font-size: clamp(15px, 2vw, 17px);
       line-height: 1.6;
-    }
-    .caption {
-      font-size: 13px;
     }
   }
   @media (max-width: 520px) {
