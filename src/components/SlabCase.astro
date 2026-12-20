@@ -189,6 +189,26 @@ const t = copyFor(localeOf(Astro.url.pathname));
     <h3 id="decision"></h3>
     <p id="action"></p>
   </div>
+  <details>
+    <summary>
+      {t(
+        '客户付了定金，还要垫多少钱？',
+        'How much does the exporter need to advance?',
+      )}
+    </summary>
+    <p>
+      {t(
+        '在雅加达，客户选好花色、付了定金，我们才向国内工厂下单。有些工厂要求一次付清货款。',
+        'In Jakarta, we ordered from the factory once the buyer chose the designs and paid a deposit. Some factories required full payment up front.',
+      )}
+    </p>
+    <p>
+      {t(
+        '举个例子（假设金额，不含运费）：一柜货卖 100，客户先付 30，工厂要收 80，我们就得先垫 50。能不能接下一柜，还要看尾款什么时候到账。',
+        'Illustrative amounts, excluding freight: on a sale of 100, the buyer pays 30 up front and the factory charges 80. We cover 50 until the balance arrives. That timing matters when the next order comes in.',
+      )}
+    </p>
+  </details>
   <details id="terms">
     <summary>
       {t(
