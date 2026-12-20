@@ -153,6 +153,8 @@ for (const prefix of ['', '/en']) {
 
     const sheets = deck.locator(':scope > [id^="pitch-"]');
     await expect(sheets).toHaveCount(8);
+    await expect(sheets.last().locator('.left > :not(h2)')).toHaveCount(0);
+    await expect(page.locator('#work article button').first()).toBeVisible();
     await expect(
       sheets.locator('a,button,input,select,details,[hidden]'),
     ).toHaveCount(0);

@@ -31,8 +31,8 @@ const records = [
       'I shortlisted samples against the brief, compared patterns and finishes with the existing range, and reviewed the meeting afterwards.',
     ),
     result: t(
-      '客户没有压价，团队获得订单。',
-      'The team won the order without a request for a discount.',
+      '客户接受报价并下单。',
+      'The buyer placed an order at the quoted price.',
     ),
   },
 ];
@@ -43,8 +43,8 @@ const records = [
     <div>
       <small>
         {t(
-          '一页履历 · 海外销售 / BD / GTM',
-          'Profile · International sales / BD / GTM',
+          '海外销售与商务拓展',
+          'International sales and business development',
         )}
       </small>
       <h2 id="profile-title">0xAlchemist</h2>
@@ -67,18 +67,15 @@ const records = [
       'Languages: Mandarin, English and Hokkien',
     )}
   </p>
-  <h3>{t('我在客户拜访中做什么', 'My role on sales visits')}</h3>
+  <h3>{t('我的工作', 'My role on sales visits')}</h3>
   <p>
     {t(
-      '访前用 AI 辅助梳理客户的上下游、主要产品和竞争对手。随销售团队走访仓库，记录需求；会后写走访报告，提出产品组合建议。',
+      '我用 AI 整理客户和同行的产品资料，跟销售同事走访仓库，记录采购需求。拜访结束后，我把推荐的样板和理由写进报告，供团队下一轮洽谈时参考。',
       'I used AI to research suppliers, buyers and competitors before meetings. I joined the sales team on warehouse visits, documented requirements and proposed product combinations in my reports.',
     )}
   </p>
   <div class="record-title">
-    {t(
-      '走访纪要 · 根据实习经历匿名整理',
-      'Visit notes · Reconstructed from my internship, with buyers anonymized',
-    )}
+    {t('雅加达客户走访记录', 'Jakarta visit notes')}
   </div>
   <div class="records-grid">
     {records.map((record) => (
@@ -199,6 +196,29 @@ const records = [
     .references {
       gap: 8px;
       font-size: 14px;
+    }
+  }
+  @media screen {
+    #profile {
+      border-top: 1px solid #9baab9;
+      padding-block: 5vw;
+    }
+    .records-grid > div {
+      border-top: 3px solid #f6724c;
+      padding-top: 1.5em;
+    }
+    .record-title {
+      border: none;
+      font-size: clamp(24px, 2.6vw, 44px);
+      letter-spacing: -0.03em;
+    }
+    .records-grid h3 {
+      font-family: Arial, 'Microsoft Yahei', sans-serif;
+      margin-top: 0;
+      color: #12304a;
+    }
+    .references {
+      display: none;
     }
   }
   @media print {
