@@ -161,16 +161,18 @@ for (const prefix of ['', '/en']) {
     await expect(page.locator('#profile')).toContainText(
       prefix ? 'Hokkien' : '闽南话',
     );
-    await expect(sheets.first()).toContainText(prefix ? 'friends' : '交朋友');
+    await expect(sheets.first()).toContainText(
+      prefix ? 'earn their trust' : '建立长期的信任',
+    );
     await expect(sheets.nth(1)).toContainText(prefix ? 'Hokkien' : '闽南话');
     await expect(sheets.nth(2)).toContainText(
       prefix ? 'generations' : '七八代',
     );
     await expect(sheets.nth(3)).toContainText(
-      prefix ? 'full container' : '一整柜',
+      prefix ? 'veins line up' : '纹路还能接上',
     );
     await expect(sheets.nth(4)).toContainText(
-      prefix ? 'without asking for a discount' : '没有要求降价',
+      prefix ? 'second supplier' : '多找一家供应商',
     );
     await expect(sheets.nth(5)).toContainText('AI');
     await expect(sheets.nth(5)).toContainText('Mail2Knowledge');
