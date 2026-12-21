@@ -350,47 +350,51 @@ const t = copyFor(localeOf(Astro.url.pathname));
 </style>
 <script>
   import { sail } from '../lib/voyage';
-  const stage = document.querySelector<HTMLElement>('.voyage')!;
-  const plates = [
-    'jakarta-freighter.webp',
-    'jakarta-quay.webp',
-    'blue-marble.jpg',
-    'strait.webp',
-    'crates.webp',
-  ].map((file) => {
-    const img = new Image();
-    img.src = '/images/' + file;
-    return img;
-  });
-  // Give the compositor a moving frame before uploading the scene.
-  const clip = stage.querySelector('video')!;
-  const ready = plates.map((image) => image.decode());
-  if (
-    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    !location.hash
-  ) {
-    ready.push(
-      Promise.race([
-        clip
-          .play()
-          .then(
-            () =>
-              new Promise<void>((resolve) =>
-                requestAnimationFrame(() =>
-                  requestAnimationFrame(() => resolve()),
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches) motion.addEventListener('change', start, { once: true });
+  else start();
+
+  function start() {
+    const stage = document.querySelector<HTMLElement>('.voyage')!;
+    const plates = [
+      'jakarta-freighter.webp',
+      'jakarta-quay.webp',
+      'blue-marble.jpg',
+      'strait.webp',
+      'crates.webp',
+      'wave-field.png',
+    ].map((file) => {
+      const img = new Image();
+      img.src = '/images/' + file;
+      return img;
+    });
+    // Give the compositor a moving frame before uploading the scene.
+    const clip = stage.querySelector('video')!;
+    const ready = plates.map((image) => image.decode());
+    if (!location.hash) {
+      ready.push(
+        Promise.race([
+          clip
+            .play()
+            .then(
+              () =>
+                new Promise<void>((resolve) =>
+                  requestAnimationFrame(() =>
+                    requestAnimationFrame(() => resolve()),
+                  ),
                 ),
-              ),
-          )
-          .catch(() => {}),
-        new Promise<void>((resolve) => setTimeout(resolve, 700)),
-      ]),
+            )
+            .catch(() => {}),
+          new Promise<void>((resolve) => setTimeout(resolve, 700)),
+        ]),
+      );
+    }
+    Promise.all(ready).then(() =>
+      sail(
+        stage.querySelector('canvas')!,
+        plates,
+        stage.querySelector('button')!,
+      ),
     );
   }
-  Promise.all(ready).then(() =>
-    sail(
-      stage.querySelector('canvas')!,
-      plates,
-      stage.querySelector('button')!,
-    ),
-  );
 </script>

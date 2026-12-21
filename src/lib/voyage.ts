@@ -63,41 +63,30 @@ vec2 groundUV(vec2 p,bool yard){
     gl.enableVertexAttribArray(index);
     gl.vertexAttribPointer(index, 3, gl.FLOAT, false, stride * 4, i * 12);
   });
-  const noise = new Uint8Array(256 * 256);
-  // The pre-render and live water must share the same wave field.
-  let seed = 1729;
-  for (let i = 0; i < noise.length; i++) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    noise[i] = seed >>> 24;
-  }
   ['ocean', 'port', 'earth', 'strait', 'crates', 'noiseMap'].forEach(
     (name, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.uniform1i(gl.getUniformLocation(program, name), i);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      if (i === 5) {
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.LUMINANCE,
-          256,
-          256,
-          0,
-          gl.LUMINANCE,
-          gl.UNSIGNED_BYTE,
-          noise,
-        );
-      } else {
+      if (i !== 5) {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texImage2D(
+      }
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        plates[i],
+      );
+      if (i === 5) {
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(
           gl.TEXTURE_2D,
-          0,
-          gl.RGBA,
-          gl.RGBA,
-          gl.UNSIGNED_BYTE,
-          plates[i],
+          gl.TEXTURE_MIN_FILTER,
+          gl.LINEAR_MIPMAP_LINEAR,
         );
       }
     },
@@ -265,6 +254,7 @@ vec2 groundUV(vec2 p,bool yard){
     progress = 0,
     target = 0,
     velocity = 0;
+  let restingInk = 0;
   let previous = -1,
     globeSize = 0;
   function drawScene(
@@ -412,12 +402,25 @@ vec2 groundUV(vec2 p,bool yard){
     );
     gl.uniform1f(focal, track(7));
     gl.uniform4f(harbor, 0.15, 0.5, span, offset);
-    if (progress !== previous) {
+    // When scrolling stops mid-fade, restore only the nearest caption.
+    const nearest = Math.round(progress);
+    const stopped =
+      Math.abs(progress - target) < 0.002 && Math.abs(velocity) < 0.00002;
+    const oldInk = restingInk;
+    restingInk = paused
+      ? 1
+      : stopped
+        ? Math.min(1, restingInk + dt / 200)
+        : Math.max(0, restingInk - dt / 90);
+    if (progress !== previous || oldInk !== restingInk) {
       if (compose.matches && CSS.supports('animation-timeline: view()')) {
         copy.forEach((grid, index) => {
           const t = Math.min(
             1,
-            Math.max(0, (0.5 - Math.abs(progress - index)) / 0.15),
+            Math.max(
+              index === nearest ? restingInk : 0,
+              (0.5 - Math.abs(progress - index)) / 0.15,
+            ),
           );
           const opacity = t > 0 ? '1' : '0';
           if (grid.style.opacity !== opacity) grid.style.opacity = opacity;
@@ -428,6 +431,8 @@ vec2 groundUV(vec2 p,bool yard){
           }
         });
       }
+    }
+    if (progress !== previous) {
       canvas.parentElement!.style.setProperty(
         '--horizon',
         String(Math.max(0.006, Math.min(1, (0.62 - elevation) / 0.4))),

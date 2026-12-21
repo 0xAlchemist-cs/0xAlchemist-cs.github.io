@@ -489,6 +489,47 @@ const chapters = [
       padding: 0;
     }
   }
+  @media (max-width: 600px) and (orientation: portrait) {
+    :is(#pitch-3, #pitch-4, #pitch-7) .copy {
+      min-height: 100svh;
+      align-items: start;
+      padding: 8svh 5vw 12svh;
+      grid-template-columns: 36% 34%;
+    }
+    :is(#pitch-3, #pitch-4, #pitch-7) :is(.left, .right) {
+      padding: 0;
+    }
+    #pitch-3 .left {
+      grid-area: 1 / 2;
+    }
+    #pitch-3 .right {
+      grid-area: 1 / 1;
+      align-self: end;
+    }
+    #pitch-3 h3 {
+      text-wrap: balance;
+    }
+    #pitch-3 p {
+      line-height: 1.36;
+    }
+    #pitch-7 .copy {
+      text-shadow:
+        0 1px 3px #001424,
+        0 2px 12px #001424;
+    }
+    :is(#pitch-4, #pitch-7) .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    :is(#pitch-4, #pitch-7) .right {
+      align-self: end;
+    }
+    :is(#pitch-4, #pitch-7) h2 {
+      font-size: clamp(23px, 6.6vw, 40px);
+      white-space: normal;
+    }
+  }
 </style>
 <script>
   const brief = document.querySelector<HTMLElement>('#pitch')!;
