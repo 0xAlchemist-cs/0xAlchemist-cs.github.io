@@ -5,16 +5,6 @@ uniform float time;
 uniform vec4 camera; // progress, range, azimuth, elevation
 uniform sampler2D reflection;
 uniform vec2 frame, viewport;
-// Blend overlapping edges instead of reflecting the sea into symmetrical ripples.
-vec3 swell(vec2 p,float start){
-  vec2 tile=fract(p)*vec2(.25,.78);
-  vec2 edge=smoothstep(vec2(0.),vec2(.06,.21),tile);
-  vec2 a=vec2(start,.005)+tile;
-  vec2 b=a+vec2(.25,.78);
-  vec3 top=mix(texture2D(ocean,vec2(b.x,a.y)).rgb,texture2D(ocean,a).rgb,edge.x);
-  vec3 bottom=mix(texture2D(ocean,b).rgb,texture2D(ocean,vec2(a.x,b.y)).rgb,edge.x);
-  return mix(bottom,top,edge.y);
-}
 float mirror(float value) {
   return 1.0-abs(mod(value,2.)-1.);
 }
@@ -24,66 +14,44 @@ vec3 seaSurface(vec2 p,vec2 plane,float reach,vec3 sky,float low,float azimuth,f
   float y=p.y+.46, d=abs(p.x);
   vec2 current=p-vec2(0.,time*.031);
   float detail=1.-smoothstep(1.4,7.,reach);
-  vec2 swells=vec2(
-    texture2D(noiseMap,current*vec2(.097,.154)+time*.004).r,
-    texture2D(noiseMap,current.yx*vec2(.21,.128)-time*.003).r)-.5;
-  // Intersect the view ray with three travelling wave trains. Long
-  // swells displace the sample; the same derivatives steer reflections.
-  float lift=detail*smoothstep(.035,.23,-altitude);
+  // Periodic spectral slopes, advected at different speeds for each wavelength.
   vec2 across=vec2(cos(azimuth+sunBearing),sin(azimuth+sunBearing));
   vec2 toward=vec2(-across.y,across.x);
-  vec3 kx=vec3(31.,-57.,128.), ky=vec3(46.,79.,56.);
-  vec3 phase=kx*current.x+ky*current.y-vec3(1.43,1.88,2.24)*time+swells.xyx*.57;
-  vec3 amplitude=vec3(.00146,.00069,.00029)*lift;
-  float elevation=dot(amplitude,sin(phase));
-  vec2 offset=toward*(elevation/max(.103,tan(-altitude)));
-  phase+=kx*offset.x+ky*offset.y;
-  vec3 gradient=amplitude*cos(phase);
-  vec2 normalXY=-vec2(dot(kx,gradient),dot(ky,gradient));
-  float brightFace=dot(normalXY,sunVector().xy);
-  // Cross-swell moves more slowly than the capillary waves. Surface
-  // colour and normal samples move together in water coordinates.
-  vec2 surfaceUV=current+offset+swells*.003+normalXY*.004;
-  vec2 tile=vec2(surfaceUV.x*1.37+.54,(surfaceUV.y+surfaceUV.x*.24)*1.24);
-  vec3 deep=mix(swell(tile,.006),swell(tile,.68),smoothstep(-.22,.22,p.x));
-  vec2 wind=mat2(.91,-.41,.41,.91)*surfaceUV;
-  float grain=texture2D(noiseMap,wind*vec2(.63,2.03)+vec2(0.,time*.012)).r-.5;
-  float crossWind=texture2D(noiseMap,wind.yx*vec2(.83,.53)-time*.009).r-.5;
-  // The footprint of a grazing ray grows rapidly toward the horizon.
-  // Let long ripples survive after the fine glints become subpixel.
-  float resolution=smoothstep(.014,.29,-altitude)*detail;
-  float rollers=texture2D(noiseMap,wind*vec2(.062,.54)-vec2(0.,time*.004)).r-.5;
-  vec2 slope=swells*.053+vec2(crossWind,grain)*vec2(.145,.179)*resolution;
-  slope+=vec2(dot(normalXY,across),dot(normalXY,toward))*.53;
-  slope.y+=rollers*.057*detail;
-  float chop=(deep.g-.145)*1.91+grain*.19*resolution+swells.y*.16;
-  vec3 color=deep*vec3(.65,1.12,1.13)+vec3(.003,.028,.031)*swells.x;
-  color=mix(vec3(.033,.123,.166),color,.16+.84*resolution);
+  vec2 swells=texture2D(noiseMap,current*.49+vec2(.012,-.003)*time).gb-.5;
+  vec2 q=current+swells*.008;
+  vec2 wind=mat2(.86,-.51,.51,.86)*q;
+  vec2 chop=texture2D(noiseMap,wind*1.78-vec2(.027,.012)*time).gb-.5;
+  vec2 ripples=texture2D(noiseMap,vec2(q.y,-q.x)*6.4+time*vec2(.013,.068)).gb-.5;
+  vec2 cap=texture2D(noiseMap,wind*18.-time*vec2(.136,.032)).gb-.5;
+  vec2 normalXY=swells*.29+mat2(.86,.51,-.51,.86)*(chop*.32+cap*.18)+vec2(-ripples.y,ripples.x)*.24;
+  vec2 slope=vec2(dot(normalXY,across),dot(normalXY,toward));
+  float incidence=clamp(-sin(altitude),0.,1.);
+  float facing=clamp(incidence+slope.y,0.,1.);
+  float fresnel=pow(1.-facing,4.);
   float gold=smoothstep(1.6,3.2,camera.x)+.58*(1.-smoothstep(0.,.65,camera.x));
-  // Reflect the sky across the water plane, not the dark photographic
-  // sea below its horizon. Keep the sun path aligned during the orbit.
-  float incidence=-sin(altitude);
-  float fresnel=pow(1.-clamp(incidence+slope.y,0.,1.),3.);
-  vec2 err=vec2(sin(azimuth)*.5,(-altitude-sunAltitude)*.5)-slope;
-  float spec=dot(err,err);
-  float band=exp(-4.8*abs(azimuth));
-  vec3 tint=mix(vec3(.77,.91,1.),vec3(1.,.72,.38),gold);
-  float sparkle=smoothstep(.17,.64,chop+grain*.26)*resolution;
-  color+=mix(vec3(.51,.82,.98),vec3(1.,.73,.36),gold*low)*sparkle*(.19+.49*band);
+  float band=exp(-5.*abs(azimuth));
+  vec3 tint=mix(vec3(.73,.86,1.),vec3(1.,.7,.37),gold);
+  float crestLight=dot(normalXY,sunVector().xy);
+  vec3 color=vec3(.023,.132,.186)+vec3(.072,.25,.29)*(crestLight+swells.x*.22);
+  color+=vec3(.09,.23,.26)*smoothstep(.09,.31,crestLight)*detail;
+  // High camera angles pick up a cool reflection on the windward faces.
+  float sheen=smoothstep(.28,.85,incidence)*(.58-.40*sin(p.x*4.+swells.x));
+  color+=vec3(.48,.77,.92)*sheen*pow(smoothstep(.025,.244,crestLight+cap.y*.11),2.);
   if(low>0.){
-    vec2 reflectUV=vec2(mirror(.67+.224*azimuth+slope.x*.39),.637+min(.0,altitude+slope.y*2.)*.81);
+    vec2 reflectUV=vec2(mirror(.67+.224*azimuth+slope.x*.36),clamp(.637+(altitude-slope.y*1.8)*.65,.08,.636));
     vec3 clouds=texture2D(strait,reflectUV).rgb;
     clouds=mix(clouds*vec3(.52,.70,.89)+vec3(.025,.078,.15)*(1.-clouds.r),clouds,gold);
-    vec3 reflectedSky=mix(clouds,sky,.19);
-    float horizon=smoothstep(.0,.245,incidence);
-    color=mix(color,color*vec3(1.,.87,.68),gold*low);
-    color=mix(color,reflectedSky,low*mix(.83,.085+.48*fresnel,horizon));
-    color*=.95+(.54*chop+.10*crossWind)*resolution+.18*rollers*detail;
-    color=mix(color,sky,.35*exp(-incidence*38.));
-    color+=gold*low*tint*(.056*band+exp(-67.*spec)*.19+exp(-592.*spec)*.81)*smoothstep(-.1,.5,cos(azimuth));
+    vec3 reflectionTint=mix(vec3(.33,.51,.62),clouds,.65);
+    color=mix(color,reflectionTint,low*(.09+.77*fresnel));
+    // Broaden the solar reflection as distant ripples fall below one pixel.
+    vec2 err=vec2(sin(azimuth)*.5,(-altitude-sunAltitude)*.5)+slope;
+    float spec=dot(err,err);
+    float glint=exp(-spec*57.)*.23+exp(-spec*730.)*1.32;
+    color+=tint*gold*low*(.04*band+glint*smoothstep(.12,.95,cos(azimuth)));
+    color=mix(color,sky,.64*exp(-incidence*24.));
   }
   if(camera.w<.86){
-    vec2 warp=vec2(swells.x*.009+grain*.004+slope.x*.042,chop*.05+slope.y*.315);
+    vec2 warp=vec2(slope.x*.072,slope.y*.29);
     vec2 st=vec2(.5+plane.x/frame.x,.5-plane.y)+warp*detail;
     vec2 blur=vec2(.0016,.0045);
     vec4 ship=.5*texture2D(reflection,st)+.25*(texture2D(reflection,st+blur)+texture2D(reflection,st-blur));
@@ -91,13 +59,10 @@ vec3 seaSurface(vec2 p,vec2 plane,float reach,vec3 sky,float low,float azimuth,f
     color=color*(1.-weight*ship.a)+weight*ship.rgb*vec3(.75,.86,.98);
   }
 
-  // Shadowed troughs separate crests even outside the specular path.
-  color*=1.+clamp(brightFace*1.36+elevation*55.,-.29,.32);
-  color+=vec3(.047,.126,.135)*smoothstep(.0009,.0023,elevation)*(.5+grain);
   float beam=.061*sqrt(smoothstep(.040,.159,y));
   float shade=(1.-smoothstep(beam,beam+.04,d))*smoothstep(.034,.085,y)*(1.-smoothstep(.841,.905,y));
   color*=1.-.62*shade;
-  if(y>.026 && y<2.45 && d<.52){
+  if(y>.026 && y<3.9 && d<.72){
     vec2 flow=vec2(p.x+swells.x*.008,y-time*.058);
     float curl=texture2D(noiseMap,flow*vec2(.23,.35)).r;
     float bubbles=texture2D(noiseMap,(flow+swells*.012)*vec2(.85,1.8)).r;
@@ -116,7 +81,7 @@ vec3 seaSurface(vec2 p,vec2 plane,float reach,vec3 sky,float low,float azimuth,f
       float photo=mix(first,second,abs(phase*2.-1.));
       foam=smoothstep(.21,.88,photo)*outside*(1.-smoothstep(.96,1.05,y))*(1.-smoothstep(.14,.235,d));
     }
-    float tip=abs(d-beam-.004-swells.y*.009+offset.x*.6);
+    float tip=abs(d-beam-.004-swells.y*.009+chop.x*.007);
     float lip=exp(-abs(d-beam-.008-swells.y*.008)*110.)*smoothstep(.037,.06,y)*(1.-smoothstep(.08,.24,y));
     color*=1.-.34*lip;
     foam+=lip*(.2+.8*froth);
@@ -131,11 +96,11 @@ vec3 seaSurface(vec2 p,vec2 plane,float reach,vec3 sky,float low,float azimuth,f
     float crests=.5+.5*cos(270.*ridge+curl*5.-time*1.3);
     foam+=fan*fleck*fleck*(.69+.51*crests)*(1.-smoothstep(.0,.012+.027*wakeY,ridge));
     color+=vec3(.047,.121,.142)*fan*crests*exp(-ridge*19.);
-    float wash=smoothstep(.836,.937,y)*exp(-2.85*max(0.,y-.9));
+    float wash=(.88+.52*swells.x+.48*chop.y)*smoothstep(.836,.937,y)*exp(-1.68*max(0.,y-.9));
     float wake=wash*(1.-smoothstep(.003,.062+.058*curl+.069*max(y-.87,0.),d));
-    color+=vec3(.026,.30,.32)*(wake+.22*shade);
-    float jets=abs(d-.022-swells.x*.023);
-    foam+=wake*(.22*fleck+.51*fleck*fleck+.27*exp(-jets*92.));
+    color+=vec3(.026,.235,.26)*(wake+.22*shade);
+    float jets=abs(d-.022-swells.x*.038);
+    foam+=wake*(.15+smoothstep(.31,.96,fleck+chop.x*.42)*.94+.32*exp(-jets*92.));
     vec3 whitewater=mix(vec3(.74,.93,1.),vec3(1.,.91,.75),low*smoothstep(1.6,3.2,camera.x));
     color=mix(color,whitewater,min(.98,foam/(1.+.34*foam)*(.66+.34*bubbles+.42*froth)));
   }
@@ -395,7 +360,7 @@ vec3 approach(vec2 plane){
   float v=.637-altitude*(.152/sunAltitude)/(1.+max(0.,-altitude)*1.75);
   vec2 pano=vec2(u,v);
   float glint=texture2D(noiseMap,vec2(u*67.,v*379.-time*4.)/256.).r-.5;
-  pano.x+=glint*.013*smoothstep(0.,.13,-altitude);
+
   vec3 distanceColor=texture2D(strait,pano).rgb;
   distanceColor=mix(distanceColor,vec3(.535,.381,.29),.25*exp(-abs(altitude)*11.));
   vec3 dawn=distanceColor*vec3(.62,.78,.98)+vec3(.028,.103,.18)*(1.-distanceColor.r);
