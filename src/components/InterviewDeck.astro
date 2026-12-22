@@ -530,6 +530,55 @@ const chapters = [
       white-space: normal;
     }
   }
+  @media (max-width: 600px) and (orientation: portrait) {
+    #pitch-1 .copy {
+      grid-template-columns: 100%;
+      align-content: space-between;
+      height: 100svh;
+      padding: max(62px, 12svh) 6vw max(75px, 12svh);
+      margin: 0;
+      text-shadow:
+        0 1px 4px #001424,
+        0 2px 14px #001424aa;
+    }
+    #pitch-1 .left {
+      position: relative;
+    }
+    #pitch-1 .left:after {
+      left: 0;
+      right: 0;
+      top: calc(1svh + 17px);
+    }
+    #pitch-1 h1 {
+      margin-top: 2svh;
+      font-size: min(12vw, 7.5svh);
+    }
+    #pitch-1 .right {
+      padding: 0;
+    }
+    #pitch-1 h3 {
+      font-size: clamp(17px, 5vw, 23px);
+      margin-bottom: 0.45em;
+    }
+    #pitch-1 .right p {
+      font-size: clamp(14px, 4vw, 17px);
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+  }
+  @media (max-width: 840px), (max-height: 500px) and (pointer: coarse) {
+    /* The scroll layers overlap the pause control even at zero opacity. */
+    .chapter .copy,
+    #pitch-8 .copy > div {
+      pointer-events: none;
+    }
+    .current .copy :is(h1, h2, h3, p, span) {
+      pointer-events: auto;
+    }
+    #pitch-6 .right p {
+      overflow-wrap: anywhere;
+    }
+  }
 </style>
 <script>
   const brief = document.querySelector<HTMLElement>('#pitch')!;
