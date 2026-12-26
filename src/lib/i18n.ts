@@ -47,6 +47,8 @@ const topicNames: Record<string, string> = {
   事件驱动: 'Event-Driven Systems',
   工具与方法: 'Tools & Methods',
   数据校验: 'Data Validation',
+  设计系统: 'Design Systems',
+  前端: 'Frontend',
   搜索测试: 'Search Fixture',
   中文检索: 'Chinese Search',
 };
