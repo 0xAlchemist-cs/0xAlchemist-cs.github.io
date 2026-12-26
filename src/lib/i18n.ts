@@ -49,6 +49,7 @@ const topicNames: Record<string, string> = {
   数据校验: 'Data Validation',
   设计系统: 'Design Systems',
   前端: 'Frontend',
+  数据采集: 'Data Collection',
   搜索测试: 'Search Fixture',
   中文检索: 'Chinese Search',
 };
