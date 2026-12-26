@@ -52,6 +52,8 @@ const topicNames: Record<string, string> = {
   数据采集: 'Data Collection',
   搜索测试: 'Search Fixture',
   中文检索: 'Chinese Search',
+  重构: 'Refactoring',
+  获客: 'Lead Generation',
 };
 
 export const topicLabel = (name: string, locale: Locale) =>
